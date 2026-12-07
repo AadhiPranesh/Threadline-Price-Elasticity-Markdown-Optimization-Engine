@@ -130,3 +130,33 @@
 - Modeling Feasibility Assessment: Evaluated the potential impact of missing attributes on price elasticity estimation and markdown optimization.
 
 - The current primary dataset provides a foundation for model development. However, insufficient promotional information and uncertainty about pricing conditions may limit the reliability of elasticity estimates and markdown recommendations.
+
+  
+## December 7, 2026
+
+### 1. Tasks Completed
+
+- Reviewed the ER diagram and its entity relationships based on previous mentor feedback.
+- Performed detailed attribute mapping using the Visuelle 2.0 dataset.
+- Classified attributes into four categories: **Directly Available, Derivable, Conditionally Available, and Missing**.
+- Identified source files and derivation methods for the required attributes.
+- Evaluated product hierarchy, store channels, geographical information, seasonal data, sales, pricing, and inventory attributes.
+- Reviewed dataset feasibility against the project's business objectives and minimum success criteria.
+- Documented the limitations and challenges faced during dataset collection.
+
+### 2. Key Findings
+
+- The dataset contains **5,355 products across 110 stores**, with 12 lifecycle weeks of sales and pricing information per matched product–store pair.
+- Sales and price information are suitable for developing a short-term forecasting and markdown simulation prototype.
+- Historical stock availability, product costs, and explicit promotion information remain insufficient.
+- Predictive price sensitivity can be estimated, but true causal price elasticity cannot be established reliably with the available data alone.
+
+### 3. Challenges Faced
+
+- Limited historical coverage compared to the business requirement.
+- Missing essential attributes required for profit optimization.
+- Difficulty reconstructing accurate inventory balances.
+- Limited availability of publicly accessible fashion retail datasets covering all business requirements.
+- Identifying reliable derivation methods without introducing unsupported assumptions.
+
+---
