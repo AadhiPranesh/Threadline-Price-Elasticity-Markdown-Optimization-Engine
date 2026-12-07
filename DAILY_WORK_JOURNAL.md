@@ -1,0 +1,132 @@
+# Tailwyndz Propel Internship – Daily Work Journal
+
+**Intern:** Aadhi Pranesh S S
+**Repo:** [https://github.com/AadhiPranesh/propel-git-showcase](https://github.com/AadhiPranesh/propel-git-showcase)
+
+## November 25, 2026
+
+### Git Micro-Commits, Conventional Commits & Merge Conflicts
+
+- *Learned:* Splitting edits into atomic micro-commits with Conventional Commits (feat:, fix:, docs:, merge:) and detailed descriptions improves code review clarity and rollback safety; isolating features on dedicated branches prevents breaking master.
+
+- *Hands-On:* Initialized propel-git-showcase (calculator.py, validator.py, README.md), used interactive partial staging (git add -p) to split two fixes in calculator.py into separate micro-commits, and resolved a two-branch merge conflict (feat/strict-email-check vs. master) in validator.py using VS Code's 3-way Merge Editor.
+
+- **Sources:** [https://git-scm.com/doc](https://git-scm.com/doc) | [https://www.conventionalcommits.org/en/v1.0.0/](https://www.conventionalcommits.org/en/v1.0.0/)  [https://youtu.be/GzZUVxVSymg?si=vZL5cWfLwsvaYBJq](https://youtu.be/GzZUVxVSymg?si=vZL5cWfLwsvaYBJq) | [https://youtu.be/pjkWGgkY7N4?si=k66oG-aNzjcAMocM](https://youtu.be/pjkWGgkY7N4?si=k66oG-aNzjcAMocM)
+
+## November 26, 2026
+
+### Git Command Lifecycle (Basic to Intermediate)
+
+- *Learned:* When to use each command across setup (config, init for new local repos vs. clone for existing remote repos), daily staging (status, diff, diff --staged, add, add -p, commit, log --oneline --graph --all), branching (branch, checkout -b, switch, merge, branch -d), remote sync (remote -v, fetch to inspect safely vs. pull to fetch + merge, push), and recovery (commit --amend, restore, stash, revert for safe undo on pushed commits vs. reset for unpushed local commits).
+
+- *Hands-On:* Practiced git log --oneline --graph --all, git commit --amend, and git revert in propel-git-showcase and synced with origin/master.
+
+- **Sources:** [https://git-scm.com/docs](https://git-scm.com/docs) | [https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) | [propel-git-showcase/gitcommands.md at master · AadhiPranesh/propel-git-showcase](https://github.com/AadhiPranesh/propel-git-showcase/blob/master/gitcommands.md) | [https://youtu.be/qAgkFa5VsCc?si=6xWJK0rfJzp_PCdE](https://youtu.be/qAgkFa5VsCc?si=6xWJK0rfJzp_PCdE)  | [https://youtu.be/yPbTmrqNi_A?si=luJNKQ4uxYQ8IVNh](https://youtu.be/yPbTmrqNi_A?si=luJNKQ4uxYQ8IVNh)
+
+### SSH vs. HTTPS Authentication
+
+- *Learned:* SSH uses asymmetric cryptography (local private key + GitHub public key) to eliminate cached credential conflicts across multiple accounts, whereas HTTPS is mainly used when corporate firewalls block SSH port 22.
+
+- *Hands-On:* Generated an Ed25519 key pair (ssh-keygen -t ed25519), registered the public key on GitHub, verified via ssh -T [git@github.com](mailto:git@github.com), migrated propel-git-showcase from HTTPS to SSH (git remote set-url origin), and pushed commits over SSH.
+
+- **Sources:** [https://docs.github.com/en/authentication/connecting-to-github-with-ssh](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) | [https://youtu.be/snCP3c7wXw0?si=kF3VzQH-O_d5vu55](https://youtu.be/snCP3c7wXw0?si=kF3VzQH-O_d5vu55) | [https://youtu.be/BD1dCyTIT4k?si=YOdek7IUzlWyECqw](https://youtu.be/BD1dCyTIT4k?si=YOdek7IUzlWyECqw)
+
+### IDE Coding Agent Efficiency & Markdown (.md)
+
+- *Learned:* Routing routine edits to lightweight models, scoping prompts to exact files (#file), and opening a fresh chat session per task lowers token usage and preserves context accuracy. Markdown (.md) avoids the heavy XML styling overhead of .docx files, reducing token consumption and providing clear structural hierarchy (#, -, code blocks) for AI agents.
+
+- *Hands-On:* Structured README.md in propel-git-showcase with clean Markdown syntax, verified rendering in VS Code Preview (Ctrl + Shift + V), and pushed the commit over SSH.
+
+- **Sources:** [https://docs.github.com/en/copilot/using-github-copilot/copilot-chat/prompt-engineering-for-copilot-chat](https://docs.github.com/en/copilot/using-github-copilot/copilot-chat/prompt-engineering-for-copilot-chat) | [https://www.markdownguide.org/basic-syntax/](https://www.markdownguide.org/basic-syntax/) |  [https://youtu.be/GzZUVxVSymg?si=Q9dxPrxkpPrwPU-T](https://youtu.be/GzZUVxVSymg?si=Q9dxPrxkpPrwPU-T) | [https://youtu.be/pjkWGgkY7N4?si=k66oG-aNzjcAMocM](https://youtu.be/pjkWGgkY7N4?si=k66oG-aNzjcAMocM)
+
+## November 27, 2026
+
+### Docker Basics
+
+- Understood the problem Docker solves (eliminating *"it works on my machine"* environment mismatches by packaging applications with their runtime and dependencies).
+
+- Learned the core architecture and lifecycle: **Dockerfile** (step-by-step build instructions), **Docker Image** (read-only packaged snapshot), and **Docker Container** (live, isolated running instance).
+
+- Explored the broader Docker ecosystem, including **Docker Hub** (image registry), **Volumes** (persistent data storage), **Port Mapping** (exposing container ports to the host), **Container Networking ** and **Docker Compose** for multi-container applications.
+
+- Reviewed how containers differ from traditional Virtual Machines (sharing the host OS kernel for faster startup and lower overhead) and watched a Tamil tutorial (*Docker in Half Hour* by JVL Code) covering Docker Desktop/WSL2 setup and basic CLI commands (docker pull, docker build, docker run, docker ps, docker images).
+
+- Source:  [https://youtu.be/1U0gyq8qN7A?si=63RDKm6IahuVd5vQ](https://youtu.be/1U0gyq8qN7A?si=63RDKm6IahuVd5vQ)
+
+### Markdown & README (.md) Documentation
+
+- Reviewed core Markdown syntax (headings, lists, bold/italic text, links, and fenced code blocks) and how README.md files structure project overviews, setup instructions, and architecture notes for both developers and AI agents.
+
+## December 2, 2026
+
+### Use Case & SMART Objective
+
+- Reviewed the Threadline business context (\~180 physical stores + online channel) and defined the core problem: flat Week 18 (30%) and Week 23 (50%) markdowns cause margin leakage on inelastic items and end-of-season overstock on slow movers.
+
+- Framed the project goal using the SMART framework—targeting a containerized elasticity model, markdown optimizer, and What-If agent over Weeks 2–6 that outperforms a naive demand baseline on accuracy and the static 30%/50% rule on simulated seasonal profit.
+
+### Data Requirements, Metrics & Candidate Models
+
+- Specified the required data grain (style, store/channel, week), minimum 2+ year historical time span (4+ seasonal cycles for out-of-time validation), and raw base variables needed for future feature engineering.
+
+- Defined core evaluation metrics (Price Elasticity of Demand, WAPE/RMSE, Simulated Gross Margin Lift, and End-of-Season Sell-Through Rate) and outlined a preliminary shortlist of candidate models (Log-Log panel regression, constrained LightGBM, and constrained optimization).
+
+### Real Public Data Sourcing & Gap Audit (Zero Synthetic Data)
+
+- Audited 8 real public retail datasets (Dominick's Finer Foods, H&M Personalized Fashion, dunnhumby Complete Journey & Breakfast at the Frat, M5 Walmart, VN1, Rohlik v2, and Online Retail II) and explicitly rejected revenue-only (Walmart Recruiting) and synthetic (dunnhumby Let's Get Sort-of-Real) sources.
+
+- Selected **Dominick's Finer Foods** as the 1 primary recommendation (native weekly store-UPC grain with real PROFIT margins, SALE deal codes, and store competitor-distance proxies) and **H&M Personalized Fashion** as a separate fashion lifecycle companion
+
+- Documented multi-table merge plans and non-synthetic proxy strategies for missing Inventory and Competitor Price
+
+## December 3, 2026
+
+### Work Completed Today
+
+- Reviewed and compared the shortlisted datasets: LemeBase Set C, Set D and VN2.
+
+- Selected LemeBase Set C as the proposed primary dataset based on its historical duration, sales, pricing, unit cost and inventory availability.
+
+- Explored the feasibility of using Set D and VN2 as supporting datasets.
+
+- Designed the data architecture and ER diagram with nine entities, including four dimension tables and five fact tables.
+
+- Defined primary keys, foreign keys, table relationships and product–store–week analytical granularity.
+
+- Prepared a preliminary mapping between the proposed database schema and the selected primary dataset.
+
+### Key Learnings
+
+- Understood the fact constellation schema and relationships between dimension and fact tables.
+
+- Learned that datasets with similar attributes cannot be directly merged without validating their business context and common keys.
+
+- Understood the importance of inventory, promotions, seasonality and competitor pricing in price elasticity estimation.
+
+### Challenges Identified
+
+- Missing competitor pricing information.
+
+- Limited availability of certain promotional and inventory attributes.
+
+- Dataset compatibility and exact column-level schema mapping require further validation.
+
+## December 4, 2026
+
+**Previous Feedback:** Refine the database schema, validate the primary dataset against business requirements, and develop a strategy to address missing entities and attributes.
+
+### Work Completed Today
+
+- Database Schema Refinement: Redesigned the ER diagram with 15 entities to establish a structured data architecture aligned with the project objectives.
+
+- Attribute-Level Data Mapping: Classified attributes as directly available, derivable, conditionally derivable, and unavailable.
+
+- Data Derivation Strategy: Identified transformation methods, business logic, and conditions required to derive attributes from existing data.
+
+- Data Quality Assessment: Analyzed sales classifications, promotional indicators, discount percentages, return transactions, and inventory records.
+
+- Gap Analysis: Identified critical data limitations in promotional activities, competitor pricing, geographical information, and product lifecycle details.
+
+- Modeling Feasibility Assessment: Evaluated the potential impact of missing attributes on price elasticity estimation and markdown optimization.
+
+- The current primary dataset provides a foundation for model development. However, insufficient promotional information and uncertainty about pricing conditions may limit the reliability of elasticity estimates and markdown recommendations.
