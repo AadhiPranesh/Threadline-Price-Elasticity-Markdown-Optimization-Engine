@@ -160,3 +160,28 @@
 - Identifying reliable derivation methods without introducing unsupported assumptions.
 
 ---
+## December 8, 2026
+
+**Dataset:** [Visuelle 2.0 – Kaggle](https://www.kaggle.com/datasets/dqhdqmcttdqx/visuelle2)
+
+**ER Diagram:** [Threadline ER Diagram V7](https://app.diagrams.net/#G1AAngfjD0IEPyslwRC3B8P7lxu32o2KOx#%7B%22pageId%22%3A%22threadline-business-er-v7%22%7D)
+
+### 1. Work Done
+
+- Reviewed the ER diagram and its alignment with the business requirements.
+- Analyzed the current dataset's suitability for price elasticity estimation and markdown optimization.
+- Compared Visuelle 2.0 with previously explored datasets to identify their strengths and limitations.
+- Evaluated the impact of missing essential attributes on the accuracy and feasibility of the business solution.
+- Explored alternative methodologies to address missing promotion, inventory, pricing, and cost information.
+- Identified potential approaches for developing the markdown optimization prototype within the available data constraints.
+
+### 2. Key Findings
+
+- Sales quantity and normalized price information support initial price sensitivity estimation.
+- Missing promotion information limits the ability to distinguish the impact of price changes from promotional activities.
+- Missing opening inventory restricts accurate stock availability and clearance calculations.
+- The absence of actual unit cost prevents reliable profit optimization.
+- The available 12-week lifecycle data limits markdown recommendations for Weeks 18 and 23.
+- Visuelle 2.0 remains suitable for a forecasting and markdown simulation prototype, subject to clearly documented assumptions and limitations.
+
+---
