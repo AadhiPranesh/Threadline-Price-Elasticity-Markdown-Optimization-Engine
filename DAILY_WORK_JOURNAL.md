@@ -185,3 +185,16 @@
 - Visuelle 2.0 remains suitable for a forecasting and markdown simulation prototype, subject to clearly documented assumptions and limitations.
 
 ---
+
+- Presented the project problem statement and proposed ER diagram during the mentor review session.
+
+- Reviewed the existing schema based on the feedback received from the mentor.
+
+- Identified additional attributes related to product pricing, unit cost, city and store format for improving the data model.
+
+- Evaluated the possibility of incorporating synthetic data to address missing essential attributes.
+
+- Reviewed entity relationships and attribute requirements to improve alignment with the business objectives.
+
+- Assessed the additional data requirements for developing a reliable price elasticity and markdown optimization engine
+---
