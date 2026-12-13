@@ -186,15 +186,57 @@
 
 ---
 
+## 09 December 2026
+
+### 1. Work Done
+
 - Presented the project problem statement and proposed ER diagram during the mentor review session.
-
 - Reviewed the existing schema based on the feedback received from the mentor.
-
-- Identified additional attributes related to product pricing, unit cost, city and store format for improving the data model.
-
+- Identified additional attributes related to product pricing, unit cost, city and store format to improve the data model.
 - Evaluated the possibility of incorporating synthetic data to address missing essential attributes.
-
 - Reviewed entity relationships and attribute requirements to improve alignment with the business objectives.
+- Assessed the additional data requirements for developing a reliable price elasticity and markdown optimization engine.
 
-- Assessed the additional data requirements for developing a reliable price elasticity and markdown optimization engine
 ---
+
+## 10 December 2026
+
+### 1. Work Done
+
+- Refined the ER diagram based on the feedback received during the previous mentor review.
+- Consolidated Product Group, Category and Style into a single Product dimension to simplify the data model.
+- Redesigned the schema from 15 entities to 10 entities.
+- Reviewed the placement of regular price, unit cost and historical pricing attributes to minimize unnecessary data duplication.
+- Reviewed additional store attributes, including city, to support store-level analysis.
+- Evaluated the advantages and disadvantages of consolidating the product hierarchy into a single dimension.
+- Reviewed entity relationships, primary keys and foreign keys to maintain data consistency.
+
+### 2. Key Findings
+
+- Consolidating the product hierarchy reduces query complexity and simplifies analytical operations.
+- The simplified schema provides a more efficient structure for price elasticity analysis and markdown optimization.
+- Historical selling prices and discounts must be retained to analyze price changes over time.
+- The consolidated product dimension continues to support product group, category and style-level analysis.
+
+---
+
+## 11 December 2026
+
+### 1. Work Done
+
+- Conducted a detailed entity-wise and attribute-level review of the revised ER diagram.
+- Analyzed the purpose, source, availability and business relevance of individual attributes.
+- Reviewed the mapping between the proposed schema and the primary dataset.
+- Analyzed the weekly sales, normalized pricing and discount information available in the dataset.
+- Investigated repeated price values across different product-store combinations.
+- Reviewed the significance of lifecycle weeks and their relationship with seasonal markdown decisions.
+
+### 2. Key Findings
+
+- The combination of product, store and lifecycle week is essential for identifying individual weekly observations.
+- Identical normalized price values across different products do not necessarily indicate duplicate records.
+- Normalized pricing information requires careful interpretation before calculating actual selling prices and discount amounts.
+- Product lifecycle weeks and business season weeks represent different time dimensions and should be handled appropriately.
+- Attribute-level validation helps identify unnecessary attributes, data dependencies and potential inconsistencies in the schema.
+- Understanding the dataset structure and attribute semantics is essential before proceeding with data preprocessing and price elasticity estimation.
+
