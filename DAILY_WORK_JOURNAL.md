@@ -239,4 +239,44 @@
 - Product lifecycle weeks and business season weeks represent different time dimensions and should be handled appropriately.
 - Attribute-level validation helps identify unnecessary attributes, data dependencies and potential inconsistencies in the schema.
 - Understanding the dataset structure and attribute semantics is essential before proceeding with data preprocessing and price elasticity estimation.
+# 14 December 2026
+
+## 1. Work Done
+
+- Initiated synthetic data generation to address missing attributes in the finalized ER schema.
+- Defined realistic business rules and assumptions for generating missing data.
+- Implemented synthetic data generation for a portion of the required attributes while preserving the original Visuelle 2.0 dataset.
+- Established relationships between original, derived and synthetic attributes.
+- Performed preliminary validation of the generated data to ensure consistency and accuracy.
+- Completed approximately 50% of the synthetic data generation process.
+
+## 2. Key Findings
+
+- Synthetic data generation helps address essential data gaps in the existing dataset.
+- Business constraints and attribute dependencies must be considered during data generation.
+- Preserving original observations is essential for maintaining dataset integrity.
+- Preliminary validation helps identify inconsistencies during synthetic data generation.
+
+---
+
+# 15 December 2026
+
+## 1. Work Done
+
+- Completed the remaining synthetic data generation process across the finalized 10 entities.
+- Generated missing information related to promotions, inventory, pricing, unit cost, competitor pricing and seasonal attributes.
+- Reviewed the product launch date and season calendar to ensure consistency with the lifecycle data.
+- Extended the existing 12-week product lifecycle to a simulated 26-week lifecycle to support markdown optimization.
+- Integrated original, derived and synthetic attributes while preserving the original Visuelle 2.0 observations.
+- Reviewed the entity-wise distribution of original, derived and synthetic data.
+- Documented the synthetic data generation methodologies, business rules, assumptions and limitations.
+- Completed the synthetic dataset preparation phase.
+
+## 2. Key Findings
+
+- Synthetic data generation addresses the essential data gaps required for prototype development.
+- The simulated 26-week lifecycle enables the evaluation of markdown strategies for Weeks 18 and 23 under defined assumptions.
+- Generated pricing and unit cost information supports simulated profit and margin calculations.
+- Differentiating original, derived and synthetic attributes ensures data transparency and traceability.
+- Maintaining realistic business constraints and consistent entity relationships is essential for reliable simulation.
 
