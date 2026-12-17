@@ -1,0 +1,13 @@
+promo_id,promo_name,promo_type,start_date,end_date
+1,Season Festival,FESTIVAL,2017-02-20,2017-02-26
+2,Mid-Season Special,SPECIAL,2017-04-03,2017-04-09
+3,Season Festival,FESTIVAL,2017-08-21,2017-08-27
+4,Mid-Season Special,SPECIAL,2017-10-02,2017-10-08
+5,Season Festival,FESTIVAL,2018-02-19,2018-02-25
+6,Mid-Season Special,SPECIAL,2018-04-02,2018-04-08
+7,Season Festival,FESTIVAL,2018-08-20,2018-08-26
+8,Mid-Season Special,SPECIAL,2018-10-01,2018-10-07
+9,Season Festival,FESTIVAL,2019-02-25,2019-03-03
+10,Mid-Season Special,SPECIAL,2019-04-08,2019-04-14
+11,Season Festival,FESTIVAL,2019-08-26,2019-09-01
+12,Mid-Season Special,SPECIAL,2019-10-07,2019-10-13
