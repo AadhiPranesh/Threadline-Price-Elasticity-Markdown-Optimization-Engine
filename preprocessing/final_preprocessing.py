@@ -18,7 +18,12 @@ import pyarrow.csv as csv
 import pyarrow as pa
 import hashlib
 
-root = Path(__file__).resolve().parents[1]
+
+# =============================================================================
+# 1. Configuration and Path Setup
+# =============================================================================
+
+root = Path(__file__).resolve().parents[1]x
 src = root/'data/final_dataset'
 syn = src/'synthetic'
 
@@ -29,6 +34,10 @@ opt = out/'Hybrid_Markdown_Optimization_Dataset.parquet'
 K = ['style_id', 'store_id', 'week_id']
 P = K[:2]
 
+
+# =============================================================================
+# 2. Utility Functions
+# =============================================================================
 
 def sha(p):
     with p.open('rb') as f:
@@ -70,12 +79,19 @@ def read(p, cols=None):
     return t.to_pandas(date_as_object=False)
 
 
+# =============================================================================
+# 3. Release Validation
+# =============================================================================
+
 def validate_release():
     """Verify the release before joining, including fact keys across partitions."""
+    # 3.1 Verify source manifest hashes.
     files = load(src/'manifest.json')['files']
     bad = [f for f, h in files.items() if sha(src/f) != h]
     check('SHA256', '95 intact', f'{len(files)} files, differences {bad}', len(
         files) == 95 and not bad, 'manifest.json')
+
+    # 3.2 Verify Parquet and CSV parity.
     bad = []
     paths = list(syn.rglob('*.parquet'))
     for p in paths:
@@ -86,9 +102,13 @@ def validate_release():
             bad.append(p.name)
     check('Parity', '35 identical', f'{len(paths)} compared, differences {bad}', len(
         paths) == 35 and not bad, 'Arrow typed CSV equality including nulls and order')
+
+    # 3.3 Verify dataset dictionary alignment.
     dic = pd.read_csv(src/'dataset_dictionary.csv').query("layer=='synthetic'")
     check('Dictionary', '73 aligned', len(prov), len(prov) == 73 and dic.reset_index(drop=True).equals(
         prov[dic.columns].reset_index(drop=True)), 'dataset_dictionary.csv and attribute_provenance.csv')
+
+    # 3.4 Verify entity keys and references.
     for e, g in prov.groupby('entity'):
         p = syn/e if (syn/e).is_dir() else syn/(e+'.parquet')
         pk = g[g.key_component].attribute.tolist()
@@ -106,13 +126,19 @@ def validate_release():
               f'{len(key)} rows, {errors} key errors, types match={types == dict(zip(g.attribute, g.data_type))}', not errors and types == dict(zip(g.attribute, g.data_type)), str(pk))
         del t, key
 
+    # 3.5 Verify supporting-data recency.
     for name, col in [('calibration', 'latest_week_end'), ('product_demand_factors', 'latest_end')]:
         last = pd.to_datetime(pd.read_parquet(src/'supporting'/(name+'.parquet'))[col]).max()
         check(name, str(cut.date())+' exclusive', str(last.date()), last < cut, 'supporting/'+name)
 
 
+# =============================================================================
+# 4. Feature Classification
+# =============================================================================
+
 def classify_features():
     """Keep identifiers, constraints and realized outcomes separate from forecast inputs."""
+    # 4.1 Assign feature role, availability and risk.
     def role(c):
         if c == 'units_sold':
             return 'Realized target only', 'After close', 'High'
@@ -132,19 +158,27 @@ def classify_features():
             return 'Pricing decision or economics', 'At scenario decision', 'Policy dependent'
         return 'Excluded from forecast', 'Metadata or redundant', 'Allowlist only'
 
+    # 4.2 Write feature classification report.
     review = prov.copy()
     review[['role', 'availability', 'risk']] = [role(c) for c in review.attribute]
     review.to_csv(rep/'feature_classification.csv', index=False, encoding='utf-8-sig')
     check('Roles', '73 unique source roles', len(review), len(review) ==
           73 and not review.duplicated(['entity', 'attribute']).any(), 'feature_classification.csv')
+
+    # 4.3 Verify the forecast predictor allowlist.
     predictors = cfg['predictors']
     allowed = set('category_name color fabric channel_type region season_name week_of_season lifecycle_week_index opening_stock_units log_relative_price lag1_units_sold lag1_discount_fraction lag1_days_out_of_stock lag1_comp_price_mean_inr'.split())
     if set(predictors) != allowed or len(predictors) != len(allowed) or cfg['target'] != 'units_sold':
         raise ValueError('Unverified forecast inputs or target. Review leakage before proceeding.')
 
 
+# =============================================================================
+# 5. Dataset Integration
+# =============================================================================
+
 def integrate(first_style, last_style):
     """Read a range of complete styles. Every mandatory join must preserve weekly grain."""
+    # 5.1 Read partitioned and standalone sources.
     def source(name):
         p = syn/name
         if not p.is_dir():
@@ -152,6 +186,7 @@ def integrate(first_style, last_style):
         filters = [('style_id', '>=', int(first_style)), ('style_id', '<=', int(last_style))]
         return pq.read_table(p, filters=filters).to_pandas(date_as_object=False)
 
+    # 5.2 Attach dimensions with cardinality checks.
     def attach(left, right, key, cardinality, label, optional=False):
         joined = left.merge(right, on=key, how='left', validate=cardinality, indicator=True)
         hits = joined.pop('_merge').eq('both')
@@ -163,6 +198,7 @@ def integrate(first_style, last_style):
             joined['has_active_promotion'] = hits
         return joined
 
+    # 5.3 Join sales, inventory, dimensions and promotions.
     integrated = source('fact_weekly_sales')
     for name in ['fact_price_history', 'fact_inventory']:
         integrated = attach(integrated, source(name), K, '1:1', name)
@@ -175,7 +211,7 @@ def integrate(first_style, last_style):
     exposure = attach(source('fact_promotion_style'), campaigns, 'promo_id', 'm:1', 'campaign')
     integrated = attach(integrated, exposure, K, '1:1', 'exposure', optional=True)
 
-    # Reduce competitor quotes to a single style-week before joining to stores.
+    # 5.4 Aggregate competitor quotes to style-week grain.
     comp = source("fact_competitor_price")
     comp["comp_price_f"] = comp["competitor_price"].astype(float)
     piv = comp.pivot_table(index=["style_id", "week_id"],
@@ -197,12 +233,19 @@ def integrate(first_style, last_style):
     return integrated.sort_values(P+['week_start_date']).reset_index(drop=True)
 
 
+# =============================================================================
+# 6. Cleaning and Feature Engineering
+# =============================================================================
+
 def clean_and_engineer(df):
     """Keep business exceptions and structural nulls. Never invent a stockout duration."""
+    # 6.1 Validate keys and scenario values.
     if df[K].isna().any().any() or df.duplicated(K).any():
         raise ValueError('Invalid style-store-week key')
     if (df.units_sold < 0).any() or (df.regular_price <= 0).any() or (df.offered_price <= 0).any():
         raise ValueError('Invalid scenario sale or price')
+
+    # 6.2 Add channel, lifecycle and missing-duration flags.
     df["data_layer"] = "HYBRID_SYNTHETIC_SCENARIO"
     df["is_online_channel"] = df["store_id"] == 1000
     df["days_out_of_stock_missing_flag"] = df["days_out_of_stock"].isna()
@@ -211,7 +254,7 @@ def clean_and_engineer(df):
     df["is_baseline_md30_window"] = df["week_of_season"].between(18, 22)
     df["is_baseline_md50_window"] = df["week_of_season"] >= 23
 
-    # Exact stock & zero-sales regime classification (preserving 75,788 NULLs without fabricating 0!)
+    # 6.3 Classify stockout and zero-sales regimes.
     avail = df["opening_stock_units"] + df["units_received"]
     df["available_stock_units"] = avail
     df["stockout_regime"] = np.select(
@@ -246,7 +289,7 @@ def clean_and_engineer(df):
         default="OTHER",
     )
 
-    # Below-cost flags (non-destructive diagnostic flags for optimization margin constraints)
+    # 6.4 Calculate pricing, margin and relative-price features.
     reg_f = df["regular_price"].astype(float)
     off_f = df["offered_price"].astype(float)
     cost_f = df["unit_cost"].astype(float)
@@ -258,15 +301,20 @@ def clean_and_engineer(df):
     df["log_relative_price"] = np.log(off_f / reg_f)
     df["comp_price_ratio_to_regular"] = df["comp_price_mean_inr"] / reg_f
 
-    # The first observation has no predecessor. A missing prior duration stays missing.
+    # 6.5 Create lagged features within style-store pairs.
     groups = df.groupby(P, sort=False)
     for field in ['units_sold', 'closing_stock_units', 'discount_fraction', 'comp_price_mean_inr', 'days_out_of_stock']:
         df['lag1_'+field] = groups[field].shift().astype(float)
     return df
 
 
+# =============================================================================
+# 7. Dataset Construction
+# =============================================================================
+
 def build_demand(table):
     """The calibration cutoff starts validation. Reserve the last full season for testing."""
+        # 7.1 Project demand fields and assign split labels.
     fields = K+['week_start_date', 'season_id']+cfg['predictors']+[cfg['target']]
     selected = table.select(fields)
     dates = selected['week_start_date'].to_pandas()
@@ -275,11 +323,13 @@ def build_demand(table):
 
 
 def build_datasets():
+        # 7.2 Preserve source decimal precision.
     styles = np.sort(pd.read_parquet(syn/'dim_product.parquet').style_id.unique())
-    # Preserve source decimal precision even if a batch contains only small values.
     decimals = {field.name: field.type for name in prov.entity.unique()
                 for field in pq.read_schema(next((syn/name).glob('*.parquet')) if (syn/name).is_dir() else (syn/name).with_suffix('.parquet'))
                 if pa.types.is_decimal(field.type) and field.name != 'competitor_price'}
+
+    # 7.3 Process style batches and write both datasets.
     from contextlib import ExitStack
     with ExitStack() as stack:
         writers = {}
@@ -297,6 +347,8 @@ def build_datasets():
                 writers[path].write_table(data)
             print(f'Built {len(frame):,} weeks for styles {batch[0]} to {batch[-1]}', flush=True)
             del frame, data, table
+
+    # 7.4 Verify integrated row counts.
     sales_rows = sum(pq.ParquetFile(p).metadata.num_rows for p in (
         syn/'fact_weekly_sales').glob('*.parquet'))
     sizes = [pq.ParquetFile(p).metadata.num_rows for p in (demand, opt)]
@@ -304,27 +356,42 @@ def build_datasets():
           sales_rows]*2, 'All matched joins with cardinality validation')
 
 
+# =============================================================================
+# 8. Historical Validation
+# =============================================================================
+
 def validate_history():
     """Historical data is used only after the hybrid datasets have been built."""
+    # 8.1 Verify historical exception patterns.
     a = read(src/'historical/panel.parquet')
     check('Exceptions', '3386 negatives and 1 absent discount', [int((a.reported_units < 0).sum()), int(a.discount_fraction.isna(
     ).sum())], (a.reported_units < 0).sum() == 3386 and a.discount_fraction.isna().sum() == 1, 'historical/panel.parquet')
+
+    # 8.2 Compare scenario and historical lineage.
     x = read(opt, P+['lifecycle_week_index', 'regular_price', 'discount_fraction', 'units_sold'])
     j = a.merge(x, on=P+['lifecycle_week_index'], validate='1:1', suffixes=('_obs', '_sim'))
     facts.update(matched=len(j), different_sales=int((j.reported_units != j.units_sold).sum()), different_discount=int(
         (~np.isclose(j.discount_fraction_obs, j.discount_fraction_sim, equal_nan=True)).sum()))
     check('Lineage', 'original sales and discounts in scenario', str({k: facts[k] for k in ['matched', 'different_sales', 'different_discount']}),
           'WARNING', 'Pair and age comparison, not calendar alignment. stage08/season.batches', 'Keep history separate. No observation flag.')
+
+    # 8.3 Verify physical reference scaling.
     scale = sim['price']['scale_candidate']
     errors = int((abs(j.reference_index*scale-j.regular_price) > .005001).sum())
     check('Scale', 'physical references within half a paise', errors, len(j)
           > 0 and errors == 0, f'reference_index x {scale} vs regular_price')
 
+    # 8.4 Record empirical holdout status.
     check('Independent', 'untouched empirical holdout', 'Shared identities and price anchors', 'NOT VERIFIED',
           'Finalized historical panel', 'Reference only. Require fresh evidence for causal claims.')
 
 
+# =============================================================================
+# 9. Split Statistics
+# =============================================================================
+
 def split_stats():
+    # 9.1 Assign and verify chronological splits.
     d = read(demand)
     rows = []
     train = set()
@@ -333,6 +400,8 @@ def split_stats():
     dates = []
     check('Assignments', 'every row in chronological interval', int((d.split != np.select([d.week_start_date < cut, d.week_start_date < test], ['TRAIN', 'VALIDATION'], 'TEST')).sum(
     )), (d.split == np.select([d.week_start_date < cut, d.week_start_date < test], ['TRAIN', 'VALIDATION'], 'TEST')).all(), 'Demand week_start_date vs configured boundaries')
+
+    # 9.2 Summarize each split and pair coverage.
     for s in ['TRAIN', 'VALIDATION', 'TEST']:
         g = d[d.split == s]
         pairs = set(map(tuple, g[P].drop_duplicates().values))
@@ -353,6 +422,8 @@ def split_stats():
             train, styles = pairs, products
         if s == 'VALIDATION':
             val = pairs
+
+    # 9.3 Save split summary and run quality checks.
     pd.DataFrame(rows).to_csv(rep/'Dataset_Split_Summary.csv', index=False)
     facts['splits'] = rows
     check('Chronology', 'unique keys and disjoint weeks after calibration', dates,
@@ -369,8 +440,13 @@ def split_stats():
           'WARNING', 'supporting/outcomes vs units_sold', 'Forecast realized sales. Never call this latent demand.')
 
 
+# =============================================================================
+# 10. Output Validation
+# =============================================================================
+
 def validate_outputs():
     """Independently recompute stock, pricing, simulation, calendar and lag identities."""
+    # 10.1 Initialize verification counters.
     totals = {}
     errors = {}
 
@@ -379,6 +455,8 @@ def validate_outputs():
 
     def count(label, mask):
         totals[label] = totals.get(label, 0)+int(mask.sum())
+
+    # 10.2 Validate each season cohort.
     for s in pd.read_parquet(syn/'dim_season.parquet').season_id:
         t = pq.read_table(opt, filters=[('season_id', '=', s)])
         for i, f in enumerate(t.schema):
@@ -397,10 +475,14 @@ def validate_outputs():
         ratio = off/reg
         promo = x.has_active_promotion
         depth = np.select([w >= 23, w >= 18], [.5, .3], 0.)
+
+        # 10.3 Verify markdown benchmarks.
         verify('Benchmark', np.isclose(x.markdown_fraction, depth) & (x.is_baseline_md30_window == w.between(
             18, 22))
                & (x.is_baseline_md50_window == (w >= 23))
                & (x.is_baseline_markdown_window == (w >= 18)))
+
+        # 10.4 Verify price and promotion identities.
         verify('Price', (reg > 0)
                & (cost > 0)
                & (off > 0)
@@ -409,6 +491,8 @@ def validate_outputs():
                & np.isclose(x.log_relative_price, np.log(ratio)) &
                np.isclose(x.discount_fraction, np.where(promo, x.promo_discount_fraction, depth))
                & (x.price_type == np.select([promo, w >= 18], ['PROMOTIONAL', 'MARKDOWN'], 'REGULAR')))
+
+        # 10.5 Verify scenario context flags.
         verify('Context', (promo == x.promo_id.notna())
                & (promo == x.price_type.eq('PROMOTIONAL'))
                & (~promo | ((w < 18)
@@ -420,6 +504,8 @@ def validate_outputs():
                & np.isclose(x.comp_price_ratio_to_regular, x.comp_price_mean_inr/reg)
                & (x.is_online_channel == x.store_id.eq(1000))
                & (x.is_extrapolated_age == x.lifecycle_week_index.ge(12)))
+
+        # 10.6 Verify profit and margin calculations.
         verify('Profit', np.isclose(u*off, x.net_revenue)
                & np.isclose(u*cost, x.total_cogs)
                & np.isclose(off-cost, x.unit_margin_at_offer_inr)
@@ -429,6 +515,8 @@ def validate_outputs():
                & ((reg < cost) == x.is_below_cost_regular_price)
                & (((off < cost)
                & x.price_type.eq('REGULAR')) == x.is_below_cost_regular_offer))
+
+        # 10.7 Verify stock and sales identities.
         verify('Stock', (a+r-u == b)
                & (a+r == x.available_stock_units)
                & (a >= 0)
@@ -439,6 +527,8 @@ def validate_outputs():
                & (x.other_stock_movements == 0)
                & (x.reported_units == u)
                & (x.zero_reported_units_flag == (u == 0)))
+
+        # 10.8 Verify stockout duration and zero-sales regimes.
         days = np.select([(a > 0) & (b > 0), (a+r) == 0], [0, 7], np.nan)
         verify('Duration', np.isclose(days, x.days_out_of_stock, equal_nan=True)
                & (np.isnan(days) == x.days_out_of_stock_missing_flag)
@@ -446,6 +536,8 @@ def validate_outputs():
             x.stockout_regime == np.select([days == 0, days == 7, a > 0], ['IN_STOCK', 'FULL_WEEK_STOCKOUT', 'UNKNOWN_INTRA_WEEK_DEPLETED'], 'UNKNOWN_INTRA_WEEK_RESTOCKED')))
         verify('Zero', x.zero_sales_category == np.select(
             [u > 0, a+r > 0], ['NON_ZERO_SALES', 'ZERO_SALES_AVAILABLE_STOCK'], 'ZERO_SALES_FULL_STOCKOUT'))
+
+        # 10.9 Verify calendar and lag identities.
         g = x.groupby(P, sort=False)
         first = g.cumcount() == 0
         verify('Calendar', (first | g.week_start_date.diff().dt.days.eq(7))
@@ -457,6 +549,7 @@ def validate_outputs():
             if c.startswith('lag1_'):
                 verify(c, np.isclose(x[c], g[c[5:]].shift(), rtol=0, atol=1e-10, equal_nan=True))
 
+        # 10.10 Verify demand generator and support inputs.
         def support(name):
             y = read(src/'supporting'/name/(s+'.parquet'))
             return x[K].merge(y, on=K, validate='1:1', how='left')
@@ -470,6 +563,8 @@ def validate_outputs():
                & (y.unfilled_units == y.demand_units-u)
                & np.isclose(y.gross_profit, x.net_revenue-x.total_cogs)
                & (h.planned_receipts == r))
+
+        # 10.11 Count scenario and stockout categories.
         for label, mask in dict(
             censored=y.demand_units > u,
             discounted=ratio < 1,
@@ -489,6 +584,8 @@ def validate_outputs():
             negative=u < 0
         ).items():
             count(label, mask)
+
+        # 10.12 Verify missing-value patterns.
         for c in x:
             null = x[c].isna()
             if c.startswith('lag1_'):
@@ -497,6 +594,8 @@ def validate_outputs():
                 'city_name', 'store_code') else np.isnan(days) if c == 'days_out_of_stock' else False
             verify('MissingPatterns', null == expected)
         del x, g, y, h
+
+    # 10.13 Save totals, split results and projection checks.
     facts.update(totals)
     for name, n in errors.items():
         check(name, '0 mismatches', n, n == 0, 'validate_outputs, six cohorts, all rows',
@@ -516,7 +615,12 @@ def validate_outputs():
           differences, not differences, 'Demand vs markdown')
 
 
+# =============================================================================
+# 11. Manifest and Summary
+# =============================================================================
+
 def write_manifest():
+    # 11.1 Collect output metadata and hashes.
     files = {}
     for path in (demand, opt):
         meta = pq.ParquetFile(path).metadata
@@ -524,17 +628,26 @@ def write_manifest():
                                 fields=pq.read_schema(path).names, sha256=sha(path))
     save(out/'dataset_manifest.json', dict(source='data/final_dataset/synthetic', config=cfg,
          validation_start=cut.date(), test_start=test.date(), files=files, source_manifest_sha256=sha(src/'manifest.json')))
+
+    # 11.2 Verify manifest hashes and save the summary.
     check('Manifest', 'two exact outputs', len(files), all(
         sha(p) == files[p.name]['sha256'] for p in (opt, demand)), 'dataset_manifest.json')
     save(rep/'summary.json', dict(validation=Counter(c['status'] for c in checks), **facts))
 
 
+# =============================================================================
+# 12. Stage Regression Comparison
+# =============================================================================
+
 def compare_verified():
     """Optional read-only regression check. Never read the baseline during construction."""
+    # 12.1 Verify baseline manifest hashes.
     baseline = root/'data/processed/stage_11_1'
     archive = root/'reports/stage_11_1'
     reference = load(baseline/'dataset_manifest.json')
     result = {}
+
+    # 12.2 Compare schemas and ordered values.
     for path in (demand, opt):
         other = baseline/path.name
         if sha(other) != reference['files'][path.name]['sha256']:
@@ -548,6 +661,8 @@ def compare_verified():
         result[path.name] = dict(rows=pq.ParquetFile(path).metadata.num_rows, columns=len(schema),
                                  same_schema_and_order=schema.equals(prior), changed_fields=changed,
                                  identical_bytes=sha(path) == sha(other), row_groups=[pq.ParquetFile(p).num_row_groups for p in (path, other)])
+
+    # 12.3 Compare validation, split and statistics status.
     previous = pd.read_csv(
         archive/'Preprocessing_Validation_Results.csv').set_index('check_id').status.to_dict()
     current = {c['check_id']: c['status'] for c in checks}
@@ -566,8 +681,13 @@ def compare_verified():
         raise ValueError('Regression detected. Inspect comparison.json')
 
 
+# =============================================================================
+# 13. Main Execution
+# =============================================================================
+
 def main():
     """Publish only after validation. Keep the verified Stage 11.1 release untouched."""
+    # 13.1 Parse arguments and initialize paths.
     global out, rep, demand, opt
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--compare', action='store_true',
@@ -579,6 +699,8 @@ def main():
     report_dir = rep
     output_dir.mkdir(parents=True, exist_ok=True)
     report_dir.mkdir(parents=True, exist_ok=True)
+
+    # 13.2 Build in staging and run the processing pipeline.
     with TemporaryDirectory(dir=output_dir) as staging:
         out = Path(staging)
         rep = out/'reports'
@@ -591,12 +713,16 @@ def main():
         validate_history()
         validate_outputs()
         write_manifest()
+
+        # 13.3 Run optional Stage 11.1 comparison.
         if args.compare:
             try:
                 compare_verified()
             finally:
                 if (rep/'comparison.json').exists():
                     (rep/'comparison.json').replace(report_dir/'comparison.json')
+
+        # 13.4 Publish verified datasets and reports.
         for p in (demand, opt, out/'dataset_manifest.json'):
             p.replace(output_dir/p.name)
         for p in rep.iterdir():
