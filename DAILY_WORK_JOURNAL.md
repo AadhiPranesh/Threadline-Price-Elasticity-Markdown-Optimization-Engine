@@ -299,4 +299,49 @@
 - Chronological dataset splitting helps prevent data leakage during model development.
 - Synthetic data limitations must be considered during modeling and evaluation.
 
+---
+
+# 17 December 2026
+
+## 1. Work Done
+
+- Completed the data preprocessing pipeline using the finalized hybrid dataset.
+- Integrated the required entities while maintaining data consistency and weekly data granularity.
+- Handled missing values based on their business significance.
+- Performed feature engineering and classified attributes according to their modeling requirements.
+- Applied chronological data splitting to prevent data leakage.
+- Prepared separate datasets for price elasticity estimation and markdown optimization.
+- Consolidated the preprocessing implementation into a single reproducible Python script.
+- Prepared the final data preprocessing report and technical documentation.
+
+## 2. Key Findings
+
+- Proper data integration ensures consistency across multiple entities.
+- Missing values require different treatment depending on their business meaning.
+- Chronological data splitting supports reliable model evaluation.
+- Feature selection and classification help prevent irrelevant variables and data leakage.
+- The preprocessed hybrid dataset provides the foundation for exploratory data analysis and subsequent model development.
+
+---
+
+# 18 December 2026
+
+## 1. Work Done
+
+- Completed Exploratory Data Analysis (EDA) using a Jupyter Notebook.
+- Analyzed sales distributions, pricing patterns, discounts and promotional activities.
+- Examined inventory availability, stockout patterns and their relationship with observed sales.
+- Investigated seasonal demand patterns and product lifecycle trends.
+- Analyzed relationships between pricing, demand and other relevant business variables.
+- Evaluated potential features for price elasticity estimation and markdown optimization.
+- Documented key findings, visualizations, feature recommendations and dataset limitations.
+
+## 2. Key Findings
+
+- Pricing, promotions, inventory availability and seasonality are important factors in demand modeling.
+- Zero sales do not necessarily indicate zero demand, as stockouts may influence observed sales.
+- EDA was conducted using training data while preserving the final test period for unbiased model evaluation.
+- Synthetic data requires careful interpretation when evaluating business outcomes.
+- Exploratory analysis provides a foundation for feature selection and model development.
+- The dataset is ready to proceed with model development, subject to the identified assumptions and limitations.
 
