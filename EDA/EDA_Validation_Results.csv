@@ -1,0 +1,30 @@
+check,status,evidence
+Hybrid_Demand_Modeling_Dataset.parquet,PASS,"(1848276, 21)"
+Hybrid_Markdown_Optimization_Dataset.parquet,PASS,"(1848276, 82)"
+Input contract,PASS,"{'predictors': ['category_name', 'color', 'fabric', 'channel_type', 'region', 'season_name', 'week_of_season', 'lifecycle_week_index', 'opening_stock_units', 'log_relative_price', 'lag1_units_sold', 'lag1_discount_fraction', 'lag1_days_out_of_stock', 'lag1_comp_price_mean_inr'], 'target': 'units_sold', 'test_seasons': 1}"
+Lineage,WARNING,"{'matched': 1200892, 'different_sales': 864141, 'different_discount': 648666}"
+Independent,NOT VERIFIED,Shared identities and price anchors
+Support,WARNING,Fixed week 18 and 23 transitions
+Overlap,WARNING,"[(17440, 1), (0, 1054)]"
+Target,WARNING,85372 sales capped below scenario draw
+Split boundaries,PASS,"[Timestamp('2019-05-06 00:00:00'), Timestamp('2019-07-08 00:00:00')]"
+Same ordered grain,PASS,1848276
+TRAIN only,PASS,1240348
+Column coverage,PASS,103
+Revenue and COGS,PASS,Paise per unit times units sold
+Inventory,PASS,1240348
+Zero mechanisms,PASS,575411
+Price mechanics,PASS,Within half a paise
+Benchmark,PASS,583579
+Campaign overlap,PASS,No concurrent exposure
+Quote coverage,PASS,1240348
+Lag timing,PASS,Prior week within pair
+Aggregate reconciliation,PASS,"Rows, units and gross profit"
+Season balance,PASS,"['SS17', 'AW17', 'SS18', 'AW18']"
+Matched pairs,PASS,"[55904, 55904, 65978, 65978]"
+Feature scope,PASS,"['category_name', 'color', 'fabric', 'channel_type', 'region', 'season_name', 'week_of_season', 'lifecycle_week_index', 'opening_stock_units', 'log_relative_price', 'lag1_units_sold', 'lag1_discount_fraction', 'lag1_days_out_of_stock', 'lag1_comp_price_mean_inr']"
+Charts,PASS,"['01_sales', '02_prices', '03_support', '04_discount', '05_time', '06_stock', '07_policy', '08_margin', '09_market', '10_correlation']"
+CSV tables,PASS,39
+Findings,PASS,10
+PDF content,PASS,11
+Unchanged inputs,PASS,Both original hashes
