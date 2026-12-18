@@ -1,0 +1,19 @@
+field,availability,missing_train,evidence,recommendation
+category_name,At decision if supplied,0.0,"27 levels, group means 0.896 to 1.464, smallest group 1954 rows",Product control for cold starts. Pool rare levels using training only.
+color,At decision if supplied,0.0,"10 levels, group means 1.017 to 1.200, smallest group 6530 rows",Optional product descriptor. Check rare levels and incremental value.
+fabric,At decision if supplied,0.0,"58 levels, group means 0.513 to 1.828, smallest group 46 rows",Optional product descriptor. Use an unseen-level fallback.
+channel_type,At decision if supplied,0.0,"2 levels, group means 1.018 to 1.136, smallest group 63563 rows",Channel control. Online is one simulated store.
+region,At decision if supplied,0.0,"6 levels, group means 1.018 to 1.144, smallest group 63563 rows",Test geographic context. Nationwide can duplicate the online indicator.
+season_name,At decision if supplied,0.0,"2 levels, group means 1.110 to 1.152, smallest group 581180 rows",Merchandising context. Check stability over complete cohorts.
+week_of_season,At decision if supplied,0.0,r with units -0.0908,Season control. Fixed timing prevents isolating markdown effects.
+lifecycle_week_index,At decision if supplied,0.0,r with units -0.3346,Age control. Flag extrapolation beyond age 11.
+opening_stock_units,At decision if supplied,0.0,r with units 0.2346,Use for realized sales if known. It reflects earlier decisions and can mediate price effects.
+log_relative_price,At decision if supplied,0.0,r with units 0.0332,Primary scenario price input. Avoid simultaneous depth or relative price.
+lag1_units_sold,Prior close,83418.0,r with units 0.2010,Short-run demand history. Retain launch missingness and prior censoring context.
+lag1_discount_fraction,Prior close,83418.0,r with units -0.0371,Test for carryover. Prior campaigns and price schedule can dominate.
+lag1_days_out_of_stock,Prior close,123039.0,r with units -0.1077,Test prior censoring. Missing duration is not zero.
+lag1_comp_price_mean_inr,Prior close,83418.0,r with units -0.0073,Optional prior quote only. Test availability and incremental value against own prices.
+"style_id, store_id, week_id, season_id",Keys only,0.0,All test styles unseen,Group and audit. Avoid raw memorization.
+"closing_stock_units, net_revenue, total_cogs, units_sold, days_out_of_stock",After close,,Same-week outcomes,Keep units_sold as target. Exclude all from predictors.
+"units_received, available_stock_units, current competitor quotes",Timing uncertain,,Realized or contemporaneous,Exclude unless independently confirmed in advance.
+"discount_fraction, markdown_fraction, price_type, promotion",Policy context,,Depth tied to timing,Use for diagnostics. Do not stack equivalent price encodings.
