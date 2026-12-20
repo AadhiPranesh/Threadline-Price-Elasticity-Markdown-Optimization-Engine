@@ -23,7 +23,7 @@ import hashlib
 # 1. Configuration and Path Setup
 # =============================================================================
 
-root = Path(__file__).resolve().parents[1]x
+root = Path(__file__).resolve().parents[1]
 src = root/'data/final_dataset'
 syn = src/'synthetic'
 
