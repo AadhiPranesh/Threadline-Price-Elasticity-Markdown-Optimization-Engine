@@ -345,3 +345,26 @@
 - Exploratory analysis provides a foundation for feature selection and model development.
 - The dataset is ready to proceed with model development, subject to the identified assumptions and limitations.
 
+---
+
+# 21 December 2026
+
+## 1. Work Done
+
+- Presented the complete data preprocessing pipeline and the generated datasets during the mentor review session.
+- Explained data integration, duplicate handling, missing-value treatment, feature engineering and chronological data splitting.
+- Discussed synthetic data generation, the incorporation of controlled randomness and the reliability of the resulting datasets.
+- Reviewed and corrected the Feature Engineering Dictionary and Missing Value Treatment documentation.
+- Verified the preprocessing documentation against the implemented code and generated datasets.
+- Discussed the suitability of the training, validation and testing data distributions with the mentor.
+- Prepared EDA visualizations, analytical findings and explanations for the upcoming mentor review.
+
+## 2. Key Findings
+
+- The preprocessing pipeline successfully passed 40 validation checks, with four warnings and no failures.
+- No duplicate records were identified at the product-store-week level.
+- Meaningful missing values should be preserved rather than replaced indiscriminately.
+- The chronological data split consists of 67.11% training, 9.79% validation and 23.10% testing data.
+- Alternative data splits can be evaluated during model development to improve predictive performance.
+- The mentor reviewed and accepted the preprocessing approach, while the EDA review was scheduled for the following day.
+
