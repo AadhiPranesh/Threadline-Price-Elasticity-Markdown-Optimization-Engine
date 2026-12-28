@@ -1,0 +1,12 @@
+{
+  "release": "TL-V7.2-FINAL-01",
+  "status": "PASS",
+  "checks": {
+    "PASS": 200,
+    "WARNING": 7,
+    "NOT VERIFIED": 2,
+    "WARN": 2,
+    "NOT APPLICABLE": 1
+  },
+  "report": "reports/dataset_freeze/Final_Dataset_Validation.csv"
+}

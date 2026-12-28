@@ -1,0 +1,152 @@
+{
+  "history": {
+    "styles": 5355,
+    "stores": 110,
+    "pairs": 106850,
+    "weekly_positions": 1282200,
+    "historical_seasons": 6,
+    "season_weeks": 354,
+    "zeros": 477680,
+    "negatives": 3386,
+    "missing_discounts": 1,
+    "aligned_receipt_weeks": 313022,
+    "matched_events": 412793,
+    "unmatched_events": 536973,
+    "receipt_timing": {
+      "unmatched_pair": 536973,
+      "in_window": 313022,
+      "before_launch": 86784,
+      "after_window": 12987
+    },
+    "exact_source_round_trip": true
+  },
+  "dimensions": {
+    "styles": 5355,
+    "stores": 111,
+    "physical": 106850,
+    "online": 5355,
+    "pairs": 112205,
+    "weekly_expected": 1848276,
+    "start": "2017-01-02",
+    "end": "2020-01-05",
+    "stable_costs": true,
+    "geography_preserved": true,
+    "pilot_pair_launch_and_price_match": true,
+    "eligible_styles": 3831,
+    "neutral_fallback": 1524,
+    "clipped": 84,
+    "eligible_observations": 592715,
+    "last_evidence": "2019-05-05",
+    "rates_preserved": 60
+  },
+  "inventory": {
+    "tables": 25,
+    "files": 65,
+    "rows": {
+      "historical": {
+        "dim_product": 5355,
+        "dim_season": 6,
+        "dim_season_week": 354,
+        "dim_store": 110,
+        "panel": 1282200,
+        "receipt_events": 412793,
+        "unmatched_receipts": 536973
+      },
+      "supporting": {
+        "assortment": 112205,
+        "calibration": 60,
+        "competitor_inputs": 393969,
+        "cost_inputs": 5355,
+        "outcomes": 1848276,
+        "product_demand_factors": 5355,
+        "season_mapping": 6,
+        "shared_inputs": 1848276
+      },
+      "synthetic": {
+        "dim_product": 5355,
+        "dim_promotion": 11,
+        "dim_season": 6,
+        "dim_season_week": 156,
+        "dim_store": 111,
+        "fact_competitor_price": 393969,
+        "fact_inventory": 1848276,
+        "fact_price_history": 1848276,
+        "fact_promotion_style": 39986,
+        "fact_weekly_sales": 1848276
+      }
+    },
+    "field_count": 171,
+    "coverage": [
+      {
+        "layer": "historical",
+        "origin": "Derived",
+        "attributes": 18
+      },
+      {
+        "layer": "historical",
+        "origin": "Original",
+        "attributes": 26
+      },
+      {
+        "layer": "historical",
+        "origin": "Unknown",
+        "attributes": 2
+      },
+      {
+        "layer": "supporting",
+        "origin": "Derived",
+        "attributes": 4
+      },
+      {
+        "layer": "supporting",
+        "origin": "Mixed",
+        "attributes": 3
+      },
+      {
+        "layer": "supporting",
+        "origin": "Original",
+        "attributes": 7
+      },
+      {
+        "layer": "supporting",
+        "origin": "Synthetic",
+        "attributes": 6
+      },
+      {
+        "layer": "supporting",
+        "origin": "Synthetic-dependent",
+        "attributes": 32
+      },
+      {
+        "layer": "synthetic",
+        "origin": "Derived",
+        "attributes": 2
+      },
+      {
+        "layer": "synthetic",
+        "origin": "Mixed",
+        "attributes": 5
+      },
+      {
+        "layer": "synthetic",
+        "origin": "Original",
+        "attributes": 12
+      },
+      {
+        "layer": "synthetic",
+        "origin": "Synthetic",
+        "attributes": 12
+      },
+      {
+        "layer": "synthetic",
+        "origin": "Synthetic-dependent",
+        "attributes": 42
+      }
+    ]
+  },
+  "scope": "TL-V7.2-FINAL-01",
+  "simulation": {
+    "stockout_null": 151925,
+    "stockout_populated": 1696351
+  }
+}

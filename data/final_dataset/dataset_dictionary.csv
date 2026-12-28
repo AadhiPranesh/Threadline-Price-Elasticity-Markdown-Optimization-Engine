@@ -1,0 +1,172 @@
+layer,entity,attribute,data_type,key_component,method,missing_handling
+historical,dim_product,style_id,int64,True,Source style key,Required
+historical,dim_product,category_name,string,False,Apparel label,Required
+historical,dim_product,color,string,False,Dominant colour,Required
+historical,dim_product,fabric,string,False,Fabric tag,Required
+historical,dim_season,season_id,string,True,Original seasonal cohort,Required
+historical,dim_season,season_year,int64,False,Label year,Required
+historical,dim_season,season_name,string,False,Season family,Required
+historical,dim_season,start_date,date32[day],False,Official season start,Official merchant boundaries unavailable
+historical,dim_season,end_date,date32[day],False,Official season end,Official merchant boundaries unavailable
+historical,dim_season_week,season_id,string,False,Original seasonal cohort,Required
+historical,dim_season_week,week_start_date,date32[day],False,Observed week Monday,Required
+historical,dim_season_week,week_id,int64,True,Historical week key,Required
+historical,dim_season_week,week_end_date,date32[day],False,Sunday,Required
+historical,dim_season_week,calendar_year,int32,False,Gregorian year,Required
+historical,dim_season_week,calendar_month,int32,False,Month number,Required
+historical,dim_store,store_id,int64,True,Source shop,Required
+historical,dim_store,store_code,int64,False,Original shop identifier,Required
+historical,panel,style_id,int64,True,Source style key,Required
+historical,panel,store_id,int64,True,Source shop,Required
+historical,panel,season_id,string,False,Original seasonal cohort,Required
+historical,panel,release_date,string,False,Source launch text,Required
+historical,panel,lifecycle_week_index,int64,False,Original position,Required
+historical,panel,week_start_date,date32[day],False,Observed week Monday,Required
+historical,panel,reported_units,int64,False,Signed weekly observations,Required
+historical,panel,zero_reported_units_flag,bool,False,Zero report indicator,Required
+historical,panel,reference_index,double,False,Normalized reference,Required
+historical,panel,discount_fraction,double,False,Source weekly fraction,Retain original blank and propagate to offer index
+historical,panel,offer_index,double,False,Relative offer,Retain original blank and propagate to offer index
+historical,panel,week_id,int64,True,Historical week key,Required
+historical,panel,units_received,int64,False,Observed receipt quantity,Unknown without a matched receipt
+historical,receipt_events,style_id,int64,False,Source style key,Required
+historical,receipt_events,store_id,int64,False,Source shop,Required
+historical,receipt_events,week,int64,False,Receipt week label,Required
+historical,receipt_events,year,int64,False,Receipt year label,Required
+historical,receipt_events,qty,int64,False,Receipt units,Required
+historical,receipt_events,week_start_date,date32[day],False,Provisional Monday,Required
+historical,receipt_events,source_row,int64,True,Source event locator,Required
+historical,receipt_events,alignment,string,False,Event timing,Required
+historical,unmatched_receipts,style_id,int64,False,Source style key,Required
+historical,unmatched_receipts,store_id,int64,False,Source shop,Required
+historical,unmatched_receipts,week,int64,False,Receipt week label,Required
+historical,unmatched_receipts,year,int64,False,Receipt year label,Required
+historical,unmatched_receipts,qty,int64,False,Receipt units,Required
+historical,unmatched_receipts,week_start_date,date32[day],False,Provisional Monday,Required
+historical,unmatched_receipts,source_row,int64,True,Source event locator,Required
+historical,unmatched_receipts,alignment,string,False,Event timing,Required
+synthetic,dim_product,style_id,int64,True,Source style key,Required
+synthetic,dim_product,category_name,string,False,Apparel label,Required
+synthetic,dim_product,color,string,False,Source color label,Required
+synthetic,dim_product,fabric,string,False,Fabric tag,Required
+synthetic,dim_product,product_group_name,string,False,Apparel family,Required
+synthetic,dim_product,unit_cost,"decimal128(18, 2)",False,Fixed INR unit cost,Required
+synthetic,dim_promotion,promo_id,int64,True,Campaign key,Required
+synthetic,dim_promotion,promo_name,string,False,Threadline scenario label,Required
+synthetic,dim_promotion,promo_type,string,False,Configured festival or special,Required
+synthetic,dim_promotion,start_date,date32[day],False,Inclusive scheduled campaign start,Required
+synthetic,dim_promotion,end_date,date32[day],False,Inclusive scheduled campaign end,Required
+synthetic,dim_season,season_id,string,True,Original Visuelle 2.0 season cohort identifier,Required
+synthetic,dim_season,season_name,string,False,Season family,Required
+synthetic,dim_season,season_year,int64,False,Original cohort year represented as a four-digit integer,Required
+synthetic,dim_season,start_date,date32[day],False,Inclusive scheduled campaign start,Required
+synthetic,dim_season,end_date,date32[day],False,Inclusive scheduled campaign end,Required
+synthetic,dim_season_week,season_id,string,False,Original Visuelle 2.0 season cohort identifier,Required
+synthetic,dim_season_week,week_start_date,date32[day],False,Monday,Required
+synthetic,dim_season_week,week_id,int64,True,Global scenario week key,Required
+synthetic,dim_season_week,week_of_season,int64,False,Merchant policy clock,Required
+synthetic,dim_season_week,week_end_date,date32[day],False,Sunday,Required
+synthetic,dim_season_week,calendar_year,int32,False,Gregorian year,Required
+synthetic,dim_season_week,calendar_month,int32,False,Month number,Required
+synthetic,dim_store,store_id,int64,True,Physical or simulated online store identifier,Required
+synthetic,dim_store,store_code,int64,False,Original shop identifier,Null only for synthetic online store 1000
+synthetic,dim_store,region,string,False,Synthetic region,Required
+synthetic,dim_store,city_name,string,False,Synthetic city,Null only for synthetic online store 1000
+synthetic,dim_store,channel_type,string,False,Scenario channel,Required
+synthetic,dim_store,country_code,string,False,Market,Required
+synthetic,fact_competitor_price,comp_price_id,int64,True,Market observation key,Required
+synthetic,fact_competitor_price,style_id,int64,False,Source style key,Required
+synthetic,fact_competitor_price,week_id,int64,False,Global scenario week key,Required
+synthetic,fact_competitor_price,competitor_name,string,False,Fictional seller,Required
+synthetic,fact_competitor_price,competitor_style_ref,string,False,Fictional item,Required
+synthetic,fact_competitor_price,market_code,string,False,Quote market,Required
+synthetic,fact_competitor_price,competitor_price,"decimal128(18, 2)",False,Rival offer INR,Required
+synthetic,fact_competitor_price,currency_code,string,False,Quote currency,Required
+synthetic,fact_competitor_price,observed_date,date32[day],False,Modeled date assigned to the fictional competitor quote,Required
+synthetic,fact_inventory,inventory_id,int64,True,Stock row key,Required
+synthetic,fact_inventory,style_id,int64,False,Source style key,Required
+synthetic,fact_inventory,store_id,int64,False,Physical or simulated online store identifier,Required
+synthetic,fact_inventory,week_id,int64,False,Global scenario week key,Required
+synthetic,fact_inventory,units_received,int64,False,Arrived units,Required
+synthetic,fact_inventory,opening_stock_units,int64,False,Opening units,Required
+synthetic,fact_inventory,closing_stock_units,int64,False,Closing units,Required
+synthetic,fact_inventory,other_stock_movements,int64,False,Signed adjustments,Required
+synthetic,fact_inventory,days_out_of_stock,int64,False,Inferred number of days without stock during the modeled merchant week,"152,206 unknown durations (8.24%). Weekly events cannot locate depletion or restocking within the week."
+synthetic,fact_price_history,style_id,int64,True,Source style key,Required
+synthetic,fact_price_history,store_id,int64,True,Physical or simulated online store identifier,Required
+synthetic,fact_price_history,week_id,int64,True,Global scenario week key,Required
+synthetic,fact_price_history,regular_price,"decimal128(18, 2)",False,Regular INR,Required
+synthetic,fact_price_history,price_type,string,False,Offer reason,Required
+synthetic,fact_price_history,discount_fraction,"decimal128(8, 5)",False,Mandatory markdown or event depth times exposure days / 7 rounded to five decimals,Required
+synthetic,fact_price_history,markdown_fraction,"decimal128(8, 5)",False,Persistent markdown,Required
+synthetic,fact_price_history,offered_price,"decimal128(18, 2)",False,"Regular price times one minus weekly effective discount, half-up cents",Required
+synthetic,fact_promotion_style,promo_style_id,int64,True,Exposure key,Required
+synthetic,fact_promotion_style,style_id,int64,False,Source style key,Required
+synthetic,fact_promotion_style,store_id,int64,False,Physical or simulated online store identifier,Required
+synthetic,fact_promotion_style,week_id,int64,False,Global scenario week key,Required
+synthetic,fact_promotion_style,promo_id,int64,False,Campaign key,Required
+synthetic,fact_promotion_style,promo_discount_fraction,"decimal128(8, 5)",False,Seeded product event depth conditional on store and style eligibility,Required
+synthetic,fact_promotion_style,exposure_days,int64,False,Inclusive intersection of campaign and merchant week,Required
+synthetic,fact_weekly_sales,sales_id,int64,True,Sales row key,Required
+synthetic,fact_weekly_sales,style_id,int64,False,Source style key,Required
+synthetic,fact_weekly_sales,store_id,int64,False,Physical or simulated online store identifier,Required
+synthetic,fact_weekly_sales,week_id,int64,False,Global scenario week key,Required
+synthetic,fact_weekly_sales,lifecycle_week_index,int64,False,Pair age,Required
+synthetic,fact_weekly_sales,units_sold,int64,False,Simulated sales units constrained by available stock,Required
+synthetic,fact_weekly_sales,units_returned,int64,False,Simulated returned units,Required
+synthetic,fact_weekly_sales,reported_units,int64,False,Simulated net units after returns,Required
+synthetic,fact_weekly_sales,zero_reported_units_flag,bool,False,Zero report indicator,Required
+synthetic,fact_weekly_sales,net_revenue,"decimal128(18, 2)",False,Net sales INR,Required
+synthetic,fact_weekly_sales,total_cogs,"decimal128(18, 2)",False,Cost of goods sold INR,Required
+supporting,assortment,style_id,int64,True,Source style key,Required
+supporting,assortment,store_id,int64,True,Shop join key,Required
+supporting,assortment,season_id,string,True,Scenario season key,Required
+supporting,assortment,launch_week,int64,False,Scenario launch,Required
+supporting,assortment,pair_rank,int64,False,Stable ordinal,Required
+supporting,assortment,regular_price,"decimal128(18, 2)",False,Regular INR,Required
+supporting,calibration,product_group_name,string,True,Apparel family,Required
+supporting,calibration,lifecycle_week_index,int64,True,Pair age,Required
+supporting,calibration,group_count,int64,False,Calibration support,Required
+supporting,calibration,global_fallback,bool,False,Insufficient group support,Required
+supporting,calibration,observed_mean,double,False,Calibration proxy,Required
+supporting,calibration,latest_week_end,date32[day],False,Cutoff control,Required
+supporting,calibration,base_rate,double,False,Adjusted launch rate,Required
+supporting,calibration,age_factor,double,False,Lifecycle multiplier,Required
+supporting,competitor_inputs,comp_price_id,int64,True,Market observation key,Required
+supporting,competitor_inputs,tier,string,False,Rival segment,Required
+supporting,competitor_inputs,ratio,double,False,Rival regular-price factor,Required
+supporting,competitor_inputs,reference_inr,"decimal128(18, 2)",False,Rival regular INR,Required
+supporting,competitor_inputs,discount,double,False,Rival cut,Required
+supporting,cost_inputs,style_id,int64,True,Source style key,Required
+supporting,cost_inputs,style_median_inr,"decimal128(18, 3)",False,Reference INR,Required
+supporting,cost_inputs,cost_ratio,double,False,Cost fraction,Required
+supporting,outcomes,style_id,int64,True,Source style key,Required
+supporting,outcomes,store_id,int64,True,Shop join key,Required
+supporting,outcomes,week_id,int64,True,Global scenario week key,Required
+supporting,outcomes,expected_demand,double,False,Marginal pre-stock expected units including group price lift,Required
+supporting,outcomes,demand_units,int64,False,Replay of rounded correlated empirical counts plus incremental Poisson purchases,Required
+supporting,outcomes,gross_profit,"decimal128(18, 2)",False,Net revenue minus COGS,Required
+supporting,outcomes,below_cost,bool,False,Offered price below unit cost,Required
+supporting,outcomes,unfilled_units,int64,False,Requests minus stock-constrained sales,Required
+supporting,product_demand_factors,style_id,int64,True,Source style key,Required
+supporting,product_demand_factors,evidence,int64,False,Number of eligible observations,Required
+supporting,product_demand_factors,observed,double,False,Eligible signed-unit subtotal,No eligible evidence. Use neutral multiplier.
+supporting,product_demand_factors,expected,double,False,Comparable subtotal,No eligible evidence. Use neutral multiplier.
+supporting,product_demand_factors,latest_end,date32[day],False,Product cutoff,No eligible evidence. Use neutral multiplier.
+supporting,product_demand_factors,raw_ratio,double,False,Relative volume,No eligible evidence. Use neutral multiplier.
+supporting,product_demand_factors,weight,double,False,Shrinkage weight,Required
+supporting,product_demand_factors,multiplier,double,False,Style effect,Required
+supporting,product_demand_factors,clipped,bool,False,Limit flag,Required
+supporting,product_demand_factors,eligible,bool,False,Enough evidence,Required
+supporting,product_demand_factors,product_group_name,string,False,Apparel family,Required
+supporting,season_mapping,source_season_id,string,True,Original cohort key,Required
+supporting,season_mapping,season_id,string,False,Scenario season key,Required
+supporting,shared_inputs,style_id,int64,True,Source style key,Required
+supporting,shared_inputs,store_id,int64,True,Shop join key,Required
+supporting,shared_inputs,week_id,int64,True,Global scenario week key,Required
+supporting,shared_inputs,lifecycle_week_index,int64,False,Pair age,Required
+supporting,shared_inputs,base_rate,double,False,Empirical launch margin mean times store factor,Required
+supporting,shared_inputs,age_factor,double,False,Store-adjusted regular age mean including tail decay divided by launch base rate; zero if denominator zero,Required
+supporting,shared_inputs,initial_stock,int64,False,"Actual launch opening allocation, zero thereafter",Required
+supporting,shared_inputs,planned_receipts,int64,False,Pipeline and dynamic arrivals due this week,Required
+supporting,shared_inputs,uniform,double,False,Gaussian copula quantile from pair and continuous weekly shocks,Required

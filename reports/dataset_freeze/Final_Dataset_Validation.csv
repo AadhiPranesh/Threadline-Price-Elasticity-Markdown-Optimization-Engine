@@ -1,0 +1,213 @@
+test,status,evidence
+SCH-DIM_PRODUCT,PASS,"6 columns; missing=[], extra=[], mismatches=[]"
+UNQ-DIM_PRODUCT-FULL,PASS,0 duplicate rows
+UNQ-DIM_PRODUCT-PK,PASS,"null_rows=0, duplicate_keys=0"
+CMP-DIM_PRODUCT-REQ,PASS,"0 unexpected NULL cells across 32,130 required cells"
+SCH-DIM_STORE,PASS,"6 columns; missing=[], extra=[], mismatches=[]"
+UNQ-DIM_STORE-FULL,PASS,0 duplicate rows
+UNQ-DIM_STORE-PK,PASS,"null_rows=0, duplicate_keys=0"
+UNQ-DIM_STORE-UQ2,PASS,0 duplicates across 110 non-null rows
+CMP-DIM_STORE-store_code,PASS,"total_null=1, non_online_null=0"
+CMP-DIM_STORE-city_name,PASS,"total_null=1, non_online_null=0"
+CMP-DIM_STORE-REQ,PASS,0 unexpected NULL cells across 444 required cells
+SCH-DIM_SEASON,PASS,"5 columns; missing=[], extra=[], mismatches=[]"
+UNQ-DIM_SEASON-FULL,PASS,0 duplicate rows
+UNQ-DIM_SEASON-PK,PASS,"null_rows=0, duplicate_keys=0"
+UNQ-DIM_SEASON-UQ2,PASS,0 duplicates across 6 non-null rows
+CMP-DIM_SEASON-REQ,PASS,0 unexpected NULL cells across 30 required cells
+SCH-DIM_SEASON_WEEK,PASS,"7 columns; missing=[], extra=[], mismatches=[]"
+UNQ-DIM_SEASON_WEEK-FULL,PASS,0 duplicate rows
+UNQ-DIM_SEASON_WEEK-PK,PASS,"null_rows=0, duplicate_keys=0"
+UNQ-DIM_SEASON_WEEK-UQ2,PASS,0 duplicates across 156 non-null rows
+CMP-DIM_SEASON_WEEK-REQ,PASS,"0 unexpected NULL cells across 1,092 required cells"
+SCH-DIM_PROMOTION,PASS,"5 columns; missing=[], extra=[], mismatches=[]"
+UNQ-DIM_PROMOTION-FULL,PASS,0 duplicate rows
+UNQ-DIM_PROMOTION-PK,PASS,"null_rows=0, duplicate_keys=0"
+CMP-DIM_PROMOTION-REQ,PASS,0 unexpected NULL cells across 55 required cells
+SCH-FACT_WEEKLY_SALES,PASS,"11 columns; missing=[], extra=[], mismatches=[]"
+UNQ-FACT_WEEKLY_SALES-FULL,PASS,0 duplicate rows
+UNQ-FACT_WEEKLY_SALES-PK,PASS,"null_rows=0, duplicate_keys=0"
+UNQ-FACT_WEEKLY_SALES-UQ2,PASS,"0 duplicates across 1,848,276 non-null rows"
+CMP-FACT_WEEKLY_SALES-REQ,PASS,"0 unexpected NULL cells across 20,331,036 required cells"
+SCH-FACT_PRICE_HISTORY,PASS,"8 columns; missing=[], extra=[], mismatches=[]"
+UNQ-FACT_PRICE_HISTORY-FULL,PASS,0 duplicate rows
+UNQ-FACT_PRICE_HISTORY-PK,PASS,"null_rows=0, duplicate_keys=0"
+CMP-FACT_PRICE_HISTORY-REQ,PASS,"0 unexpected NULL cells across 14,786,208 required cells"
+SCH-FACT_INVENTORY,PASS,"9 columns; missing=[], extra=[], mismatches=[]"
+UNQ-FACT_INVENTORY-FULL,PASS,0 duplicate rows
+UNQ-FACT_INVENTORY-PK,PASS,"null_rows=0, duplicate_keys=0"
+UNQ-FACT_INVENTORY-UQ2,PASS,"0 duplicates across 1,848,276 non-null rows"
+CMP-FACT_INVENTORY-days_out_of_stock,WARNING,"non_null=1,696,351 (91.78%), null=151,925 (8.22%)"
+CMP-FACT_INVENTORY-REQ,PASS,"0 unexpected NULL cells across 14,786,208 required cells"
+SCH-FACT_PROMOTION_STYLE,PASS,"7 columns; missing=[], extra=[], mismatches=[]"
+UNQ-FACT_PROMOTION_STYLE-FULL,PASS,0 duplicate rows
+UNQ-FACT_PROMOTION_STYLE-PK,PASS,"null_rows=0, duplicate_keys=0"
+UNQ-FACT_PROMOTION_STYLE-UQ2,PASS,"0 duplicates across 39,986 non-null rows"
+UNQ-FACT_PROMOTION_STYLE-UQ3,PASS,"0 duplicates across 39,986 non-null rows"
+CMP-FACT_PROMOTION_STYLE-REQ,PASS,"0 unexpected NULL cells across 279,902 required cells"
+SCH-FACT_COMPETITOR_PRICE,PASS,"9 columns; missing=[], extra=[], mismatches=[]"
+UNQ-FACT_COMPETITOR_PRICE-FULL,PASS,0 duplicate rows
+UNQ-FACT_COMPETITOR_PRICE-PK,PASS,"null_rows=0, duplicate_keys=0"
+UNQ-FACT_COMPETITOR_PRICE-UQ2,PASS,"0 duplicates across 393,969 non-null rows"
+CMP-FACT_COMPETITOR_PRICE-REQ,PASS,"0 unexpected NULL cells across 3,545,721 required cells"
+INT-MANIFEST-SHA,PASS,"142/142 matched, 0 mismatches"
+INT-CSV-PARQUET-PARITY,PASS,"35/35 identical (5,984,422 rows)"
+RNG-DIM_PRODUCT-CAT,PASS,"invalid_cat=0, invalid_group=0"
+RNG-DIM_PRODUCT-COST,PASS,"min=73.55, max=3102.75, non_positive=0"
+BUS-DIM_PRODUCT-COST_FORMULA,PASS,"paise_mismatches=0, ratio_bound_violations=0"
+BUS-DIM_STORE-CHANNELS,PASS,"0 violations (physical=110, online=1)"
+SYN-DIM_STORE-GEO,PASS,"{'Delhi': 15, 'Jaipur': 13, 'Mumbai': 12, 'Bengaluru': 12, 'Chennai': 11, 'Pune': 10, 'Hyderabad': 10, 'Kolkata': 9, 'Bhubaneswar': 7, 'Bhopal': 6, 'Indore': 5}"
+TMP-DIM_SEASON-SPAN,PASS,6 seasons; span days=[181]
+TMP-DIM_SEASON-GAP,WARNING,1 inter-season gap(s): ['AW18 (2018-12-30) -> SS19 (2019-01-07): 7d gap']
+REF-DIM_SEASON_WEEK-SEASON,PASS,0 orphans across 156 weeks
+TMP-DIM_SEASON_WEEK-DATES,PASS,0 invalid week rows
+REF-SALES-PROD,PASS,"0 orphans out of 1,848,276"
+REF-SALES-STORE,PASS,"0 orphans out of 1,848,276"
+REF-SALES-WEEK,PASS,"0 orphans out of 1,848,276"
+REF-PRICE-PROD,PASS,"0 orphans out of 1,848,276"
+REF-PRICE-STORE,PASS,"0 orphans out of 1,848,276"
+REF-PRICE-WEEK,PASS,"0 orphans out of 1,848,276"
+REF-INV-PROD,PASS,"0 orphans out of 1,848,276"
+REF-INV-STORE,PASS,"0 orphans out of 1,848,276"
+REF-INV-WEEK,PASS,"0 orphans out of 1,848,276"
+REF-PROMO-DIM,PASS,"0 orphans out of 39,986"
+REF-PROMO-PROD,PASS,"0 orphans out of 39,986"
+REF-PROMO-STORE,PASS,"0 orphans out of 39,986"
+REF-PROMO-WEEK,PASS,"0 orphans out of 39,986"
+REF-COMP-PROD,PASS,"0 orphans out of 393,969"
+REF-COMP-WEEK,PASS,"0 orphans out of 393,969"
+REF-DIM-COVERAGE,PASS,"unused styles=0, stores=0, weeks=0, promos=0"
+RNG-FACT_WEEKLY_SALES-VALUES,PASS,"neg_sold=0, nonzero_ret=0, neg_rep=0, age_oob=0, neg_rev=0, neg_cogs=0"
+RNG-FACT_PRICE_HISTORY-VALUES,PASS,"reg<=0:0, off<=0:0, off>reg:0, disc_oob:0, md_inv:0, ptype_inv:0"
+RNG-FACT_INVENTORY-VALUES,PASS,"open<0:0, close<0:0, rec<0:0, other!=0:0, dos_inv:0"
+RNG-FACT_PROMOTION_STYLE-VALUES,PASS,"days!=7:0, disc_inv:0"
+RNG-FACT_COMPETITOR_PRICE-VALUES,PASS,"price<=0:0, name_inv:0, mkt_inv:0, curr_inv:0"
+TMP-FACT_WEEKLY_SALES-LIFECYCLE,PASS,"age_mismatch=0, pre_launch=0, coverage_diff=0"
+BUS-FACT_PRICE_HISTORY-POLICY,PASS,"md:0, disc:0, ptype:0, stack:0, round:0, reg_assort:0"
+BUS-FACT_PRICE_HISTORY-BELOW_COST_REGULAR,WARNING,"1,183 of 815,581 regular weeks (0.1450%) below unit_cost"
+BUS-FACT_PRICE_HISTORY-BELOW_COST_ALL,WARNING,"51,986 of 1,848,276 weeks (2.81%) below unit_cost"
+BUS-FACT_WEEKLY_SALES-FINANCE,PASS,"rep_diff=0, zflag_diff=0, rev_diff=0, cogs_diff=0; Rev=INR 2,464,454,531.82, COGS=INR 1,327,078,387.97"
+BUS-FACT_INVENTORY-BALANCE,PASS,"continuity=0, balance=0, init=0, receipts=0, cap=0, unfilled=0"
+BUS-FACT_INVENTORY-STOCKOUT_RULE,PASS,"rule_mismatches=0; 0:1,435,765, 7:260,586, NULL:151,925"
+BUS-FACT_COMPETITOR_PRICE-RULES,PASS,"date=0, round=0, tier=0"
+CRS-WEEKLY-1TO1,PASS,"sales-price_diff=0, sales-inv_diff=0"
+CRS-PROMO-ELIGIBILITY,PASS,"eligibility_diff=0, depth_err=0"
+CRS-COMP-MULTIPLICITY,PASS,"grain_diff=0, active_sw_diff=0; naive join multiplies sales 3x"
+SYN-DEMAND-DGP,PASS,"base_err=0, age_err=0, mu_err=0, cdf_err=0"
+SYN-STORE-DISPERSION,WARNING,Store weekly-mean SD = 0.1151 (Style SD = 0.2717)
+SYN-AGE-TAIL-FLOOR,NOT APPLICABLE,"587,247 extrapolated positions. The final decay floor applies relative to age 11 and does not have the legacy launch-relative interpretation."
+STAT-ZERO-SALES,WARNING,"891,590 zero-sales weeks (48.24%)"
+EXT-REAL-ELASTICITY,NOT VERIFIED,Group elasticities are synthetic parameters. The archived uniform −1.5 scenario is the sensitivity baseline.
+EXT-REAL-COSTS-PRICES,NOT VERIFIED,Not verifiable (Visuelle 2.0 provides normalized indices only; no cost data in source).
+ORG-DIM_PRODUCT-PRESERVATION,PASS,5355 styles matched=True
+ORG-DIM_STORE-PRESERVATION,PASS,"110/110 matched, diff=0"
+ORG-PAIR-PRICE-SCALING,PASS,"pair_match=True, price_scale_diff=0"
+ORG-HISTORICAL-PANEL,PASS,"0 discrepancies across 1,282,200 rows"
+ORG-HISTORICAL-RESTOCKS,PASS,"949,766 total rows (matched=412,793, unmatched=536,973)"
+TMP-HISTORICAL-VS-SEASON-BOUNDARIES,WARNING,"10,295 of 106,850 pairs (9.64%) have release_date outside assumed season span (before=9,201, after=1,094)"
+DOC-STOCKOUT-DRIFT,PASS,151925 nulls in actual facts and release metadata
+DOC-ER-V7-DELTA,PASS,"Reconciled V7.1 artifacts present=True, store_code_included=True, total_attrs=73"
+DOC-PROVENANCE-TAXONOMY,PASS,"73/73 aligned ({'Original': 12, 'Synthetic-dependent': 42, 'Synthetic': 12, 'Derived': 2, 'Mixed': 5}), mismatches=0"
+protected dim_product.csv,PASS,SHA-256
+protected dim_season.csv,PASS,SHA-256
+protected dim_season_week.csv,PASS,SHA-256
+protected dim_store.csv,PASS,SHA-256
+protected fact_competitor_price\AW17.csv,PASS,SHA-256
+protected fact_competitor_price\AW18.csv,PASS,SHA-256
+protected fact_competitor_price\AW19.csv,PASS,SHA-256
+protected fact_competitor_price\SS17.csv,PASS,SHA-256
+protected fact_competitor_price\SS18.csv,PASS,SHA-256
+protected fact_competitor_price\SS19.csv,PASS,SHA-256
+SS17 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+SS17 ledger,PASS,"stock cap, carry, profit"
+SS17 chronology,PASS,demand and receipt fit
+SS17 campaign links,PASS,one active campaign per promoted key
+SS17 mandatory markdown,PASS,all price fields from week 18
+AW17 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+AW17 ledger,PASS,"stock cap, carry, profit"
+AW17 chronology,PASS,demand and receipt fit
+AW17 campaign links,PASS,one active campaign per promoted key
+AW17 mandatory markdown,PASS,all price fields from week 18
+SS18 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+SS18 ledger,PASS,"stock cap, carry, profit"
+SS18 chronology,PASS,demand and receipt fit
+SS18 campaign links,PASS,one active campaign per promoted key
+SS18 mandatory markdown,PASS,all price fields from week 18
+AW18 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+AW18 ledger,PASS,"stock cap, carry, profit"
+AW18 chronology,PASS,demand and receipt fit
+AW18 campaign links,PASS,one active campaign per promoted key
+AW18 mandatory markdown,PASS,all price fields from week 18
+SS19 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+SS19 ledger,PASS,"stock cap, carry, profit"
+SS19 chronology,PASS,demand and receipt fit
+SS19 campaign links,PASS,one active campaign per promoted key
+SS19 mandatory markdown,PASS,all price fields from week 18
+AW19 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+AW19 ledger,PASS,"stock cap, carry, profit"
+AW19 chronology,PASS,demand and receipt fit
+AW19 campaign links,PASS,one active campaign per promoted key
+AW19 mandatory markdown,PASS,all price fields from week 18
+input immutability,PASS,37
+SS17 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+SS17 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+SS17 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+SS17 week mapping and price,PASS,calendar overlap and half-up cents
+AW17 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+AW17 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+AW17 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+AW17 week mapping and price,PASS,calendar overlap and half-up cents
+SS18 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+SS18 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+SS18 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+SS18 week mapping and price,PASS,calendar overlap and half-up cents
+AW18 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+AW18 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+AW18 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+AW18 week mapping and price,PASS,calendar overlap and half-up cents
+SS19 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+SS19 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+SS19 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+SS19 week mapping and price,PASS,calendar overlap and half-up cents
+AW19 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+AW19 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+AW19 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+AW19 week mapping and price,PASS,calendar overlap and half-up cents
+unique exposure IDs,PASS,all seasons
+attribute_provenance.csv coverage DIM_PRODUCT,PASS,6
+attribute_provenance.csv coverage DIM_PROMOTION,PASS,5
+attribute_provenance.csv coverage DIM_SEASON,PASS,5
+attribute_provenance.csv coverage DIM_SEASON_WEEK,PASS,7
+attribute_provenance.csv coverage DIM_STORE,PASS,6
+attribute_provenance.csv coverage FACT_COMPETITOR_PRICE,PASS,9
+attribute_provenance.csv coverage FACT_INVENTORY,PASS,9
+attribute_provenance.csv coverage FACT_PRICE_HISTORY,PASS,8
+attribute_provenance.csv coverage FACT_PROMOTION_STYLE,PASS,7
+attribute_provenance.csv coverage FACT_WEEKLY_SALES,PASS,11
+dataset_dictionary.csv coverage DIM_PRODUCT,PASS,6
+dataset_dictionary.csv coverage DIM_PROMOTION,PASS,5
+dataset_dictionary.csv coverage DIM_SEASON,PASS,5
+dataset_dictionary.csv coverage DIM_SEASON_WEEK,PASS,7
+dataset_dictionary.csv coverage DIM_STORE,PASS,6
+dataset_dictionary.csv coverage FACT_COMPETITOR_PRICE,PASS,9
+dataset_dictionary.csv coverage FACT_INVENTORY,PASS,9
+dataset_dictionary.csv coverage FACT_PRICE_HISTORY,PASS,8
+dataset_dictionary.csv coverage FACT_PROMOTION_STYLE,PASS,7
+dataset_dictionary.csv coverage FACT_WEEKLY_SALES,PASS,11
+original sales.csv,PASS,Matches previously verified original release
+original price_discount_series.csv,PASS,Matches previously verified original release
+original restocks.csv,PASS,Matches previously verified original release
+original customer_data.csv,PASS,Matches previously verified original release
+persistence regression,PASS,descriptive guardrails 0.05 correlation and 0.15 units. Cohort means on physical ages 0–11
+Causal elasticity,WARN,"Elasticities are scenario settings. Seasonal timing, selection and inventory confound historical associations."
+Source coverage,WARN,"Festive brand creatives provide timing context. End dates, achieved discounts and conversion are unknown."
+predictor contract,PASS,"14 established pre-week predictors. No response parameters, same-week outcomes or financial targets."
+response sensitivity,PASS,"paired scenario unit totals rise across 0.75x, 1x and 1.25x elasticity magnitudes"
+promotion variation,PASS,variable event depth and weekly exposure
+Full reproducibility,PASS,38 candidate files bit-identical to fresh replay
+Historical byte preservation,PASS,"All historical partitions, CSVs, previews and archive"
+CSV rollback rehearsal,PASS,38 archive members matched manifest
+Split stability,PASS,"Ordered sales keys and lifecycle ages unchanged, merchant weeks and season definitions byte-identical"
+Dynamic support reconstruction,PASS,Six outcome and shared-input partitions rebuilt from final replay; exact gross profit and stock cap
+Deployment scope,PASS,"CSV, Parquet, synthetic archive and samples synchronized. Prior downstream derivatives are superseded."
+Preprocessing source contract,PASS,15 read-only readiness checks. No feature generation or dataset build.
