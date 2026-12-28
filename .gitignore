@@ -1,0 +1,28 @@
+# Python and editors
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.vscode/
+.env
+
+# Raw source data: get it from the Visuelle 2.0 page, not from this repo
+/visuelle2/
+
+# Large generated data (rebuilt or shared separately)
+/data/final_dataset/historical/
+/data/final_dataset/historical_csv/
+/data/final_dataset/samples/
+/data/final_dataset/supporting/
+/data/final_dataset/synthetic/
+/data/final_dataset/synthetic_csv/
+/data/processed/**/*.parquet
+/data/processed/**/*.csv
+/reports/**/candidate/
+/preprocessing/preprocessing_dataset/*.csv
+
+# Local only
+/backups/
+/private_notes/
+*.zip
+*.lnk
