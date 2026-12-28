@@ -38,9 +38,11 @@ LightGBM forecasts best but credits the week, not the price, for most of the mar
 | `stage13/`, `stage14/` | Baseline and elasticity models |
 | `reports/` | Current results for each stage |
 | `data/final_dataset/` | Data dictionary, provenance and file hashes (no data) |
+| [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Model card: uses, scores, limits and risks |
 | `docs/` | Methodology and ER diagram |
 | `EDA/EDA_TL-V7.2-FINAL-01.ipynb`, `reports/eda/` | Current EDA |
-| `dataset/`, `preprocessing/`, other files in `EDA/` | **Earlier release**, kept for history; numbers differ from the current one |
+| `preprocessing/`, other files in `EDA/` | Work on the **earlier release**, kept for history; numbers differ from the current one |
+| Tag [`dataset-v1`](https://github.com/AadhiPranesh/Threadline-Price-Elasticity-Markdown-Optimization-Engine/tree/dataset-v1/dataset) | The earlier dataset itself, no longer on `main` |
 
 ## Running the models
 
