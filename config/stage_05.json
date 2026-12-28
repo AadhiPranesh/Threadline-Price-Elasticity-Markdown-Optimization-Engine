@@ -1,0 +1,261 @@
+{
+  "configuration_version": 1,
+  "schema": "Threadline V7",
+  "source": {
+    "root": "A:\\Threadline-Price-Elasticity-Markdown-Optimization-Engine\\visuelle2",
+    "files": {
+      "sales": "sales.csv",
+      "price_discounts": "price_discount_series.csv",
+      "receipts": "restocks.csv",
+      "category_labels": "category_labels.csv"
+    },
+    "lifecycle_positions": 12,
+    "expected": {
+      "styles": 5355,
+      "stores": 110,
+      "pairs": 106850,
+      "weekly_positions": 1282200
+    }
+  },
+  "outputs": {
+    "historical": "data/processed/historical",
+    "simulation": "data/processed/simulation",
+    "reports": "reports/stage_05"
+  },
+  "taxonomy": {
+    "version": "pilot-v1",
+    "groups": {
+      "Topwear": [
+        "long sleeve",
+        "sleeveless",
+        "solid color top",
+        "short sleeves",
+        "patterned top",
+        "drop sleeve",
+        "printed shirt"
+      ],
+      "Bottomwear": [
+        "culottes",
+        "capris",
+        "gitana skirt",
+        "miniskirt",
+        "shorts"
+      ],
+      "Dresses": [
+        "doll dress",
+        "long dress",
+        "kimono dress",
+        "trapeze dress",
+        "sheath dress",
+        "shirt dress",
+        "maxi"
+      ],
+      "Outerwear": [
+        "long coat",
+        "medium coat",
+        "short coat",
+        "short cardigan",
+        "medium cardigan",
+        "long duster",
+        "long cardigan"
+      ],
+      "One-piece wear": [
+        "jumpsuit"
+      ]
+    },
+    "provisional_mappings": {
+      "maxi": "Assigned to Dresses for the pilot. Verify the source meaning before using this mapping as a merchant taxonomy.",
+      "cardigans": "Assigned to Outerwear for the pilot."
+    }
+  },
+  "simulation": {
+    "seed": 42,
+    "country_code": "IN",
+    "currency_code": "INR",
+    "stores": {
+      "online_id": 1000,
+      "online_region": "Nationwide",
+      "online_reference_price": "style_median_across_original_shops",
+      "physical_geography": {
+        "South": {
+          "Bengaluru": 12,
+          "Chennai": 11,
+          "Hyderabad": 10
+        },
+        "North": {
+          "Delhi": 15,
+          "Jaipur": 13
+        },
+        "West": {
+          "Mumbai": 12,
+          "Pune": 10
+        },
+        "East": {
+          "Kolkata": 9,
+          "Bhubaneswar": 7
+        },
+        "Central": {
+          "Bhopal": 6,
+          "Indore": 5
+        }
+      }
+    },
+    "calendar": {
+      "season_type": "SS",
+      "season_year": 2021,
+      "anchor": "first_monday_of_january",
+      "weeks": 26,
+      "autumn_offset_weeks": 26,
+      "launch_week_min": 1,
+      "launch_week_max": 20,
+      "late_launch_markdown": "prevailing"
+    },
+    "samples": {
+      "smoke": {
+        "physical_pairs": 5,
+        "online_styles": 1
+      },
+      "pilot": {
+        "physical_pairs": 100,
+        "online_styles": 8
+      },
+      "physical_strata": "product_group"
+    },
+    "price": {
+      "scale_method": "fixed_candidate",
+      "scale_candidate": 19498.07,
+      "reference_median_target_inr": 1500,
+      "rounding_decimal_places": 2,
+      "rounding_mode": "half_up",
+      "profile_quantiles": [
+        0,
+        0.01,
+        0.5,
+        0.95,
+        0.99,
+        1
+      ]
+    },
+    "cost": {
+      "ratio_order": [
+        "minimum",
+        "mode",
+        "maximum"
+      ],
+      "triangular_cost_ratios": {
+        "Topwear": [
+          0.3,
+          0.4,
+          0.5
+        ],
+        "Bottomwear": [
+          0.35,
+          0.45,
+          0.55
+        ],
+        "Dresses": [
+          0.3,
+          0.45,
+          0.55
+        ],
+        "Outerwear": [
+          0.4,
+          0.5,
+          0.6
+        ],
+        "One-piece wear": [
+          0.3,
+          0.45,
+          0.55
+        ]
+      },
+      "reference": "median_regular_price_across_original_shops"
+    },
+    "policies": {
+      "baseline": {
+        "markdown_steps": [
+          {
+            "from_week": 18,
+            "discount_fraction": 0.3
+          },
+          {
+            "from_week": 23,
+            "discount_fraction": 0.5
+          }
+        ]
+      }
+    },
+    "promotions": {
+      "stacking": false,
+      "campaigns": [
+        {
+          "name": "Season Festival",
+          "type": "FESTIVAL",
+          "first_week": 8,
+          "last_week": 8,
+          "discount_fraction": 0.15,
+          "eligible_groups": [
+            "Topwear",
+            "Dresses"
+          ],
+          "eligible_channels": [
+            "PHYSICAL",
+            "ONLINE"
+          ]
+        },
+        {
+          "name": "Mid-Season Special",
+          "type": "SPECIAL",
+          "first_week": 14,
+          "last_week": 14,
+          "discount_fraction": 0.1,
+          "eligible_groups": [
+            "Bottomwear",
+            "Outerwear",
+            "One-piece wear"
+          ],
+          "eligible_channels": [
+            "PHYSICAL",
+            "ONLINE"
+          ]
+        }
+      ]
+    },
+    "demand": {
+      "distribution": "poisson",
+      "elasticity": -1.5,
+      "elasticity_sensitivity": [
+        -0.5,
+        -1,
+        -1.5,
+        -2
+      ],
+      "calibration_cutoff_exclusive": "2019-05-06",
+      "calibration_basis": "nonnegative_reported_units_at_zero_discount",
+      "calibration_pool": "product_group_with_global_fallback",
+      "base_lifecycle_index": 0,
+      "minimum_calibration_observations": 30,
+      "late_age_weekly_multiplier": 0.9,
+      "lifecycle_factor_floor": 0.2,
+      "additional_promotion_multiplier": 1,
+      "online_demand_multiplier": 1
+    },
+    "inventory": {
+      "opening_stock_cover_weeks": 8,
+      "receipts": [
+        {
+          "lifecycle_index": 4,
+          "base_demand_cover_weeks": 2
+        },
+        {
+          "lifecycle_index": 8,
+          "base_demand_cover_weeks": 2
+        }
+      ],
+      "receipt_timing": "before_weekly_demand",
+      "returns_units_per_week": 0,
+      "other_movements_units_per_week": 0,
+      "days_out_of_stock": null
+    }
+  }
+}

@@ -1,0 +1,101 @@
+test,status,evidence
+protected dim_product.csv,PASS,SHA-256
+protected dim_season.csv,PASS,SHA-256
+protected dim_season_week.csv,PASS,SHA-256
+protected dim_store.csv,PASS,SHA-256
+protected fact_competitor_price\AW17.csv,PASS,SHA-256
+protected fact_competitor_price\AW18.csv,PASS,SHA-256
+protected fact_competitor_price\AW19.csv,PASS,SHA-256
+protected fact_competitor_price\SS17.csv,PASS,SHA-256
+protected fact_competitor_price\SS18.csv,PASS,SHA-256
+protected fact_competitor_price\SS19.csv,PASS,SHA-256
+SS17 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+SS17 ledger,PASS,"stock cap, carry, profit"
+SS17 chronology,PASS,demand and receipt fit
+SS17 campaign links,PASS,one active campaign per promoted key
+SS17 mandatory markdown,PASS,all price fields from week 18
+AW17 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+AW17 ledger,PASS,"stock cap, carry, profit"
+AW17 chronology,PASS,demand and receipt fit
+AW17 campaign links,PASS,one active campaign per promoted key
+AW17 mandatory markdown,PASS,all price fields from week 18
+SS18 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+SS18 ledger,PASS,"stock cap, carry, profit"
+SS18 chronology,PASS,demand and receipt fit
+SS18 campaign links,PASS,one active campaign per promoted key
+SS18 mandatory markdown,PASS,all price fields from week 18
+AW18 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+AW18 ledger,PASS,"stock cap, carry, profit"
+AW18 chronology,PASS,demand and receipt fit
+AW18 campaign links,PASS,one active campaign per promoted key
+AW18 mandatory markdown,PASS,all price fields from week 18
+SS19 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+SS19 ledger,PASS,"stock cap, carry, profit"
+SS19 chronology,PASS,demand and receipt fit
+SS19 campaign links,PASS,one active campaign per promoted key
+SS19 mandatory markdown,PASS,all price fields from week 18
+AW19 baseline replay,PASS,"all weekly sales, receipts and closing balances"
+AW19 ledger,PASS,"stock cap, carry, profit"
+AW19 chronology,PASS,demand and receipt fit
+AW19 campaign links,PASS,one active campaign per promoted key
+AW19 mandatory markdown,PASS,all price fields from week 18
+input immutability,PASS,37
+SS17 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+SS17 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+SS17 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+SS17 week mapping and price,PASS,calendar overlap and half-up cents
+AW17 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+AW17 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+AW17 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+AW17 week mapping and price,PASS,calendar overlap and half-up cents
+SS18 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+SS18 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+SS18 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+SS18 week mapping and price,PASS,calendar overlap and half-up cents
+AW18 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+AW18 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+AW18 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+AW18 week mapping and price,PASS,calendar overlap and half-up cents
+SS19 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+SS19 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+SS19 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+SS19 week mapping and price,PASS,calendar overlap and half-up cents
+AW19 readback keys and schema,PASS,"same ordered keys, weekly rows, splits and business columns"
+AW19 protected attributes,PASS,"IDs, ages, returns, movements and base prices"
+AW19 serialized ledger,PASS,"all stock, durations, revenue and cost rows"
+AW19 week mapping and price,PASS,calendar overlap and half-up cents
+unique exposure IDs,PASS,all seasons
+attribute_provenance.csv coverage DIM_PRODUCT,PASS,6
+attribute_provenance.csv coverage DIM_PROMOTION,PASS,5
+attribute_provenance.csv coverage DIM_SEASON,PASS,5
+attribute_provenance.csv coverage DIM_SEASON_WEEK,PASS,7
+attribute_provenance.csv coverage DIM_STORE,PASS,6
+attribute_provenance.csv coverage FACT_COMPETITOR_PRICE,PASS,9
+attribute_provenance.csv coverage FACT_INVENTORY,PASS,9
+attribute_provenance.csv coverage FACT_PRICE_HISTORY,PASS,8
+attribute_provenance.csv coverage FACT_PROMOTION_STYLE,PASS,7
+attribute_provenance.csv coverage FACT_WEEKLY_SALES,PASS,11
+dataset_dictionary.csv coverage DIM_PRODUCT,PASS,6
+dataset_dictionary.csv coverage DIM_PROMOTION,PASS,5
+dataset_dictionary.csv coverage DIM_SEASON,PASS,5
+dataset_dictionary.csv coverage DIM_SEASON_WEEK,PASS,7
+dataset_dictionary.csv coverage DIM_STORE,PASS,6
+dataset_dictionary.csv coverage FACT_COMPETITOR_PRICE,PASS,9
+dataset_dictionary.csv coverage FACT_INVENTORY,PASS,9
+dataset_dictionary.csv coverage FACT_PRICE_HISTORY,PASS,8
+dataset_dictionary.csv coverage FACT_PROMOTION_STYLE,PASS,7
+dataset_dictionary.csv coverage FACT_WEEKLY_SALES,PASS,11
+original sales.csv,PASS,Matches previously verified original release
+original price_discount_series.csv,PASS,Matches previously verified original release
+original restocks.csv,PASS,Matches previously verified original release
+original customer_data.csv,PASS,Matches previously verified original release
+persistence regression,PASS,descriptive guardrails 0.05 correlation and 0.15 units. Cohort means on physical ages 0–11
+Causal elasticity,WARN,"Elasticities are scenario settings. Seasonal timing, selection and inventory confound historical associations."
+Source coverage,WARN,"Festive brand creatives provide timing context. End dates, achieved discounts and conversion are unknown."
+Deployment scope,WARN,Candidate covers business CSVs. Parquet and derived modeling tables require synchronized rebuild before promotion of the full project.
+predictor contract,PASS,"14 established pre-week predictors. No response parameters, same-week outcomes or financial targets."
+response sensitivity,PASS,"paired scenario unit totals rise across 0.75x, 1x and 1.25x elasticity magnitudes"
+promotion variation,PASS,variable event depth and weekly exposure
+full deterministic replay,PASS,38 files plus sensitivity statistics have identical SHA-256
+backup restoration,PASS,38 files restored to an empty directory and verified against working hashes
+working release unchanged,PASS,all working file hashes match after restoration rehearsal

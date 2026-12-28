@@ -1,0 +1,20 @@
+{
+  "predictors": [
+    "category_name",
+    "color",
+    "fabric",
+    "channel_type",
+    "region",
+    "season_name",
+    "week_of_season",
+    "lifecycle_week_index",
+    "opening_stock_units",
+    "log_relative_price",
+    "lag1_units_sold",
+    "lag1_discount_fraction",
+    "lag1_days_out_of_stock",
+    "lag1_comp_price_mean_inr"
+  ],
+  "target": "units_sold",
+  "test_seasons": 1
+}
