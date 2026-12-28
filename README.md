@@ -12,7 +12,7 @@ Threadline is a fictional fashion retailer. This project estimates how demand ch
 | Preprocessing (Stage 11.1) and EDA (Stage 12) | Done |
 | Baseline demand models (Stage 13) | Done |
 | Poisson and log–log elasticity models (Stage 14) | Done; LightGBM comparison pending |
-| Full-season forecast test | Not started |
+| Full-season forecast test | Done; simulated leftover stock is still too high |
 | Markdown optimizer, API, dashboard, what-if agent | Not started |
 
 ## Current result
@@ -45,6 +45,7 @@ The final test season has not been used. Scores with all seasons, and the reason
 The current data files are not in this repo. Place these in the same relative paths first:
 
 - `data/processed/final_preprocessing/Hybrid_Demand_Modeling_Dataset.parquet`
+- `data/processed/final_preprocessing/Hybrid_Markdown_Optimization_Dataset.parquet` (full-season test only)
 - `data/final_dataset/synthetic/dim_product.parquet`
 - `data/final_dataset/supporting/outcomes/` (over-forecast diagnosis only)
 
@@ -52,6 +53,7 @@ The current data files are not in this repo. Place these in the same relative pa
 pip install -r requirements.txt
 python -B stage13/baseline_models.py
 python -B stage14/elasticity_models.py
+python -B stage14/full_season_test.py
 ```
 
 The scripts check the demand file against the hash in its manifest. Some older dataset-generation scripts still contain local Windows paths and need editing before they run elsewhere.

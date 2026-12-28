@@ -48,7 +48,7 @@ Official validation in detail:
 The validation scores without SS17 are slightly favourable, because looking at validation helped show the SS17 problem. All four splits share the validation weeks, so they are not four independent confirmations. A check on SS18 clearance, which uses no validation data, supports the choice.
 
 - **Static** uses price, product attributes, channel, region, season, age and week of season. It can be used for a whole-season plan.
-- **Rolling** adds opening stock and last week's values. It is a one-week-ahead forecast. For a longer plan, those inputs must be replaced with simulated values week by week, and errors will grow. That longer-horizon error has not been measured.
+- **Rolling** adds opening stock and last week's values. It is a one-week-ahead forecast. For a longer plan, those inputs must be replaced with simulated values week by week, and errors grow slightly. `Full_Season_Test.md` measures this: total season units were within 3% on AW18 and SS19, but leftover stock was too high.
 - MAE and WAPE favour low forecasts when many weeks have zero sales. Poisson deviance judges the average forecast more fairly. On deviance, static Poisson beats Baseline B on all four splits in both versions.
 
 ### Rolling Poisson by segment
@@ -129,8 +129,8 @@ Ridge strength was chosen on the last 9 weeks of each training window, never on 
 
 Use **rolling Poisson, trained without SS17,** as the working model. Before building the optimizer:
 
-1. Measure the rolling model over a full season, feeding in its own simulated sales and stock.
-2. Compare with a monotonic LightGBM model.
+1. Compare with a monotonic LightGBM model.
+2. Judge clearance only by comparing schedules, because simulated leftover stock is too high (see `Full_Season_Test.md`).
 3. Run the optimizer across a range of elasticities, not a single value.
 
 ## 7. Files

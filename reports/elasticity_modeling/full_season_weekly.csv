@@ -1,0 +1,211 @@
+season,start,model,week,sold_actual,sold_sim,opening_actual,opening_sim,received_actual,received_sim
+AW18,whole season,full_simulation,1,1682.0,1578.1833,8103.0,8103.0,0.0,0.71666664
+AW18,whole season,full_simulation,2,3082.0,2842.5166,14734.0,14838.533,2853.0,2133.8667
+AW18,whole season,full_simulation,3,4207.0,4081.4666,22728.0,22352.883,3651.0,3013.3833
+AW18,whole season,full_simulation,4,5667.0,5285.217,30409.0,29521.8,4276.0,3914.8667
+AW18,whole season,full_simulation,5,6502.0,6373.1333,36806.0,35939.45,5130.0,4879.3833
+AW18,whole season,full_simulation,6,8627.0,8249.934,44085.0,43096.7,5699.0,5858.433
+AW18,whole season,full_simulation,7,9947.0,9794.467,49662.0,49210.2,6825.0,7013.6333
+AW18,whole season,full_simulation,8,9305.0,9332.9,54497.0,54386.367,6653.0,7264.4165
+AW18,whole season,full_simulation,9,10249.0,10084.45,60234.0,60706.883,6852.0,7401.75
+AW18,whole season,full_simulation,10,10918.0,10479.5,64898.0,66085.18,7495.0,7555.2
+AW18,whole season,full_simulation,11,11213.0,10894.366,69930.0,71615.88,6837.0,7583.2666
+AW18,whole season,full_simulation,12,11308.0,11173.15,74066.0,76816.78,7001.0,7628.217
+AW18,whole season,full_simulation,13,11542.0,11307.634,77583.0,81095.85,7565.0,7829.25
+AW18,whole season,full_simulation,14,11641.0,11574.917,81891.0,85902.47,7223.0,7718.15
+AW18,whole season,full_simulation,15,12047.0,11786.917,85430.0,90002.7,7630.0,7959.4834
+AW18,whole season,full_simulation,16,11988.0,12087.283,89542.0,94704.266,7462.0,7957.933
+AW18,whole season,full_simulation,17,12373.0,12262.533,93364.0,98922.914,7585.0,8226.467
+AW18,whole season,full_simulation,18,22275.0,21761.916,97142.0,103452.85,9871.0,10209.667
+AW18,whole season,full_simulation,19,21737.0,21269.867,92871.0,100033.6,11295.0,11462.267
+AW18,whole season,full_simulation,20,21944.0,21028.783,91267.0,99064.0,11995.0,12436.017
+AW18,whole season,full_simulation,21,18692.0,17742.283,81318.0,90471.234,12417.0,13009.316
+AW18,whole season,full_simulation,22,16329.0,15288.2,75043.0,85738.266,9603.0,10390.8
+AW18,whole season,full_simulation,23,23471.0,23466.834,68317.0,80840.87,10167.0,10573.517
+AW18,whole season,full_simulation,24,17928.0,18114.1,55013.0,67947.55,7197.0,8253.783
+AW18,whole season,full_simulation,25,13181.0,13137.483,44282.0,58087.234,4717.0,5114.3335
+AW18,whole season,full_simulation,26,8825.0,8852.417,35818.0,50064.082,1870.0,2117.3
+AW18,whole season,full_simulation_old_deliveries,1,1682.0,1571.75,8103.0,8103.0,0.0,0.6333333
+AW18,whole season,full_simulation_old_deliveries,2,3082.0,2845.95,14734.0,14844.884,2853.0,2305.45
+AW18,whole season,full_simulation_old_deliveries,3,4207.0,4072.7334,22728.0,22527.383,3651.0,3284.0334
+AW18,whole season,full_simulation_old_deliveries,4,5667.0,5291.067,30409.0,29975.684,4276.0,4220.55
+AW18,whole season,full_simulation_old_deliveries,5,6502.0,6352.95,36806.0,36693.168,5130.0,5149.4165
+AW18,whole season,full_simulation_old_deliveries,6,8627.0,8235.833,44085.0,44140.633,5699.0,5856.033
+AW18,whole season,full_simulation_old_deliveries,7,9947.0,9774.483,49662.0,50265.832,6825.0,6994.8
+AW18,whole season,full_simulation_old_deliveries,8,9305.0,9336.783,54497.0,55443.15,6653.0,7207.567
+AW18,whole season,full_simulation_old_deliveries,9,10249.0,10051.4,60234.0,61702.934,6852.0,7370.6665
+AW18,whole season,full_simulation_old_deliveries,10,10918.0,10496.85,64898.0,67083.2,7495.0,7527.95
+AW18,whole season,full_simulation_old_deliveries,11,11213.0,10874.85,69930.0,72569.3,6837.0,7444.533
+AW18,whole season,full_simulation_old_deliveries,12,11308.0,11110.917,74066.0,77650.984,7001.0,7569.45
+AW18,whole season,full_simulation_old_deliveries,13,11542.0,11268.45,77583.0,81933.516,7565.0,7735.7
+AW18,whole season,full_simulation_old_deliveries,14,11641.0,11528.967,81891.0,86685.766,7223.0,7620.533
+AW18,whole season,full_simulation_old_deliveries,15,12047.0,11718.65,85430.0,90734.336,7630.0,7798.967
+AW18,whole season,full_simulation_old_deliveries,16,11988.0,12027.017,89542.0,95343.65,7462.0,7849.8667
+AW18,whole season,full_simulation_old_deliveries,17,12373.0,12222.116,93364.0,99514.5,7585.0,8081.25
+AW18,whole season,full_simulation_old_deliveries,18,22275.0,21677.217,97142.0,103939.63,9871.0,10538.15
+AW18,whole season,full_simulation_old_deliveries,19,21737.0,21217.934,92871.0,100933.57,11295.0,11515.767
+AW18,whole season,full_simulation_old_deliveries,20,21944.0,20979.316,91267.0,100069.4,11995.0,12393.45
+AW18,whole season,full_simulation_old_deliveries,21,18692.0,17570.033,81318.0,91483.53,12417.0,10906.866
+AW18,whole season,full_simulation_old_deliveries,22,16329.0,14946.483,75043.0,84820.37,9603.0,8552.816
+AW18,whole season,full_simulation_old_deliveries,23,23471.0,22557.717,68317.0,78426.7,10167.0,9190.6
+AW18,whole season,full_simulation_old_deliveries,24,17928.0,17360.2,55013.0,65059.582,7197.0,8288.0
+AW18,whole season,full_simulation_old_deliveries,25,13181.0,13020.134,44282.0,55987.383,4717.0,6943.4
+AW18,whole season,full_simulation_old_deliveries,26,8825.0,9713.733,35818.0,49910.65,1870.0,5109.0835
+AW18,whole season,full_simulation_known_deliveries,1,1682.0,1581.95,8103.0,8103.0,0.0,0.0
+AW18,whole season,full_simulation_known_deliveries,2,3082.0,2859.7834,14734.0,14834.05,2853.0,2853.0
+AW18,whole season,full_simulation_known_deliveries,3,4207.0,4078.15,22728.0,23050.268,3651.0,3651.0
+AW18,whole season,full_simulation_known_deliveries,4,5667.0,5199.0166,30409.0,30860.117,4276.0,4276.0
+AW18,whole season,full_simulation_known_deliveries,5,6502.0,6227.7,36806.0,37725.1,5130.0,5130.0
+AW18,whole season,full_simulation_known_deliveries,6,8627.0,8005.6333,44085.0,45278.4,5699.0,5699.0
+AW18,whole season,full_simulation_known_deliveries,7,9947.0,9411.95,49662.0,51476.766,6825.0,6825.0
+AW18,whole season,full_simulation_known_deliveries,8,9305.0,8875.083,54497.0,56846.816,6653.0,6653.0
+AW18,whole season,full_simulation_known_deliveries,9,10249.0,9479.366,60234.0,63013.734,6852.0,6852.0
+AW18,whole season,full_simulation_known_deliveries,10,10918.0,9847.033,64898.0,68447.37,7495.0,7495.0
+AW18,whole season,full_simulation_known_deliveries,11,11213.0,10182.816,69930.0,74550.336,6837.0,6837.0
+AW18,whole season,full_simulation_known_deliveries,12,11308.0,10462.684,74066.0,79716.516,7001.0,7001.0
+AW18,whole season,full_simulation_known_deliveries,13,11542.0,10577.8,77583.0,84078.836,7565.0,7565.0
+AW18,whole season,full_simulation_known_deliveries,14,11641.0,10837.517,81891.0,89351.03,7223.0,7223.0
+AW18,whole season,full_simulation_known_deliveries,15,12047.0,11002.6,85430.0,93693.516,7630.0,7630.0
+AW18,whole season,full_simulation_known_deliveries,16,11988.0,11240.417,89542.0,98849.914,7462.0,7462.0
+AW18,whole season,full_simulation_known_deliveries,17,12373.0,11439.7,93364.0,103419.5,7585.0,7585.0
+AW18,whole season,full_simulation_known_deliveries,18,22275.0,20307.65,97142.0,108130.8,9871.0,9871.0
+AW18,whole season,full_simulation_known_deliveries,19,21737.0,19748.6,92871.0,105827.15,11295.0,11295.0
+AW18,whole season,full_simulation_known_deliveries,20,21944.0,19507.85,91267.0,106211.55,11995.0,11995.0
+AW18,whole season,full_simulation_known_deliveries,21,18692.0,16223.333,81318.0,98698.7,12417.0,12417.0
+AW18,whole season,full_simulation_known_deliveries,22,16329.0,13832.684,75043.0,94892.37,9603.0,9603.0
+AW18,whole season,full_simulation_known_deliveries,23,23471.0,21312.982,68317.0,90662.68,10167.0,10167.0
+AW18,whole season,full_simulation_known_deliveries,24,17928.0,16723.467,55013.0,79516.7,7197.0,7197.0
+AW18,whole season,full_simulation_known_deliveries,25,13181.0,12424.983,44282.0,69990.234,4717.0,4717.0
+AW18,whole season,full_simulation_known_deliveries,26,8825.0,8792.267,35818.0,62282.25,1870.0,1870.0
+AW18,from week 18,full_simulation,18,22275.0,21572.916,97142.0,97142.0,9871.0,10454.866
+AW18,from week 18,full_simulation,19,21737.0,21220.9,92871.0,94156.95,11295.0,11546.75
+AW18,from week 18,full_simulation,20,21944.0,21039.35,91267.0,93320.8,11995.0,12395.833
+AW18,from week 18,full_simulation,21,18692.0,17772.5,81318.0,84677.28,12417.0,12969.384
+AW18,from week 18,full_simulation,22,16329.0,15247.934,75043.0,79874.164,9603.0,10419.566
+AW18,from week 18,full_simulation,23,23471.0,23390.268,68317.0,75045.8,10167.0,10583.45
+AW18,from week 18,full_simulation,24,17928.0,18052.45,55013.0,62238.984,7197.0,8309.4
+AW18,from week 18,full_simulation,25,13181.0,13051.4,44282.0,52495.934,4717.0,5169.9834
+AW18,from week 18,full_simulation,26,8825.0,8785.5,35818.0,44614.516,1870.0,2134.05
+AW18,from week 18,full_simulation_old_deliveries,18,22275.0,21563.066,97142.0,97142.0,9871.0,10484.267
+AW18,from week 18,full_simulation_old_deliveries,19,21737.0,21148.916,92871.0,94196.2,11295.0,11485.917
+AW18,from week 18,full_simulation_old_deliveries,20,21944.0,20949.916,91267.0,93371.2,11995.0,12431.983
+AW18,from week 18,full_simulation_old_deliveries,21,18692.0,17604.867,81318.0,84853.266,12417.0,10931.316
+AW18,from week 18,full_simulation_old_deliveries,22,16329.0,14931.417,75043.0,78179.72,9603.0,8631.967
+AW18,from week 18,full_simulation_old_deliveries,23,23471.0,22548.883,68317.0,71880.266,10167.0,9238.483
+AW18,from week 18,full_simulation_old_deliveries,24,17928.0,17345.95,55013.0,58569.867,7197.0,8366.884
+AW18,from week 18,full_simulation_old_deliveries,25,13181.0,12936.733,44282.0,49590.8,4717.0,6974.8833
+AW18,from week 18,full_simulation_old_deliveries,26,8825.0,9600.616,35818.0,43628.95,1870.0,5173.717
+AW18,from week 18,full_simulation_known_deliveries,18,22275.0,21508.25,97142.0,97142.0,9871.0,9871.0
+AW18,from week 18,full_simulation_known_deliveries,19,21737.0,20885.467,92871.0,93637.75,11295.0,11295.0
+AW18,from week 18,full_simulation_known_deliveries,20,21944.0,20438.283,91267.0,92885.28,11995.0,11995.0
+AW18,from week 18,full_simulation_known_deliveries,21,18692.0,16865.8,81318.0,84442.0,12417.0,12417.0
+AW18,from week 18,full_simulation_known_deliveries,22,16329.0,14263.35,75043.0,79993.2,9603.0,9603.0
+AW18,from week 18,full_simulation_known_deliveries,23,23471.0,21720.684,68317.0,75332.85,10167.0,10167.0
+AW18,from week 18,full_simulation_known_deliveries,24,17928.0,16826.117,55013.0,63779.168,7197.0,7197.0
+AW18,from week 18,full_simulation_known_deliveries,25,13181.0,12389.116,44282.0,54150.05,4717.0,4717.0
+AW18,from week 18,full_simulation_known_deliveries,26,8825.0,8680.033,35818.0,46477.934,1870.0,1870.0
+SS19,whole season,full_simulation,1,1836.0,1743.9,8795.0,8795.0,0.0,0.16666667
+SS19,whole season,full_simulation,2,3303.0,3272.2,16500.0,16592.268,2914.0,2319.0667
+SS19,whole season,full_simulation,3,4559.0,4640.75,24912.0,24440.133,3939.0,3498.2166
+SS19,whole season,full_simulation,4,6125.0,6024.3335,33386.0,32391.6,4241.0,4437.85
+SS19,whole season,full_simulation,5,7364.0,7326.567,40155.0,39458.117,5551.0,5522.033
+SS19,whole season,full_simulation,6,8365.0,8676.35,47602.0,46913.582,6218.0,6325.3
+SS19,whole season,full_simulation,7,9660.0,9826.616,54684.0,53791.535,6535.0,7084.8667
+SS19,whole season,full_simulation,8,10436.0,10640.167,60276.0,59766.785,6949.0,7591.317
+SS19,whole season,full_simulation,9,10947.0,11339.75,66018.0,65946.93,7044.0,7734.933
+SS19,whole season,full_simulation,10,11928.0,11800.467,71261.0,71488.12,7687.0,7922.3833
+SS19,whole season,full_simulation,11,12266.0,12077.816,76204.0,76794.03,7726.0,7897.8667
+SS19,whole season,full_simulation,12,12711.0,12365.767,81058.0,82008.086,8172.0,7927.5166
+SS19,whole season,full_simulation,13,13042.0,12615.7,85465.0,86515.836,8198.0,8123.317
+SS19,whole season,full_simulation,14,12825.0,12960.05,89995.0,91397.45,7897.0,8154.5166
+SS19,whole season,full_simulation,15,13274.0,13307.6,94348.0,95872.914,8389.0,8451.316
+SS19,whole season,full_simulation,16,13334.0,13580.65,98090.0,99643.63,8500.0,8658.134
+SS19,whole season,full_simulation,17,13615.0,14038.2,102915.0,104380.12,8280.0,8815.066
+SS19,whole season,full_simulation,18,24766.0,25309.8,106966.0,108542.984,10566.0,11556.667
+SS19,whole season,full_simulation,19,24458.0,24592.75,101719.0,103742.85,13113.0,12899.684
+SS19,whole season,full_simulation,20,23945.0,24040.217,99449.0,101124.78,13504.0,13953.2
+SS19,whole season,full_simulation,21,19986.0,20114.05,89008.0,91037.766,13734.0,14189.15
+SS19,whole season,full_simulation,22,17667.0,17068.05,82756.0,85112.87,10518.0,11242.1
+SS19,whole season,full_simulation,23,25481.0,25541.834,75607.0,79286.914,10569.0,11434.3
+SS19,whole season,full_simulation,24,19535.0,18758.4,60695.0,65179.383,7964.0,8287.65
+SS19,whole season,full_simulation,25,14288.0,13137.417,49124.0,54708.633,5058.0,5167.2334
+SS19,whole season,full_simulation,26,9598.0,8524.65,39894.0,46738.45,2075.0,2100.35
+SS19,whole season,full_simulation_old_deliveries,1,1836.0,1736.4,8795.0,8795.0,0.0,0.13333334
+SS19,whole season,full_simulation_old_deliveries,2,3303.0,3263.8833,16500.0,16599.732,2914.0,2574.55
+SS19,whole season,full_simulation_old_deliveries,3,4559.0,4633.933,24912.0,24711.4,3939.0,3836.4333
+SS19,whole season,full_simulation_old_deliveries,4,6125.0,6055.6333,33386.0,33007.9,4241.0,4800.75
+SS19,whole season,full_simulation_old_deliveries,5,7364.0,7324.9,40155.0,40406.016,5551.0,5842.8667
+SS19,whole season,full_simulation_old_deliveries,6,8365.0,8656.15,47602.0,48183.984,6218.0,6275.783
+SS19,whole season,full_simulation_old_deliveries,7,9660.0,9804.45,54684.0,55032.617,6535.0,7116.5
+SS19,whole season,full_simulation_old_deliveries,8,10436.0,10587.833,60276.0,61061.668,6949.0,7548.533
+SS19,whole season,full_simulation_old_deliveries,9,10947.0,11348.483,66018.0,67251.37,7044.0,7637.1333
+SS19,whole season,full_simulation_old_deliveries,10,11928.0,11776.816,71261.0,72686.016,7687.0,7885.7
+SS19,whole season,full_simulation_old_deliveries,11,12266.0,12019.366,76204.0,77978.9,7726.0,7726.7334
+SS19,whole season,full_simulation_old_deliveries,12,12711.0,12358.583,81058.0,83080.266,8172.0,7815.683
+SS19,whole season,full_simulation_old_deliveries,13,13042.0,12594.6,85465.0,87483.37,8198.0,7966.283
+SS19,whole season,full_simulation_old_deliveries,14,12825.0,12917.783,89995.0,92229.05,7897.0,8025.6167
+SS19,whole season,full_simulation_old_deliveries,15,13274.0,13257.9,94348.0,96617.88,8389.0,8360.316
+SS19,whole season,full_simulation_old_deliveries,16,13334.0,13493.167,98090.0,100347.3,8500.0,8498.333
+SS19,whole season,full_simulation_old_deliveries,17,13615.0,13962.717,102915.0,105011.47,8280.0,8582.517
+SS19,whole season,full_simulation_old_deliveries,18,24766.0,25244.467,106966.0,109017.266,10566.0,11778.7
+SS19,whole season,full_simulation_old_deliveries,19,24458.0,24548.383,101719.0,104504.5,13113.0,12958.934
+SS19,whole season,full_simulation_old_deliveries,20,23945.0,23979.283,99449.0,101990.05,13504.0,13903.017
+SS19,whole season,full_simulation_old_deliveries,21,19986.0,19897.6,89008.0,91913.78,13734.0,11904.0
+SS19,whole season,full_simulation_old_deliveries,22,17667.0,16598.383,82756.0,83920.18,10518.0,9425.866
+SS19,whole season,full_simulation_old_deliveries,23,25481.0,24425.334,75607.0,76747.664,10569.0,10038.4
+SS19,whole season,full_simulation_old_deliveries,24,19535.0,18012.367,60695.0,62360.734,7964.0,8533.184
+SS19,whole season,full_simulation_old_deliveries,25,14288.0,12966.684,49124.0,52881.55,5058.0,6832.8335
+SS19,whole season,full_simulation_old_deliveries,26,9598.0,9423.1,39894.0,46747.7,2075.0,4859.683
+SS19,whole season,full_simulation_known_deliveries,1,1836.0,1745.7833,8795.0,8795.0,0.0,0.0
+SS19,whole season,full_simulation_known_deliveries,2,3303.0,3260.4834,16500.0,16590.217,2914.0,2914.0
+SS19,whole season,full_simulation_known_deliveries,3,4559.0,4600.3833,24912.0,25044.732,3939.0,3939.0
+SS19,whole season,full_simulation_known_deliveries,4,6125.0,5919.0835,33386.0,33477.35,4241.0,4241.0
+SS19,whole season,full_simulation_known_deliveries,5,7364.0,7133.467,40155.0,40452.266,5551.0,5551.0
+SS19,whole season,full_simulation_known_deliveries,6,8365.0,8346.616,47602.0,48129.8,6218.0,6218.0
+SS19,whole season,full_simulation_known_deliveries,7,9660.0,9340.533,54684.0,55230.184,6535.0,6535.0
+SS19,whole season,full_simulation_known_deliveries,8,10436.0,10034.866,60276.0,61141.65,6949.0,6949.0
+SS19,whole season,full_simulation_known_deliveries,9,10947.0,10637.35,66018.0,67284.78,7044.0,7044.0
+SS19,whole season,full_simulation_known_deliveries,10,11928.0,11010.233,71261.0,72837.43,7687.0,7687.0
+SS19,whole season,full_simulation_known_deliveries,11,12266.0,11307.583,76204.0,78698.2,7726.0,7726.0
+SS19,whole season,full_simulation_known_deliveries,12,12711.0,11592.684,81058.0,84510.62,8172.0,8172.0
+SS19,whole season,full_simulation_known_deliveries,13,13042.0,11811.917,85465.0,90035.93,8198.0,8198.0
+SS19,whole season,full_simulation_known_deliveries,14,12825.0,12131.717,89995.0,95796.016,7897.0,7897.0
+SS19,whole season,full_simulation_known_deliveries,15,13274.0,12471.667,94348.0,100842.3,8389.0,8389.0
+SS19,whole season,full_simulation_known_deliveries,16,13334.0,12686.65,98090.0,105386.63,8500.0,8500.0
+SS19,whole season,full_simulation_known_deliveries,17,13615.0,13164.833,102915.0,110858.984,8280.0,8280.0
+SS19,whole season,full_simulation_known_deliveries,18,24766.0,23714.25,106966.0,115360.15,10566.0,10566.0
+SS19,whole season,full_simulation_known_deliveries,19,24458.0,23024.783,101719.0,111164.9,13113.0,13113.0
+SS19,whole season,full_simulation_known_deliveries,20,23945.0,22446.584,99449.0,110328.12,13504.0,13504.0
+SS19,whole season,full_simulation_known_deliveries,21,19986.0,18518.316,89008.0,101385.53,13734.0,13734.0
+SS19,whole season,full_simulation_known_deliveries,22,17667.0,15548.816,82756.0,96601.22,10518.0,10518.0
+SS19,whole season,full_simulation_known_deliveries,23,25481.0,23570.383,75607.0,91570.4,10569.0,10569.0
+SS19,whole season,full_simulation_known_deliveries,24,19535.0,18094.5,60695.0,78569.016,7964.0,7964.0
+SS19,whole season,full_simulation_known_deliveries,25,14288.0,13133.467,49124.0,68438.516,5058.0,5058.0
+SS19,whole season,full_simulation_known_deliveries,26,9598.0,9082.0,39894.0,60363.05,2075.0,2075.0
+SS19,from week 18,full_simulation,18,24766.0,25318.166,106966.0,106966.0,10566.0,11177.0
+SS19,from week 18,full_simulation,19,24458.0,24850.768,101719.0,101777.836,13113.0,12508.116
+SS19,from week 18,full_simulation,20,23945.0,24200.816,99449.0,98510.18,13504.0,13651.434
+SS19,from week 18,full_simulation,21,19986.0,20267.617,89008.0,87960.8,13734.0,14176.066
+SS19,from week 18,full_simulation,22,17667.0,17130.367,82756.0,81869.25,10518.0,11180.184
+SS19,from week 18,full_simulation,23,25481.0,25597.084,75607.0,75919.07,10569.0,11359.483
+SS19,from week 18,full_simulation,24,19535.0,18818.55,60695.0,61681.465,7964.0,8271.217
+SS19,from week 18,full_simulation,25,14288.0,13109.75,49124.0,51134.133,5058.0,5200.717
+SS19,from week 18,full_simulation,26,9598.0,8532.833,39894.0,43225.1,2075.0,2106.9666
+SS19,from week 18,full_simulation_old_deliveries,18,24766.0,25331.7,106966.0,106966.0,10566.0,11258.434
+SS19,from week 18,full_simulation_old_deliveries,19,24458.0,24840.416,101719.0,101845.734,13113.0,12495.533
+SS19,from week 18,full_simulation_old_deliveries,20,23945.0,24132.467,99449.0,98575.85,13504.0,13675.083
+SS19,from week 18,full_simulation_old_deliveries,21,19986.0,20047.316,89008.0,88118.47,13734.0,11855.85
+SS19,from week 18,full_simulation_old_deliveries,22,17667.0,16717.117,82756.0,79927.0,10518.0,9353.45
+SS19,from week 18,full_simulation_old_deliveries,23,25481.0,24530.383,75607.0,72563.336,10569.0,9985.434
+SS19,from week 18,full_simulation_old_deliveries,24,19535.0,18088.967,60695.0,58018.383,7964.0,8542.017
+SS19,from week 18,full_simulation_old_deliveries,25,14288.0,12944.833,49124.0,48471.434,5058.0,6789.15
+SS19,from week 18,full_simulation_old_deliveries,26,9598.0,9456.217,39894.0,42315.75,2075.0,4868.783
+SS19,from week 18,full_simulation_known_deliveries,18,24766.0,25298.6,106966.0,106966.0,10566.0,10566.0
+SS19,from week 18,full_simulation_known_deliveries,19,24458.0,24646.85,101719.0,101186.4,13113.0,13113.0
+SS19,from week 18,full_simulation_known_deliveries,20,23945.0,23613.732,99449.0,98727.55,13504.0,13504.0
+SS19,from week 18,full_simulation_known_deliveries,21,19986.0,19214.916,89008.0,88617.82,13734.0,13734.0
+SS19,from week 18,full_simulation_known_deliveries,22,17667.0,16072.65,82756.0,83136.9,10518.0,10518.0
+SS19,from week 18,full_simulation_known_deliveries,23,25481.0,24039.518,75607.0,77582.25,10569.0,10569.0
+SS19,from week 18,full_simulation_known_deliveries,24,19535.0,18276.584,60695.0,64111.734,7964.0,7964.0
+SS19,from week 18,full_simulation_known_deliveries,25,14288.0,13125.65,49124.0,53799.15,5058.0,5058.0
+SS19,from week 18,full_simulation_known_deliveries,26,9598.0,8898.917,39894.0,45731.5,2075.0,2075.0
