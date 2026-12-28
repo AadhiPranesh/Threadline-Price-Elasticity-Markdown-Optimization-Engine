@@ -131,7 +131,7 @@ Use **rolling Poisson, trained without SS17,** as the working model. Before buil
 
 1. Compare with a monotonic LightGBM model.
 2. Judge clearance only by comparing schedules, because simulated leftover stock is too high (see `Full_Season_Test.md`).
-3. Run the optimizer across a range of elasticities, not a single value.
+3. Run the optimizer across a range of elasticities, not a single value. A first comparison of ten fixed schedules is in `Markdown_Plan_Comparison.md`.
 
 ## 7. Files
 
