@@ -1,0 +1,104 @@
+dataset,field,nulls,treatment
+Hybrid_Demand_Modeling_Dataset,style_id,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,store_id,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,week_id,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,week_start_date,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,season_id,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,category_name,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,color,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,fabric,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,channel_type,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,region,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,season_name,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,week_of_season,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,lifecycle_week_index,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,opening_stock_units,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,log_relative_price,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,lag1_units_sold,112205,Keep null at first active week. For duration lags also preserve unknown duration in prior week.
+Hybrid_Demand_Modeling_Dataset,lag1_discount_fraction,112205,Keep null at first active week. For duration lags also preserve unknown duration in prior week.
+Hybrid_Demand_Modeling_Dataset,lag1_days_out_of_stock,248289,Keep null at first active week. For duration lags also preserve unknown duration in prior week.
+Hybrid_Demand_Modeling_Dataset,lag1_comp_price_mean_inr,112205,Keep null at first active week. For duration lags also preserve unknown duration in prior week.
+Hybrid_Demand_Modeling_Dataset,units_sold,0,Required on all rows.
+Hybrid_Demand_Modeling_Dataset,split,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,sales_id,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,style_id,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,store_id,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,week_id,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,lifecycle_week_index,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,units_sold,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,units_returned,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,reported_units,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,zero_reported_units_flag,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,net_revenue,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,total_cogs,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,regular_price,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,price_type,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,discount_fraction,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,markdown_fraction,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,offered_price,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,inventory_id,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,units_received,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,opening_stock_units,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,closing_stock_units,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,other_stock_movements,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,days_out_of_stock,151925,Keep unknown. Weekly stock flows cannot locate the day of receipt/depletion.
+Hybrid_Markdown_Optimization_Dataset,category_name,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,color,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,fabric,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,product_group_name,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,unit_cost,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,store_code,88296,Keep null for simulated online channel.
+Hybrid_Markdown_Optimization_Dataset,region,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,city_name,88296,Keep null for simulated online channel.
+Hybrid_Markdown_Optimization_Dataset,channel_type,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,country_code,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,season_id,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,week_start_date,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,week_of_season,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,week_end_date,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,calendar_year,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,calendar_month,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,season_name,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,season_year,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,season_start_date,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,season_end_date,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,promo_style_id,1808290,Keep structural null when no promotion is scheduled.
+Hybrid_Markdown_Optimization_Dataset,promo_id,1808290,Keep structural null when no promotion is scheduled.
+Hybrid_Markdown_Optimization_Dataset,promo_discount_fraction,1808290,Keep structural null when no promotion is scheduled.
+Hybrid_Markdown_Optimization_Dataset,exposure_days,1808290,Keep structural null when no promotion is scheduled.
+Hybrid_Markdown_Optimization_Dataset,promo_name,1808290,Keep structural null when no promotion is scheduled.
+Hybrid_Markdown_Optimization_Dataset,promo_type,1808290,Keep structural null when no promotion is scheduled.
+Hybrid_Markdown_Optimization_Dataset,promo_start_date,1808290,Keep structural null when no promotion is scheduled.
+Hybrid_Markdown_Optimization_Dataset,promo_end_date,1808290,Keep structural null when no promotion is scheduled.
+Hybrid_Markdown_Optimization_Dataset,has_active_promotion,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,comp_quote_count,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,comp_price_min_inr,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,comp_price_mean_inr,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,comp_price_median_inr,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,comp_price_max_inr,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,comp_a_price_inr,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,comp_b_price_inr,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,comp_c_price_inr,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,has_competitor_quote,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,data_layer,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,is_online_channel,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,days_out_of_stock_missing_flag,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,is_extrapolated_age,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,is_baseline_markdown_window,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,is_baseline_md30_window,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,is_baseline_md50_window,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,available_stock_units,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,stockout_regime,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,zero_sales_category,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,is_below_cost_regular_price,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,is_below_cost_regular_offer,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,is_below_cost_offered_price,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,unit_margin_at_regular_inr,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,unit_margin_at_offer_inr,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,log_relative_price,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,comp_price_ratio_to_regular,0,Required on all rows.
+Hybrid_Markdown_Optimization_Dataset,lag1_units_sold,112205,Keep null at first active week. For duration lags also preserve unknown duration in prior week.
+Hybrid_Markdown_Optimization_Dataset,lag1_closing_stock_units,112205,Keep null at first active week. For duration lags also preserve unknown duration in prior week.
+Hybrid_Markdown_Optimization_Dataset,lag1_discount_fraction,112205,Keep null at first active week. For duration lags also preserve unknown duration in prior week.
+Hybrid_Markdown_Optimization_Dataset,lag1_comp_price_mean_inr,112205,Keep null at first active week. For duration lags also preserve unknown duration in prior week.
+Hybrid_Markdown_Optimization_Dataset,lag1_days_out_of_stock,248289,Keep null at first active week. For duration lags also preserve unknown duration in prior week.

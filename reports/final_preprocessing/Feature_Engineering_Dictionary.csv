@@ -1,0 +1,104 @@
+dataset,field,data_type,role,demand_predictor,definition
+Hybrid_Demand_Modeling_Dataset,style_id,int64,Business key only,False,external_code
+Hybrid_Demand_Modeling_Dataset,store_id,int64,Business key only,False,Keep the original retail ID for each physical store and use 1000 for the simulated online store
+Hybrid_Demand_Modeling_Dataset,week_id,int64,Business key only,False,26 × zero-based cohort number + week_of_season
+Hybrid_Demand_Modeling_Dataset,week_start_date,timestamp[ms],Excluded from forecast,False,First Monday of January + (26 weeks for AW) + 7 × (week_of_season − 1) days
+Hybrid_Demand_Modeling_Dataset,season_id,string,Business key only,False,"Retain source codes SS17, AW17, SS18, AW18, SS19 and AW19"
+Hybrid_Demand_Modeling_Dataset,category_name,string,Demand predictor,True,category
+Hybrid_Demand_Modeling_Dataset,color,string,Demand predictor,True,color
+Hybrid_Demand_Modeling_Dataset,fabric,string,Demand predictor,True,fabric
+Hybrid_Demand_Modeling_Dataset,channel_type,string,Demand predictor,True,"ONLINE for 1000, PHYSICAL otherwise"
+Hybrid_Demand_Modeling_Dataset,region,string,Demand predictor,True,city lookup or Nationwide online
+Hybrid_Demand_Modeling_Dataset,season_name,string,Demand predictor,True,Expand SS to Spring/Summer and AW to Autumn/Winter
+Hybrid_Demand_Modeling_Dataset,week_of_season,int64,Demand predictor,True,1 + (week_id − 1) modulo 26
+Hybrid_Demand_Modeling_Dataset,lifecycle_week_index,int64,Demand predictor,True,week_of_season − launch_week
+Hybrid_Demand_Modeling_Dataset,opening_stock_units,int64,Demand predictor,True,Source inventory at opening
+Hybrid_Demand_Modeling_Dataset,log_relative_price,double,Demand predictor,True,Natural log of offered price divided by regular price
+Hybrid_Demand_Modeling_Dataset,lag1_units_sold,double,Demand predictor,True,Previous chronological week of the same style and store
+Hybrid_Demand_Modeling_Dataset,lag1_discount_fraction,double,Demand predictor,True,Previous chronological week of the same style and store
+Hybrid_Demand_Modeling_Dataset,lag1_days_out_of_stock,double,Demand predictor,True,Previous chronological week of the same style and store
+Hybrid_Demand_Modeling_Dataset,lag1_comp_price_mean_inr,double,Demand predictor,True,Previous chronological week of the same style and store
+Hybrid_Demand_Modeling_Dataset,units_sold,int64,Realized sales target,False,minimum of demand and opening + receipts
+Hybrid_Demand_Modeling_Dataset,split,string,Evaluation assignment,False,Calendar partition from merchant week start
+Hybrid_Markdown_Optimization_Dataset,sales_id,int64,Business key only,False,(week_id − 1) × pair count + pair_rank
+Hybrid_Markdown_Optimization_Dataset,style_id,int64,Business key only,False,external_code
+Hybrid_Markdown_Optimization_Dataset,store_id,int64,Business key only,False,Keep the original retail ID for each physical store and use 1000 for the simulated online store
+Hybrid_Markdown_Optimization_Dataset,week_id,int64,Business key only,False,26 × zero-based cohort number + week_of_season
+Hybrid_Markdown_Optimization_Dataset,lifecycle_week_index,int64,Demand predictor,True,week_of_season − launch_week
+Hybrid_Markdown_Optimization_Dataset,units_sold,int64,Realized sales target,False,minimum of demand and opening + receipts
+Hybrid_Markdown_Optimization_Dataset,units_returned,int64,Realized evaluation only,False,zero assumed
+Hybrid_Markdown_Optimization_Dataset,reported_units,int64,Realized evaluation only,False,units_sold − units_returned
+Hybrid_Markdown_Optimization_Dataset,zero_reported_units_flag,bool,Realized evaluation only,False,reported_units equals zero
+Hybrid_Markdown_Optimization_Dataset,net_revenue,"decimal128(18, 2)",Realized evaluation only,False,(sold − returned) × offered_price
+Hybrid_Markdown_Optimization_Dataset,total_cogs,"decimal128(18, 2)",Realized evaluation only,False,(sold − returned) × unit_cost
+Hybrid_Markdown_Optimization_Dataset,regular_price,"decimal128(18, 2)",Pricing decision or economics,False,"half-up(price × K, 2) or rounded style median online"
+Hybrid_Markdown_Optimization_Dataset,price_type,string,Pricing decision or economics,False,"regular, eligible promotion, or prevailing markdown"
+Hybrid_Markdown_Optimization_Dataset,discount_fraction,"decimal128(8, 5)",Pricing decision or economics,False,Mandatory markdown or event depth times exposure days / 7 rounded to five decimals
+Hybrid_Markdown_Optimization_Dataset,markdown_fraction,"decimal128(8, 5)",Pricing decision or economics,False,"0 before week 18, 0.30 through 22, 0.50 thereafter"
+Hybrid_Markdown_Optimization_Dataset,offered_price,"decimal128(18, 2)",Pricing decision or economics,False,"Regular price times one minus weekly effective discount, half-up cents"
+Hybrid_Markdown_Optimization_Dataset,inventory_id,int64,Business key only,False,(week_id − 1) × pair count + pair_rank
+Hybrid_Markdown_Optimization_Dataset,units_received,int64,Inventory constraint if committed,False,Due orders plus a possible age-one opening pipeline arrival
+Hybrid_Markdown_Optimization_Dataset,opening_stock_units,int64,Demand predictor,True,Source inventory at opening
+Hybrid_Markdown_Optimization_Dataset,closing_stock_units,int64,Realized evaluation only,False,opening + receipts − sold + other movements
+Hybrid_Markdown_Optimization_Dataset,other_stock_movements,int64,Realized evaluation only,False,zero assumed
+Hybrid_Markdown_Optimization_Dataset,days_out_of_stock,double,Realized evaluation only,False,"Under receipt-before-demand ordering and zero returns and other movements, assign 0 if opening and closing stock are positive. Assign 7 for a full active week with zero opening stock, receipts, sales and closing stock. Otherwise leave blank."
+Hybrid_Markdown_Optimization_Dataset,category_name,string,Demand predictor,True,category
+Hybrid_Markdown_Optimization_Dataset,color,string,Demand predictor,True,color
+Hybrid_Markdown_Optimization_Dataset,fabric,string,Demand predictor,True,fabric
+Hybrid_Markdown_Optimization_Dataset,product_group_name,string,Excluded from forecast,False,versioned crosswalk[category]
+Hybrid_Markdown_Optimization_Dataset,unit_cost,"decimal128(18, 2)",Pricing decision or economics,False,"half-up(style_median_inr × cost_ratio, 2)"
+Hybrid_Markdown_Optimization_Dataset,store_code,double,Business key only,False,Retain the original physical store code and leave blank for online store 1000
+Hybrid_Markdown_Optimization_Dataset,region,string,Demand predictor,True,city lookup or Nationwide online
+Hybrid_Markdown_Optimization_Dataset,city_name,string,Excluded from forecast,False,seeded shuffle of physical city quotas
+Hybrid_Markdown_Optimization_Dataset,channel_type,string,Demand predictor,True,"ONLINE for 1000, PHYSICAL otherwise"
+Hybrid_Markdown_Optimization_Dataset,country_code,string,Excluded from forecast,False,configured IN
+Hybrid_Markdown_Optimization_Dataset,season_id,string,Business key only,False,"Retain source codes SS17, AW17, SS18, AW18, SS19 and AW19"
+Hybrid_Markdown_Optimization_Dataset,week_start_date,timestamp[ms],Excluded from forecast,False,First Monday of January + (26 weeks for AW) + 7 × (week_of_season − 1) days
+Hybrid_Markdown_Optimization_Dataset,week_of_season,int64,Demand predictor,True,1 + (week_id − 1) modulo 26
+Hybrid_Markdown_Optimization_Dataset,week_end_date,timestamp[ms],Excluded from forecast,False,week_start_date + 6 days
+Hybrid_Markdown_Optimization_Dataset,calendar_year,int32,Excluded from forecast,False,year of Monday
+Hybrid_Markdown_Optimization_Dataset,calendar_month,int32,Excluded from forecast,False,month of Monday
+Hybrid_Markdown_Optimization_Dataset,season_name,string,Demand predictor,True,Expand SS to Spring/Summer and AW to Autumn/Winter
+Hybrid_Markdown_Optimization_Dataset,season_year,int64,Excluded from forecast,False,"Expand the original cohort suffix to 2017, 2018 or 2019"
+Hybrid_Markdown_Optimization_Dataset,season_start_date,timestamp[ms],Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,season_end_date,timestamp[ms],Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,promo_style_id,double,Business key only,False,(week_id − 1) × pair count + pair_rank
+Hybrid_Markdown_Optimization_Dataset,promo_id,double,Business key only,False,Stable scenario campaign ordinal
+Hybrid_Markdown_Optimization_Dataset,promo_discount_fraction,"decimal128(8, 5)",Pricing decision or economics,False,Seeded product event depth conditional on store and style eligibility
+Hybrid_Markdown_Optimization_Dataset,exposure_days,double,Excluded from forecast,False,Inclusive intersection of campaign and merchant week
+Hybrid_Markdown_Optimization_Dataset,promo_name,string,Excluded from forecast,False,Threadline scenario label
+Hybrid_Markdown_Optimization_Dataset,promo_type,string,Excluded from forecast,False,Configured festival or special
+Hybrid_Markdown_Optimization_Dataset,promo_start_date,timestamp[ms],Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,promo_end_date,timestamp[ms],Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,has_active_promotion,bool,Scenario context,False,Matched weekly campaign exposure
+Hybrid_Markdown_Optimization_Dataset,comp_quote_count,int64,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,comp_price_min_inr,double,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,comp_price_mean_inr,double,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,comp_price_median_inr,double,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,comp_price_max_inr,double,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,comp_a_price_inr,double,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,comp_b_price_inr,double,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,comp_c_price_inr,double,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,has_competitor_quote,bool,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,data_layer,string,Context,False,Static synthetic scenario label
+Hybrid_Markdown_Optimization_Dataset,is_online_channel,bool,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,days_out_of_stock_missing_flag,bool,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,is_extrapolated_age,bool,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,is_baseline_markdown_window,bool,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,is_baseline_md30_window,bool,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,is_baseline_md50_window,bool,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,available_stock_units,int64,Ex-post constraint,False,Opening inventory plus realized receipts
+Hybrid_Markdown_Optimization_Dataset,stockout_regime,string,Ex-post evaluation,False,"Stock endpoints, receipts and modeled duration"
+Hybrid_Markdown_Optimization_Dataset,zero_sales_category,string,Ex-post evaluation,False,Sales and available stock
+Hybrid_Markdown_Optimization_Dataset,is_below_cost_regular_price,bool,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,is_below_cost_regular_offer,bool,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,is_below_cost_offered_price,bool,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,unit_margin_at_regular_inr,double,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,unit_margin_at_offer_inr,double,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,log_relative_price,double,Demand predictor,True,Natural log of offered price divided by regular price
+Hybrid_Markdown_Optimization_Dataset,comp_price_ratio_to_regular,double,Optimization or diagnostic context,False,"Derived from frozen calendar, price, inventory or style-week quote aggregation"
+Hybrid_Markdown_Optimization_Dataset,lag1_units_sold,double,Demand predictor,True,Previous chronological week of the same style and store
+Hybrid_Markdown_Optimization_Dataset,lag1_closing_stock_units,double,Prior-week diagnostic,False,Previous chronological week of the same style and store
+Hybrid_Markdown_Optimization_Dataset,lag1_discount_fraction,double,Demand predictor,True,Previous chronological week of the same style and store
+Hybrid_Markdown_Optimization_Dataset,lag1_comp_price_mean_inr,double,Demand predictor,True,Previous chronological week of the same style and store
+Hybrid_Markdown_Optimization_Dataset,lag1_days_out_of_stock,double,Demand predictor,True,Previous chronological week of the same style and store

@@ -1,0 +1,55 @@
+[
+  {
+    "dataset": "Hybrid_Demand_Modeling_Dataset",
+    "rows": 1848276,
+    "columns": 21,
+    "value_changed_fields": [
+      "opening_stock_units",
+      "log_relative_price",
+      "lag1_units_sold",
+      "lag1_discount_fraction",
+      "lag1_days_out_of_stock",
+      "units_sold"
+    ]
+  },
+  {
+    "dataset": "Hybrid_Markdown_Optimization_Dataset",
+    "rows": 1848276,
+    "columns": 82,
+    "value_changed_fields": [
+      "units_sold",
+      "reported_units",
+      "zero_reported_units_flag",
+      "net_revenue",
+      "total_cogs",
+      "price_type",
+      "discount_fraction",
+      "offered_price",
+      "units_received",
+      "opening_stock_units",
+      "closing_stock_units",
+      "days_out_of_stock",
+      "promo_style_id",
+      "promo_id",
+      "promo_discount_fraction",
+      "exposure_days",
+      "promo_name",
+      "promo_type",
+      "promo_start_date",
+      "promo_end_date",
+      "has_active_promotion",
+      "days_out_of_stock_missing_flag",
+      "available_stock_units",
+      "stockout_regime",
+      "zero_sales_category",
+      "is_below_cost_regular_offer",
+      "is_below_cost_offered_price",
+      "unit_margin_at_offer_inr",
+      "log_relative_price",
+      "lag1_units_sold",
+      "lag1_closing_stock_units",
+      "lag1_discount_fraction",
+      "lag1_days_out_of_stock"
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+check_id,expected,actual,status,evidence,resolution
+Source release,TL-V7.2-FINAL-01,TL-V7.2-FINAL-01,PASS,Canonical source manifest,Retain verified values
+SHA256,All listed source files intact,"142 files, differences []",PASS,manifest.json,Retain verified values
+Parity,35 identical,"35 compared, differences []",PASS,Arrow typed CSV equality including nulls and order,Retain verified values
+Dictionary,73 aligned,73,PASS,dataset_dictionary.csv and attribute_provenance.csv,Retain verified values
+dim_product,"typed, unique keys, no invalid references","5355 rows, 0 key errors, types match=True",PASS,['style_id'],Retain verified values
+dim_promotion,"typed, unique keys, no invalid references","11 rows, 0 key errors, types match=True",PASS,['promo_id'],Retain verified values
+dim_season,"typed, unique keys, no invalid references","6 rows, 0 key errors, types match=True",PASS,['season_id'],Retain verified values
+dim_season_week,"typed, unique keys, no invalid references","156 rows, 0 key errors, types match=True",PASS,['week_id'],Retain verified values
+dim_store,"typed, unique keys, no invalid references","111 rows, 0 key errors, types match=True",PASS,['store_id'],Retain verified values
+fact_competitor_price,"typed, unique keys, no invalid references","393969 rows, 0 key errors, types match=True",PASS,['comp_price_id'],Retain verified values
+fact_inventory,"typed, unique keys, no invalid references","1848276 rows, 0 key errors, types match=True",PASS,['inventory_id'],Retain verified values
+fact_price_history,"typed, unique keys, no invalid references","1848276 rows, 0 key errors, types match=True",PASS,"['style_id', 'store_id', 'week_id']",Retain verified values
+fact_promotion_style,"typed, unique keys, no invalid references","39986 rows, 0 key errors, types match=True",PASS,['promo_style_id'],Retain verified values
+fact_weekly_sales,"typed, unique keys, no invalid references","1848276 rows, 0 key errors, types match=True",PASS,['sales_id'],Retain verified values
+calibration,2019-05-06 exclusive,2019-05-05,PASS,supporting/calibration,Retain verified values
+product_demand_factors,2019-05-06 exclusive,2019-05-05,PASS,supporting/product_demand_factors,Retain verified values
+Roles,73 unique source roles,73,PASS,feature_classification.csv,Retain verified values
+Integration,1848276,"[1848276, 1848276]",PASS,All matched joins with cardinality validation,Retain verified values
+Exceptions,3386 negatives and 1 absent discount,"[3386, 1]",PASS,historical/panel.parquet,Retain verified values
+Lineage,original sales and discounts in scenario,"{'matched': 1200892, 'different_sales': 844557, 'different_discount': 638581}",WARNING,Pair and age diagnostic across separate historical and simulated layers,Keep history separate. No observation flag.
+Scale,physical references within half a paise,0,PASS,reference_index x 19498.07 vs regular_price,Retain verified values
+Independent,untouched empirical holdout,Shared identities and price anchors,NOT VERIFIED,Finalized historical panel,Reference only. Require fresh evidence for causal claims.
+Benchmark,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+Price,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+Context,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+Exposure days,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+Profit,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+Stock,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+Duration,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+Zero,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+Calendar,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+lag1_units_sold,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+lag1_closing_stock_units,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+lag1_discount_fraction,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+lag1_comp_price_mean_inr,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+lag1_days_out_of_stock,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+Generator,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+MissingPatterns,0 mismatches,0,PASS,"validate_outputs, six cohorts, all rows",Keep
+Assignments,every row in chronological interval,0,PASS,Demand week_start_date vs configured boundaries,Retain verified values
+Frozen split counts,"[1240348, 181712, 426216]","[1240348, 181712, 426216]",PASS,Canonical release and unchanged split dates,Retain verified values
+Chronology,unique keys and disjoint weeks after calibration,"[(Timestamp('2017-01-02 00:00:00'), Timestamp('2019-04-29 00:00:00')), (Timestamp('2019-05-06 00:00:00'), Timestamp('2019-07-01 00:00:00')), (Timestamp('2019-07-08 00:00:00'), Timestamp('2019-12-30 00:00:00'))]",PASS,Dataset_Split_Summary.csv,Retain verified values
+Variation,within-pair variation each split,"[66295, 20530, 25697]",PASS,Offer ratios rounded to 0.001,Retain verified values
+Support,independent markdown timing,Fixed week 18 and 23 transitions,WARNING,stage05/pricing.price_schedule,Season effects confound sensitivity. Limit to scenario tests.
+Overlap,warm and cold evaluation,"[(17440, 1), (0, 1054)]",WARNING,Dataset_Split_Summary.csv,Report cold launch and continuing pairs separately.
+Predictors,only known or lagged and finite when present,"['category_name', 'color', 'fabric', 'channel_type', 'region', 'season_name', 'week_of_season', 'lifecycle_week_index', 'opening_stock_units', 'log_relative_price', 'lag1_units_sold', 'lag1_discount_fraction', 'lag1_days_out_of_stock', 'lag1_comp_price_mean_inr']",PASS,Demand Parquet and config,Retain verified values
+Target,unconstrained customer demand,199514 sales capped below scenario draw,WARNING,supporting/outcomes vs units_sold,Forecast realized sales. Never call this latent demand.
+Projection,identical shared values and nulls,[],PASS,Demand vs markdown,Retain verified values
+Manifest,two exact outputs,2,PASS,dataset_manifest.json,Retain verified values
+Hybrid_Demand_Modeling_Dataset schema and row count,Pass,"Same field names, order and types as previous output; 1,848,276 rows",PASS,"Same field names, order and types as previous output; 1,848,276 rows",Verified
+Hybrid_Demand_Modeling_Dataset stable keys and calendar,Pass,Exact ordered equality against the previous published hybrid file,PASS,Exact ordered equality against the previous published hybrid file,Verified
+Exact demand predictor projection,Pass,"14 configured predictors plus target, keys and split. No current sales-derived feature or simulator parameter.",PASS,"14 configured predictors plus target, keys and split. No current sales-derived feature or simulator parameter.",Verified
+Hybrid_Demand_Modeling_Dataset CSV round trip,Pass,"Arrow exact record equality, including types, decimals and nulls",PASS,"Arrow exact record equality, including types, decimals and nulls",Verified
+Hybrid_Markdown_Optimization_Dataset schema and row count,Pass,"Same field names, order and types as previous output; 1,848,276 rows",PASS,"Same field names, order and types as previous output; 1,848,276 rows",Verified
+Hybrid_Markdown_Optimization_Dataset stable keys and calendar,Pass,Exact ordered equality against the previous published hybrid file,PASS,Exact ordered equality against the previous published hybrid file,Verified
+Hybrid_Markdown_Optimization_Dataset CSV round trip,Pass,"Arrow exact record equality, including types, decimals and nulls",PASS,"Arrow exact record equality, including types, decimals and nulls",Verified
+Existing historical reference retained,Pass,"All 1,282,200 keyed reference observations match frozen panel, including signed units, discounts and receipts",PASS,"All 1,282,200 keyed reference observations match frozen panel, including signed units, discounts and receipts",Verified
+Frozen source hash recheck,Pass,All frozen manifest payload hashes intact after output validation,PASS,All frozen manifest payload hashes intact after output validation,Verified
+Frozen manifest identity,Pass,Same canonical source manifest before and after,PASS,Same canonical source manifest before and after,Verified
