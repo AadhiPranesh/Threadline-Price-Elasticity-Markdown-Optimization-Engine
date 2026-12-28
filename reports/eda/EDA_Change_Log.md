@@ -1,0 +1,3 @@
+# Final release regeneration
+
+Retained train-only scorecards, continuing-pair transitions, complete-season clearance and the all-active-row lifecycle denominator. Replaced fixed campaign-week logic with inclusive calendar overlap and effective discount checks. Added matched historical sales persistence, separate receipt timing and individual trajectories. Legacy exhibits were archived at publication.

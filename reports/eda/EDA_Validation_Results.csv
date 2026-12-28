@@ -1,0 +1,53 @@
+check,status,evidence
+Hybrid_Demand_Modeling_Dataset.parquet,PASS,"(1848276, 21)"
+Hybrid_Markdown_Optimization_Dataset.parquet,PASS,"(1848276, 82)"
+Input contract,PASS,"{'predictors': ['category_name', 'color', 'fabric', 'channel_type', 'region', 'season_name', 'week_of_season', 'lifecycle_week_index', 'opening_stock_units', 'log_relative_price', 'lag1_units_sold', 'lag1_discount_fraction', 'lag1_days_out_of_stock', 'lag1_comp_price_mean_inr'], 'target': 'units_sold', 'test_seasons': 1}"
+Lineage,WARNING,"{'matched': 1200892, 'different_sales': 844557, 'different_discount': 638581}"
+Independent,NOT VERIFIED,Shared identities and price anchors
+Support,WARNING,Fixed week 18 and 23 transitions
+Overlap,WARNING,"[(17440, 1), (0, 1054)]"
+Target,WARNING,199514 sales capped below scenario draw
+Release ID,PASS,TL-V7.2-FINAL-01
+Frozen historical/panel.parquet,PASS,75d6c5d403d9f6fc9e1cebe9d11b49ca4c7937dd8c9c3d4a6406bfdb12bf6ec6
+Frozen synthetic_csv/dim_store.csv,PASS,a2eaa1bea7444cd185baa5a5a09f384c99e5f759041822bfad2d778ad88db384
+Split boundaries,PASS,"[Timestamp('2019-05-06 00:00:00'), Timestamp('2019-07-08 00:00:00')]"
+Same ordered grain,PASS,1848276
+Release coverage,PASS,"[5355, 111, 156, 1848276]"
+Training coverage,PASS,"[1240348, 4300, 102, 83418, 121]"
+TRAIN only,PASS,1240348
+Split counts,PASS,"[1240348, 181712, 426216]"
+Scenario provenance,PASS,"['HYBRID_SYNTHETIC_SCENARIO']
+Categories (1, object): ['HYBRID_SYNTHETIC_SCENARIO']"
+Column coverage,PASS,103
+Revenue and COGS,PASS,Paise per unit times units sold
+Inventory,PASS,1240348
+Zero mechanisms,PASS,579421
+Price mechanics,PASS,Within half a paise
+Benchmark,PASS,583579
+Campaign overlap,PASS,No concurrent exposure
+Quote coverage,PASS,1240348
+Lag timing,PASS,Prior week within pair
+Aggregate reconciliation,PASS,"Rows, units and gross profit"
+Season balance,PASS,"['SS17', 'AW17', 'SS18', 'AW18']"
+Matched pairs,PASS,"[55904, 55904, 65978, 65978]"
+Feature scope,PASS,"['category_name', 'color', 'fabric', 'channel_type', 'region', 'season_name', 'week_of_season', 'lifecycle_week_index', 'opening_stock_units', 'log_relative_price', 'lag1_units_sold', 'lag1_discount_fraction', 'lag1_days_out_of_stock', 'lag1_comp_price_mean_inr']"
+Category balance,PASS,27
+regular_price coverage,PASS,1240348
+offered_price coverage,PASS,1240348
+Price support and cutoff,PASS,"[['SS17 to AW18', 'All', 65978, 0, 65978], ['SS17 to AW18', 'With supply', 65978, 2148, 63830], ['SS19', 'All', 17440, 17123, 317], ['SS19', 'With supply', 17440, 17137, 303]]"
+Clearance timing,PASS,One policy depth per clearance week
+Correlation sample ranges,PASS,"[np.int32(1074594), np.int32(1240348)]"
+Prior values,PASS,Four lag fields match the preceding pair record
+Replenishment totals,PASS,807248
+Below-cost offers,PASS,32907
+Campaign calendar,PASS,12954
+Effective depth,PASS,"{3.0: 6284, 2.0: 5652, 1.0: 660, 4.0: 358}"
+Comparable ages,PASS,763279
+Lifecycle mean,PASS,"[83418, 82324, 81347, 80305, 79252, 78249, 77189, 72696, 68373, 64017, 59636, 55178, 50918, 46657, 42463, 38127, 33707, 29378, 26118, 22838, 19495, 16230, 12990, 9705, 6473, 3265]"
+Week 26 inventory,PASS,"{'SS17': 25965, 'AW17': 30348, 'SS18': 24351, 'AW18': 28863}"
+Four warnings and one unverified,PASS,"['Lineage', 'Independent', 'Support', 'Overlap', 'Target']"
+Requested figures,PASS,"['01_sales', '02_persistence', '03_price', '05_time', '06_seasons', '07_promotions', '08_markdown', '09_inventory', '10_margin', '11_features']"
+Cohort and grain,PASS,1240348
+Positive receipts at each reported age,PASS,"[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]"
+Lifecycle axis disclosure,PASS,1 plotted means above 2. Exact means are available in lifecycle and historical_lifecycle.
+Independent execution reproduced,PASS,"71 tables, figures and analytical deliverables compared by SHA-256"
