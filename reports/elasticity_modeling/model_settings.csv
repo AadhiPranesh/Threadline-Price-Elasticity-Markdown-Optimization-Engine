@@ -1,0 +1,17 @@
+training_version,split_name,feature_set,features,train_rows,ridge_lambda,poisson_lambda
+all_seasons,official_train_val,static,138,1240348,100.0,1.0
+all_seasons,official_train_val,rolling,146,1240348,1.0,1.0
+without_ss17,official_train_val,static,138,1012422,100.0,1.0
+without_ss17,official_train_val,rolling,146,1012422,100.0,1.0
+all_seasons,dev_65_35,static,138,917867,100.0,1.0
+all_seasons,dev_65_35,rolling,146,917867,1000.0,1.0
+without_ss17,dev_65_35,static,138,689941,100.0,1.0
+without_ss17,dev_65_35,rolling,146,689941,1000.0,1.0
+all_seasons,dev_80_20,static,138,1140110,10.0,1.0
+all_seasons,dev_80_20,rolling,146,1140110,100.0,1.0
+without_ss17,dev_80_20,static,138,912184,0.1,1.0
+without_ss17,dev_80_20,rolling,146,912184,10.0,1.0
+all_seasons,dev_85_15,static,138,1206562,100.0,1.0
+all_seasons,dev_85_15,rolling,146,1206562,10.0,1.0
+without_ss17,dev_85_15,static,138,978636,100.0,1.0
+without_ss17,dev_85_15,rolling,146,978636,1000.0,1.0
