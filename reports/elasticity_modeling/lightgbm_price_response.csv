@@ -1,0 +1,361 @@
+training_version,feature_set,weeks,product_group,from_discount,to_discount,rows,implied_elasticity
+all_seasons,static,weeks 10-17,All,0.0,0.3,60000,-1.255975680710153
+all_seasons,static,weeks 10-17,All,0.3,0.5,60000,-0.5752611024822591
+all_seasons,static,weeks 10-17,All,0.0,0.5,60000,-0.9255385627924569
+all_seasons,static,weeks 10-17,All,0.0,0.2,60000,-1.7041421342612084
+all_seasons,static,weeks 10-17,All,0.3,0.4,60000,-0.2970463239154561
+all_seasons,static,weeks 10-17,Topwear,0.0,0.3,28122,-1.3646728096045206
+all_seasons,static,weeks 10-17,Topwear,0.3,0.5,28122,-0.6728553158296622
+all_seasons,static,weeks 10-17,Topwear,0.0,0.5,28122,-1.028846038620523
+all_seasons,static,weeks 10-17,Topwear,0.0,0.2,28122,-1.8535815598585375
+all_seasons,static,weeks 10-17,Topwear,0.3,0.4,28122,-0.32838506772152065
+all_seasons,static,weeks 10-17,Bottomwear,0.0,0.3,13600,-1.1663949060933874
+all_seasons,static,weeks 10-17,Bottomwear,0.3,0.5,13600,-0.37666874155744334
+all_seasons,static,weeks 10-17,Bottomwear,0.0,0.5,13600,-0.7830406397093798
+all_seasons,static,weeks 10-17,Bottomwear,0.0,0.2,13600,-1.5746021092004077
+all_seasons,static,weeks 10-17,Bottomwear,0.3,0.4,13600,-0.27222603224419645
+all_seasons,static,weeks 10-17,Dresses,0.0,0.3,12945,-1.2169650371359877
+all_seasons,static,weeks 10-17,Dresses,0.3,0.5,12945,-0.5980917917591355
+all_seasons,static,weeks 10-17,Dresses,0.0,0.5,12945,-0.916547361212152
+all_seasons,static,weeks 10-17,Dresses,0.0,0.2,12945,-1.622030638069292
+all_seasons,static,weeks 10-17,Dresses,0.3,0.4,12945,-0.2784600293269693
+all_seasons,static,weeks 10-17,Outerwear,0.0,0.3,4335,-0.953877550596807
+all_seasons,static,weeks 10-17,Outerwear,0.3,0.5,4335,-0.47222912789096716
+all_seasons,static,weeks 10-17,Outerwear,0.0,0.5,4335,-0.7200724849511599
+all_seasons,static,weeks 10-17,Outerwear,0.0,0.2,4335,-1.4315590346673799
+all_seasons,static,weeks 10-17,Outerwear,0.3,0.4,4335,-0.2172395340765028
+all_seasons,static,weeks 10-17,One-piece wear,0.0,0.3,998,-1.1303964464919347
+all_seasons,static,weeks 10-17,One-piece wear,0.3,0.5,998,-0.3576311246417327
+all_seasons,static,weeks 10-17,One-piece wear,0.0,0.5,998,-0.7552754281590006
+all_seasons,static,weeks 10-17,One-piece wear,0.0,0.2,998,-1.5228022406350241
+all_seasons,static,weeks 10-17,One-piece wear,0.3,0.4,998,-0.27887773191738013
+all_seasons,static,weeks 18-22,All,0.0,0.3,60000,-1.205612563229896
+all_seasons,static,weeks 18-22,All,0.3,0.5,60000,-0.629678594926853
+all_seasons,static,weeks 18-22,All,0.0,0.5,60000,-0.9260387643369833
+all_seasons,static,weeks 18-22,All,0.0,0.2,60000,-1.6534855222821248
+all_seasons,static,weeks 18-22,All,0.3,0.4,60000,-0.43108662184246926
+all_seasons,static,weeks 18-22,Topwear,0.0,0.3,27781,-1.3140807794749692
+all_seasons,static,weeks 18-22,Topwear,0.3,0.5,27781,-0.7214456009146009
+all_seasons,static,weeks 18-22,Topwear,0.0,0.5,27781,-1.02639976507694
+all_seasons,static,weeks 18-22,Topwear,0.0,0.2,27781,-1.8042404102647982
+all_seasons,static,weeks 18-22,Topwear,0.3,0.4,27781,-0.47571352065894745
+all_seasons,static,weeks 18-22,Bottomwear,0.0,0.3,13090,-1.1129949057472108
+all_seasons,static,weeks 18-22,Bottomwear,0.3,0.5,13090,-0.445990755043076
+all_seasons,static,weeks 18-22,Bottomwear,0.0,0.5,13090,-0.7892131971615213
+all_seasons,static,weeks 18-22,Bottomwear,0.0,0.2,13090,-1.5241366651592512
+all_seasons,static,weeks 18-22,Bottomwear,0.3,0.4,13090,-0.41576168711909733
+all_seasons,static,weeks 18-22,Dresses,0.0,0.3,12944,-1.1678226289328928
+all_seasons,static,weeks 18-22,Dresses,0.3,0.5,12944,-0.6456782846800542
+all_seasons,static,weeks 18-22,Dresses,0.0,0.5,12944,-0.9143597565773507
+all_seasons,static,weeks 18-22,Dresses,0.0,0.2,12944,-1.566726135777025
+all_seasons,static,weeks 18-22,Dresses,0.3,0.4,12944,-0.3873176410529136
+all_seasons,static,weeks 18-22,Outerwear,0.0,0.3,5332,-0.9156407782158933
+all_seasons,static,weeks 18-22,Outerwear,0.3,0.5,5332,-0.49369070318488795
+all_seasons,static,weeks 18-22,Outerwear,0.0,0.5,5332,-0.710814892069347
+all_seasons,static,weeks 18-22,Outerwear,0.0,0.2,5332,-1.3696805590258105
+all_seasons,static,weeks 18-22,Outerwear,0.3,0.4,5332,-0.3203516850490095
+all_seasons,static,weeks 18-22,One-piece wear,0.0,0.3,853,-1.0515247285993727
+all_seasons,static,weeks 18-22,One-piece wear,0.3,0.5,853,-0.40625419492438125
+all_seasons,static,weeks 18-22,One-piece wear,0.0,0.5,853,-0.738293100771073
+all_seasons,static,weeks 18-22,One-piece wear,0.0,0.2,853,-1.4488639299735473
+all_seasons,static,weeks 18-22,One-piece wear,0.3,0.4,853,-0.37277252977542286
+all_seasons,static,weeks 23-26,All,0.0,0.3,60000,-1.2087569363971686
+all_seasons,static,weeks 23-26,All,0.3,0.5,60000,-0.54339065626251
+all_seasons,static,weeks 23-26,All,0.0,0.5,60000,-0.8857702941253353
+all_seasons,static,weeks 23-26,All,0.0,0.2,60000,-1.8197700890018387
+all_seasons,static,weeks 23-26,All,0.3,0.4,60000,-0.4884783971829836
+all_seasons,static,weeks 23-26,Topwear,0.0,0.3,27632,-1.3158056576875052
+all_seasons,static,weeks 23-26,Topwear,0.3,0.5,27632,-0.6038175159489934
+all_seasons,static,weeks 23-26,Topwear,0.0,0.5,27632,-0.9701875130605431
+all_seasons,static,weeks 23-26,Topwear,0.0,0.2,27632,-1.979651783393413
+all_seasons,static,weeks 23-26,Topwear,0.3,0.4,27632,-0.5316887683407022
+all_seasons,static,weeks 23-26,Bottomwear,0.0,0.3,13026,-1.1113059698709828
+all_seasons,static,weeks 23-26,Bottomwear,0.3,0.5,13026,-0.4538110582066506
+all_seasons,static,weeks 23-26,Bottomwear,0.0,0.5,13026,-0.792140301021188
+all_seasons,static,weeks 23-26,Bottomwear,0.0,0.2,13026,-1.684239575169996
+all_seasons,static,weeks 23-26,Bottomwear,0.3,0.4,13026,-0.47849854834094885
+all_seasons,static,weeks 23-26,Dresses,0.0,0.3,13088,-1.160821051979904
+all_seasons,static,weeks 23-26,Dresses,0.3,0.5,13088,-0.5328785959860137
+all_seasons,static,weeks 23-26,Dresses,0.0,0.5,13088,-0.8560009379213009
+all_seasons,static,weeks 23-26,Dresses,0.0,0.2,13088,-1.7404639498042567
+all_seasons,static,weeks 23-26,Dresses,0.3,0.4,13088,-0.43557683544698106
+all_seasons,static,weeks 23-26,Outerwear,0.0,0.3,5373,-0.9332361043719472
+all_seasons,static,weeks 23-26,Outerwear,0.3,0.5,5373,-0.4129871881645462
+all_seasons,static,weeks 23-26,Outerwear,0.0,0.5,5373,-0.6806933236386314
+all_seasons,static,weeks 23-26,Outerwear,0.0,0.2,5373,-1.4068055961483492
+all_seasons,static,weeks 23-26,Outerwear,0.3,0.4,5373,-0.3814485181830606
+all_seasons,static,weeks 23-26,One-piece wear,0.0,0.3,881,-1.0813523249659225
+all_seasons,static,weeks 23-26,One-piece wear,0.3,0.5,881,-0.4174871119892765
+all_seasons,static,weeks 23-26,One-piece wear,0.0,0.5,881,-0.7590943409619728
+all_seasons,static,weeks 23-26,One-piece wear,0.0,0.2,881,-1.6359758621799745
+all_seasons,static,weeks 23-26,One-piece wear,0.3,0.4,881,-0.46380409685444735
+all_seasons,rolling,weeks 10-17,All,0.0,0.3,60000,-1.5830086896410243
+all_seasons,rolling,weeks 10-17,All,0.3,0.5,60000,-0.49129393105082514
+all_seasons,rolling,weeks 10-17,All,0.0,0.5,60000,-1.0530610582036575
+all_seasons,rolling,weeks 10-17,All,0.0,0.2,60000,-1.6327751020224153
+all_seasons,rolling,weeks 10-17,All,0.3,0.4,60000,-0.42626056124417644
+all_seasons,rolling,weeks 10-17,Topwear,0.0,0.3,28122,-1.7339619987397512
+all_seasons,rolling,weeks 10-17,Topwear,0.3,0.5,28122,-0.5494763490848805
+all_seasons,rolling,weeks 10-17,Topwear,0.0,0.5,28122,-1.158980887999105
+all_seasons,rolling,weeks 10-17,Topwear,0.0,0.2,28122,-1.7703929073684355
+all_seasons,rolling,weeks 10-17,Topwear,0.3,0.4,28122,-0.4588622907307131
+all_seasons,rolling,weeks 10-17,Bottomwear,0.0,0.3,13600,-1.4008500500455399
+all_seasons,rolling,weeks 10-17,Bottomwear,0.3,0.5,13600,-0.40830081167413956
+all_seasons,rolling,weeks 10-17,Bottomwear,0.0,0.5,13600,-0.9190400224526711
+all_seasons,rolling,weeks 10-17,Bottomwear,0.0,0.2,13600,-1.5055078864358484
+all_seasons,rolling,weeks 10-17,Bottomwear,0.3,0.4,13600,-0.38317096489659846
+all_seasons,rolling,weeks 10-17,Dresses,0.0,0.3,12945,-1.5408311850776686
+all_seasons,rolling,weeks 10-17,Dresses,0.3,0.5,12945,-0.4869246906310062
+all_seasons,rolling,weeks 10-17,Dresses,0.0,0.5,12945,-1.0292366993443136
+all_seasons,rolling,weeks 10-17,Dresses,0.0,0.2,12945,-1.5627737871512468
+all_seasons,rolling,weeks 10-17,Dresses,0.3,0.4,12945,-0.4036325913500795
+all_seasons,rolling,weeks 10-17,Outerwear,0.0,0.3,4335,-1.3024101490081894
+all_seasons,rolling,weeks 10-17,Outerwear,0.3,0.5,4335,-0.3544606653959155
+all_seasons,rolling,weeks 10-17,Outerwear,0.0,0.5,4335,-0.8422500388606144
+all_seasons,rolling,weeks 10-17,Outerwear,0.0,0.2,4335,-1.3759094856084908
+all_seasons,rolling,weeks 10-17,Outerwear,0.3,0.4,4335,-0.41165308473695905
+all_seasons,rolling,weeks 10-17,One-piece wear,0.0,0.3,998,-1.4292697183506045
+all_seasons,rolling,weeks 10-17,One-piece wear,0.3,0.5,998,-0.38863146283640027
+all_seasons,rolling,weeks 10-17,One-piece wear,0.0,0.5,998,-0.924115991744369
+all_seasons,rolling,weeks 10-17,One-piece wear,0.0,0.2,998,-1.5203946081657844
+all_seasons,rolling,weeks 10-17,One-piece wear,0.3,0.4,998,-0.4098148217992664
+all_seasons,rolling,weeks 18-22,All,0.0,0.3,60000,-1.1458986741219617
+all_seasons,rolling,weeks 18-22,All,0.3,0.5,60000,-0.8874863316613175
+all_seasons,rolling,weeks 18-22,All,0.0,0.5,60000,-1.0204583906196614
+all_seasons,rolling,weeks 18-22,All,0.0,0.2,60000,-1.2414501057613436
+all_seasons,rolling,weeks 18-22,All,0.3,0.4,60000,-0.5699267816977405
+all_seasons,rolling,weeks 18-22,Topwear,0.0,0.3,27781,-1.2401787262812585
+all_seasons,rolling,weeks 18-22,Topwear,0.3,0.5,27781,-0.9945384033704252
+all_seasons,rolling,weeks 18-22,Topwear,0.0,0.5,27781,-1.120938323705579
+all_seasons,rolling,weeks 18-22,Topwear,0.0,0.2,27781,-1.3336254002424968
+all_seasons,rolling,weeks 18-22,Topwear,0.3,0.4,27781,-0.6097948209961657
+all_seasons,rolling,weeks 18-22,Bottomwear,0.0,0.3,13090,-1.0374499620605393
+all_seasons,rolling,weeks 18-22,Bottomwear,0.3,0.5,13090,-0.7004477906799113
+all_seasons,rolling,weeks 18-22,Bottomwear,0.0,0.5,13090,-0.8738600672577589
+all_seasons,rolling,weeks 18-22,Bottomwear,0.0,0.2,13090,-1.1728641140294214
+all_seasons,rolling,weeks 18-22,Bottomwear,0.3,0.4,13090,-0.5270536477222026
+all_seasons,rolling,weeks 18-22,Dresses,0.0,0.3,12944,-1.1362556960873205
+all_seasons,rolling,weeks 18-22,Dresses,0.3,0.5,12944,-0.9180164974312911
+all_seasons,rolling,weeks 18-22,Dresses,0.0,0.5,12944,-1.0303165343195484
+all_seasons,rolling,weeks 18-22,Dresses,0.0,0.2,12944,-1.2040064001670827
+all_seasons,rolling,weeks 18-22,Dresses,0.3,0.4,12944,-0.5340207877710563
+all_seasons,rolling,weeks 18-22,Outerwear,0.0,0.3,5332,-0.9049641301845002
+all_seasons,rolling,weeks 18-22,Outerwear,0.3,0.5,5332,-0.6013395997885095
+all_seasons,rolling,weeks 18-22,Outerwear,0.0,0.5,5332,-0.7575766377433198
+all_seasons,rolling,weeks 18-22,Outerwear,0.0,0.2,5332,-0.9924286622160527
+all_seasons,rolling,weeks 18-22,Outerwear,0.3,0.4,5332,-0.5479273203685798
+all_seasons,rolling,weeks 18-22,One-piece wear,0.0,0.3,853,-0.9883793732048158
+all_seasons,rolling,weeks 18-22,One-piece wear,0.3,0.5,853,-0.6184903520074575
+all_seasons,rolling,weeks 18-22,One-piece wear,0.0,0.5,853,-0.808825319239876
+all_seasons,rolling,weeks 18-22,One-piece wear,0.0,0.2,853,-1.1171426018346418
+all_seasons,rolling,weeks 18-22,One-piece wear,0.3,0.4,853,-0.529855049460446
+all_seasons,rolling,weeks 23-26,All,0.0,0.3,60000,-0.8336199886316495
+all_seasons,rolling,weeks 23-26,All,0.3,0.5,60000,-0.880540359214109
+all_seasons,rolling,weeks 23-26,All,0.0,0.5,60000,-0.8563963952531449
+all_seasons,rolling,weeks 23-26,All,0.0,0.2,60000,-0.9155084376335576
+all_seasons,rolling,weeks 23-26,All,0.3,0.4,60000,-0.7088985383660934
+all_seasons,rolling,weeks 23-26,Topwear,0.0,0.3,27632,-0.898801129900913
+all_seasons,rolling,weeks 23-26,Topwear,0.3,0.5,27632,-0.941952802901794
+all_seasons,rolling,weeks 23-26,Topwear,0.0,0.5,27632,-0.9197481096128183
+all_seasons,rolling,weeks 23-26,Topwear,0.0,0.2,27632,-0.9698914065771681
+all_seasons,rolling,weeks 23-26,Topwear,0.3,0.4,27632,-0.7352969909928248
+all_seasons,rolling,weeks 23-26,Bottomwear,0.0,0.3,13026,-0.747636431829912
+all_seasons,rolling,weeks 23-26,Bottomwear,0.3,0.5,13026,-0.7739937517106062
+all_seasons,rolling,weeks 23-26,Bottomwear,0.0,0.5,13026,-0.7604309819923087
+all_seasons,rolling,weeks 23-26,Bottomwear,0.0,0.2,13026,-0.8766320542472572
+all_seasons,rolling,weeks 23-26,Bottomwear,0.3,0.4,13026,-0.6770676947992752
+all_seasons,rolling,weeks 23-26,Dresses,0.0,0.3,13088,-0.8086601807571282
+all_seasons,rolling,weeks 23-26,Dresses,0.3,0.5,13088,-0.8972183653756133
+all_seasons,rolling,weeks 23-26,Dresses,0.0,0.5,13088,-0.8516486993364357
+all_seasons,rolling,weeks 23-26,Dresses,0.0,0.2,13088,-0.877899711823324
+all_seasons,rolling,weeks 23-26,Dresses,0.3,0.4,13088,-0.6959560422277342
+all_seasons,rolling,weeks 23-26,Outerwear,0.0,0.3,5373,-0.7192655200762833
+all_seasons,rolling,weeks 23-26,Outerwear,0.3,0.5,5373,-0.7058061647064109
+all_seasons,rolling,weeks 23-26,Outerwear,0.0,0.5,5373,-0.7127319879033296
+all_seasons,rolling,weeks 23-26,Outerwear,0.0,0.2,5373,-0.7805227358637751
+all_seasons,rolling,weeks 23-26,Outerwear,0.3,0.4,5373,-0.6556957340835781
+all_seasons,rolling,weeks 23-26,One-piece wear,0.0,0.3,881,-0.7708698345451287
+all_seasons,rolling,weeks 23-26,One-piece wear,0.3,0.5,881,-0.7188084664701978
+all_seasons,rolling,weeks 23-26,One-piece wear,0.0,0.5,881,-0.7455978498223732
+all_seasons,rolling,weeks 23-26,One-piece wear,0.0,0.2,881,-0.8723469088566257
+all_seasons,rolling,weeks 23-26,One-piece wear,0.3,0.4,881,-0.6917023212079884
+without_ss17,static,weeks 10-17,All,0.0,0.3,60000,-0.558335262175214
+without_ss17,static,weeks 10-17,All,0.3,0.5,60000,-0.2622724196677904
+without_ss17,static,weeks 10-17,All,0.0,0.5,60000,-0.41461841589383236
+without_ss17,static,weeks 10-17,All,0.0,0.2,60000,-0.8489480543432094
+without_ss17,static,weeks 10-17,All,0.3,0.4,60000,-0.2491629816028369
+without_ss17,static,weeks 10-17,Topwear,0.0,0.3,27285,-0.6268208135134986
+without_ss17,static,weeks 10-17,Topwear,0.3,0.5,27285,-0.27439556488450956
+without_ss17,static,weeks 10-17,Topwear,0.0,0.5,27285,-0.45574414325684487
+without_ss17,static,weeks 10-17,Topwear,0.0,0.2,27285,-0.959222701089744
+without_ss17,static,weeks 10-17,Topwear,0.3,0.4,27285,-0.26279552086552926
+without_ss17,static,weeks 10-17,Bottomwear,0.0,0.3,13340,-0.4839564642983669
+without_ss17,static,weeks 10-17,Bottomwear,0.3,0.5,13340,-0.2474642274470172
+without_ss17,static,weeks 10-17,Bottomwear,0.0,0.5,13340,-0.36915678811322294
+without_ss17,static,weeks 10-17,Bottomwear,0.0,0.2,13340,-0.7322124499460163
+without_ss17,static,weeks 10-17,Bottomwear,0.3,0.4,13340,-0.24198295453312313
+without_ss17,static,weeks 10-17,Dresses,0.0,0.3,13661,-0.5370259670310755
+without_ss17,static,weeks 10-17,Dresses,0.3,0.5,13661,-0.26836734482863955
+without_ss17,static,weeks 10-17,Dresses,0.0,0.5,13661,-0.4066118644634184
+without_ss17,static,weeks 10-17,Dresses,0.0,0.2,13661,-0.804508957338213
+without_ss17,static,weeks 10-17,Dresses,0.3,0.4,13661,-0.23311952850519937
+without_ss17,static,weeks 10-17,Outerwear,0.0,0.3,4740,-0.4594266594148416
+without_ss17,static,weeks 10-17,Outerwear,0.3,0.5,4740,-0.21978178728985717
+without_ss17,static,weeks 10-17,Outerwear,0.0,0.5,4740,-0.34309660949159215
+without_ss17,static,weeks 10-17,Outerwear,0.0,0.2,4740,-0.7127182577005111
+without_ss17,static,weeks 10-17,Outerwear,0.3,0.4,4740,-0.24636794397995612
+without_ss17,static,weeks 10-17,One-piece wear,0.0,0.3,974,-0.4523619386008152
+without_ss17,static,weeks 10-17,One-piece wear,0.3,0.5,974,-0.20793400075586502
+without_ss17,static,weeks 10-17,One-piece wear,0.0,0.5,974,-0.3337100602609759
+without_ss17,static,weeks 10-17,One-piece wear,0.0,0.2,974,-0.6951750825483518
+without_ss17,static,weeks 10-17,One-piece wear,0.3,0.4,974,-0.22681211003221063
+without_ss17,static,weeks 18-22,All,0.0,0.3,60000,-0.5549078004442505
+without_ss17,static,weeks 18-22,All,0.3,0.5,60000,-0.31469023315899625
+without_ss17,static,weeks 18-22,All,0.0,0.5,60000,-0.4382997489264151
+without_ss17,static,weeks 18-22,All,0.0,0.2,60000,-0.8340111256833255
+without_ss17,static,weeks 18-22,All,0.3,0.4,60000,-0.2871024553482373
+without_ss17,static,weeks 18-22,Topwear,0.0,0.3,26698,-0.6178118553587199
+without_ss17,static,weeks 18-22,Topwear,0.3,0.5,26698,-0.32845444216271974
+without_ss17,static,weeks 18-22,Topwear,0.0,0.5,26698,-0.4773500043527968
+without_ss17,static,weeks 18-22,Topwear,0.0,0.2,26698,-0.9363330350523142
+without_ss17,static,weeks 18-22,Topwear,0.3,0.4,26698,-0.299054544703149
+without_ss17,static,weeks 18-22,Bottomwear,0.0,0.3,12682,-0.48148916430352445
+without_ss17,static,weeks 18-22,Bottomwear,0.3,0.5,12682,-0.29559999851268476
+without_ss17,static,weeks 18-22,Bottomwear,0.0,0.5,12682,-0.39125357634835445
+without_ss17,static,weeks 18-22,Bottomwear,0.0,0.2,12682,-0.7212522191547446
+without_ss17,static,weeks 18-22,Bottomwear,0.3,0.4,12682,-0.2816633748431141
+without_ss17,static,weeks 18-22,Dresses,0.0,0.3,13849,-0.534703625964748
+without_ss17,static,weeks 18-22,Dresses,0.3,0.5,13849,-0.32072072197915236
+without_ss17,static,weeks 18-22,Dresses,0.0,0.5,13849,-0.4308305838143458
+without_ss17,static,weeks 18-22,Dresses,0.0,0.2,13849,-0.7871445244636699
+without_ss17,static,weeks 18-22,Dresses,0.3,0.4,13849,-0.2629545025617029
+without_ss17,static,weeks 18-22,Outerwear,0.0,0.3,5958,-0.4678513635897532
+without_ss17,static,weeks 18-22,Outerwear,0.3,0.5,5958,-0.2727587209462779
+without_ss17,static,weeks 18-22,Outerwear,0.0,0.5,5958,-0.37314816106707316
+without_ss17,static,weeks 18-22,Outerwear,0.0,0.2,5958,-0.7166294900391641
+without_ss17,static,weeks 18-22,Outerwear,0.3,0.4,5958,-0.30724552745782047
+without_ss17,static,weeks 18-22,One-piece wear,0.0,0.3,813,-0.46370700877773025
+without_ss17,static,weeks 18-22,One-piece wear,0.3,0.5,813,-0.2603027079684193
+without_ss17,static,weeks 18-22,One-piece wear,0.0,0.5,813,-0.3649691044030851
+without_ss17,static,weeks 18-22,One-piece wear,0.0,0.2,813,-0.7069882979628402
+without_ss17,static,weeks 18-22,One-piece wear,0.3,0.4,813,-0.30132065675883024
+without_ss17,static,weeks 23-26,All,0.0,0.3,60000,-0.5773513263898463
+without_ss17,static,weeks 23-26,All,0.3,0.5,60000,-0.2754229404316775
+without_ss17,static,weeks 23-26,All,0.0,0.5,60000,-0.4307871879615401
+without_ss17,static,weeks 23-26,All,0.0,0.2,60000,-0.8557676784623001
+without_ss17,static,weeks 23-26,All,0.3,0.4,60000,-0.2789218276082397
+without_ss17,static,weeks 23-26,Topwear,0.0,0.3,26522,-0.6336668815228617
+without_ss17,static,weeks 23-26,Topwear,0.3,0.5,26522,-0.2854401004728255
+without_ss17,static,weeks 23-26,Topwear,0.0,0.5,26522,-0.464628260062036
+without_ss17,static,weeks 23-26,Topwear,0.0,0.2,26522,-0.9471654959889281
+without_ss17,static,weeks 23-26,Topwear,0.3,0.4,26522,-0.2883293516564707
+without_ss17,static,weeks 23-26,Bottomwear,0.0,0.3,12663,-0.5196462753508013
+without_ss17,static,weeks 23-26,Bottomwear,0.3,0.5,12663,-0.2765141882448587
+without_ss17,static,weeks 23-26,Bottomwear,0.0,0.5,12663,-0.40162343772368475
+without_ss17,static,weeks 23-26,Bottomwear,0.0,0.2,12663,-0.7702903594046316
+without_ss17,static,weeks 23-26,Bottomwear,0.3,0.4,12663,-0.2994148357940121
+without_ss17,static,weeks 23-26,Dresses,0.0,0.3,13936,-0.5521833190035919
+without_ss17,static,weeks 23-26,Dresses,0.3,0.5,13936,-0.2693161492805951
+without_ss17,static,weeks 23-26,Dresses,0.0,0.5,13936,-0.4148720062943313
+without_ss17,static,weeks 23-26,Dresses,0.0,0.2,13936,-0.7992834395050482
+without_ss17,static,weeks 23-26,Dresses,0.3,0.4,13936,-0.2359315614453611
+without_ss17,static,weeks 23-26,Outerwear,0.0,0.3,6064,-0.4941410182334112
+without_ss17,static,weeks 23-26,Outerwear,0.3,0.5,6064,-0.23849875951887706
+without_ss17,static,weeks 23-26,Outerwear,0.0,0.5,6064,-0.370045407694981
+without_ss17,static,weeks 23-26,Outerwear,0.0,0.2,6064,-0.7473376691868224
+without_ss17,static,weeks 23-26,Outerwear,0.3,0.4,6064,-0.3040450648526657
+without_ss17,static,weeks 23-26,One-piece wear,0.0,0.3,815,-0.5255107787157315
+without_ss17,static,weeks 23-26,One-piece wear,0.3,0.5,815,-0.25856380683768726
+without_ss17,static,weeks 23-26,One-piece wear,0.0,0.5,815,-0.3959275571342688
+without_ss17,static,weeks 23-26,One-piece wear,0.0,0.2,815,-0.7908957854743482
+without_ss17,static,weeks 23-26,One-piece wear,0.3,0.4,815,-0.3380606103748394
+without_ss17,rolling,weeks 10-17,All,0.0,0.3,60000,-0.495216798819395
+without_ss17,rolling,weeks 10-17,All,0.3,0.5,60000,-0.22202428465320947
+without_ss17,rolling,weeks 10-17,All,0.0,0.5,60000,-0.36260182346104225
+without_ss17,rolling,weeks 10-17,All,0.0,0.2,60000,-0.7390515613252657
+without_ss17,rolling,weeks 10-17,All,0.3,0.4,60000,-0.1477275422596064
+without_ss17,rolling,weeks 10-17,Topwear,0.0,0.3,27285,-0.5364889454805951
+without_ss17,rolling,weeks 10-17,Topwear,0.3,0.5,27285,-0.24075336185511803
+without_ss17,rolling,weeks 10-17,Topwear,0.0,0.5,27285,-0.3929309594399399
+without_ss17,rolling,weeks 10-17,Topwear,0.0,0.2,27285,-0.7938828912511041
+without_ss17,rolling,weeks 10-17,Topwear,0.3,0.4,27285,-0.16705879504953092
+without_ss17,rolling,weeks 10-17,Bottomwear,0.0,0.3,13340,-0.45832914538124675
+without_ss17,rolling,weeks 10-17,Bottomwear,0.3,0.5,13340,-0.2104958417782946
+without_ss17,rolling,weeks 10-17,Bottomwear,0.0,0.5,13340,-0.3380242111461465
+without_ss17,rolling,weeks 10-17,Bottomwear,0.0,0.2,13340,-0.6882772801011969
+without_ss17,rolling,weeks 10-17,Bottomwear,0.3,0.4,13340,-0.11713187147622475
+without_ss17,rolling,weeks 10-17,Dresses,0.0,0.3,13661,-0.4663560810101075
+without_ss17,rolling,weeks 10-17,Dresses,0.3,0.5,13661,-0.20170028975801058
+without_ss17,rolling,weeks 10-17,Dresses,0.0,0.5,13661,-0.33788505997037227
+without_ss17,rolling,weeks 10-17,Dresses,0.0,0.2,13661,-0.7038941546196362
+without_ss17,rolling,weeks 10-17,Dresses,0.3,0.4,13661,-0.13871818179807124
+without_ss17,rolling,weeks 10-17,Outerwear,0.0,0.3,4740,-0.46010267460515447
+without_ss17,rolling,weeks 10-17,Outerwear,0.3,0.5,4740,-0.21153545041776997
+without_ss17,rolling,weeks 10-17,Outerwear,0.0,0.5,4740,-0.3394414756293582
+without_ss17,rolling,weeks 10-17,Outerwear,0.0,0.2,4740,-0.6914597420728414
+without_ss17,rolling,weeks 10-17,Outerwear,0.3,0.4,4740,-0.15105513758979816
+without_ss17,rolling,weeks 10-17,One-piece wear,0.0,0.3,974,-0.4838028638498191
+without_ss17,rolling,weeks 10-17,One-piece wear,0.3,0.5,974,-0.22439964660719539
+without_ss17,rolling,weeks 10-17,One-piece wear,0.0,0.5,974,-0.35788158314597945
+without_ss17,rolling,weeks 10-17,One-piece wear,0.0,0.2,974,-0.7062398318264388
+without_ss17,rolling,weeks 10-17,One-piece wear,0.3,0.4,974,-0.15681516197578158
+without_ss17,rolling,weeks 18-22,All,0.0,0.3,60000,-0.343232296267289
+without_ss17,rolling,weeks 18-22,All,0.3,0.5,60000,-0.31509168492905726
+without_ss17,rolling,weeks 18-22,All,0.0,0.5,60000,-0.3295720885907402
+without_ss17,rolling,weeks 18-22,All,0.0,0.2,60000,-0.47659169811020635
+without_ss17,rolling,weeks 18-22,All,0.3,0.4,60000,-0.20432404453196862
+without_ss17,rolling,weeks 18-22,Topwear,0.0,0.3,26698,-0.3756460465751245
+without_ss17,rolling,weeks 18-22,Topwear,0.3,0.5,26698,-0.33988023682004104
+without_ss17,rolling,weeks 18-22,Topwear,0.0,0.5,26698,-0.3582843630245398
+without_ss17,rolling,weeks 18-22,Topwear,0.0,0.2,26698,-0.516366827100596
+without_ss17,rolling,weeks 18-22,Topwear,0.3,0.4,26698,-0.22783403349556597
+without_ss17,rolling,weeks 18-22,Bottomwear,0.0,0.3,12682,-0.2960043458082868
+without_ss17,rolling,weeks 18-22,Bottomwear,0.3,0.5,12682,-0.30126322134615363
+without_ss17,rolling,weeks 18-22,Bottomwear,0.0,0.5,12682,-0.2985571450751163
+without_ss17,rolling,weeks 18-22,Bottomwear,0.0,0.2,12682,-0.4126722703526714
+without_ss17,rolling,weeks 18-22,Bottomwear,0.3,0.4,12682,-0.1581047745750773
+without_ss17,rolling,weeks 18-22,Dresses,0.0,0.3,13849,-0.33180283276725314
+without_ss17,rolling,weeks 18-22,Dresses,0.3,0.5,13849,-0.2903511880652172
+without_ss17,rolling,weeks 18-22,Dresses,0.0,0.5,13849,-0.3116810923985556
+without_ss17,rolling,weeks 18-22,Dresses,0.0,0.2,13849,-0.47272035357040976
+without_ss17,rolling,weeks 18-22,Dresses,0.3,0.4,13849,-0.19875076222105592
+without_ss17,rolling,weeks 18-22,Outerwear,0.0,0.3,5958,-0.3196092822189395
+without_ss17,rolling,weeks 18-22,Outerwear,0.3,0.5,5958,-0.28736586092075006
+without_ss17,rolling,weeks 18-22,Outerwear,0.0,0.5,5958,-0.30395746052104605
+without_ss17,rolling,weeks 18-22,Outerwear,0.0,0.2,5958,-0.4372856114855544
+without_ss17,rolling,weeks 18-22,Outerwear,0.3,0.4,5958,-0.20191193290574858
+without_ss17,rolling,weeks 18-22,One-piece wear,0.0,0.3,813,-0.31105878095611555
+without_ss17,rolling,weeks 18-22,One-piece wear,0.3,0.5,813,-0.3043038314097924
+without_ss17,rolling,weeks 18-22,One-piece wear,0.0,0.5,813,-0.3077797472301486
+without_ss17,rolling,weeks 18-22,One-piece wear,0.0,0.2,813,-0.3933406931553089
+without_ss17,rolling,weeks 18-22,One-piece wear,0.3,0.4,813,-0.20929047021617914
+without_ss17,rolling,weeks 23-26,All,0.0,0.3,60000,-0.3698785632618316
+without_ss17,rolling,weeks 23-26,All,0.3,0.5,60000,-0.33521960288764086
+without_ss17,rolling,weeks 23-26,All,0.0,0.5,60000,-0.3530541740943692
+without_ss17,rolling,weeks 23-26,All,0.0,0.2,60000,-0.48381853583682666
+without_ss17,rolling,weeks 23-26,All,0.3,0.4,60000,-0.24315275628263555
+without_ss17,rolling,weeks 23-26,Topwear,0.0,0.3,26522,-0.40416725153015076
+without_ss17,rolling,weeks 23-26,Topwear,0.3,0.5,26522,-0.3605526989312158
+without_ss17,rolling,weeks 23-26,Topwear,0.0,0.5,26522,-0.3829955776436002
+without_ss17,rolling,weeks 23-26,Topwear,0.0,0.2,26522,-0.5236353037535463
+without_ss17,rolling,weeks 23-26,Topwear,0.3,0.4,26522,-0.2713798774181496
+without_ss17,rolling,weeks 23-26,Bottomwear,0.0,0.3,12663,-0.3297182452950823
+without_ss17,rolling,weeks 23-26,Bottomwear,0.3,0.5,12663,-0.32004865160925494
+without_ss17,rolling,weeks 23-26,Bottomwear,0.0,0.5,12663,-0.3250243651121457
+without_ss17,rolling,weeks 23-26,Bottomwear,0.0,0.2,12663,-0.4341098466769336
+without_ss17,rolling,weeks 23-26,Bottomwear,0.3,0.4,12663,-0.18121976799375356
+without_ss17,rolling,weeks 23-26,Dresses,0.0,0.3,13936,-0.34745188614514444
+without_ss17,rolling,weeks 23-26,Dresses,0.3,0.5,13936,-0.3165464416097101
+without_ss17,rolling,weeks 23-26,Dresses,0.0,0.5,13936,-0.3324495542620229
+without_ss17,rolling,weeks 23-26,Dresses,0.0,0.2,13936,-0.4674128725978465
+without_ss17,rolling,weeks 23-26,Dresses,0.3,0.4,13936,-0.2443003865282082
+without_ss17,rolling,weeks 23-26,Outerwear,0.0,0.3,6064,-0.3508888952023304
+without_ss17,rolling,weeks 23-26,Outerwear,0.3,0.5,6064,-0.2916390265401073
+without_ss17,rolling,weeks 23-26,Outerwear,0.0,0.5,6064,-0.32212741944737405
+without_ss17,rolling,weeks 23-26,Outerwear,0.0,0.2,6064,-0.4489300383293258
+without_ss17,rolling,weeks 23-26,Outerwear,0.3,0.4,6064,-0.22589040715432415
+without_ss17,rolling,weeks 23-26,One-piece wear,0.0,0.3,815,-0.35487348203104596
+without_ss17,rolling,weeks 23-26,One-piece wear,0.3,0.5,815,-0.3167192832312716
+without_ss17,rolling,weeks 23-26,One-piece wear,0.0,0.5,815,-0.3363524103644488
+without_ss17,rolling,weeks 23-26,One-piece wear,0.0,0.2,815,-0.39518276925953116
+without_ss17,rolling,weeks 23-26,One-piece wear,0.3,0.4,815,-0.26303090875103247

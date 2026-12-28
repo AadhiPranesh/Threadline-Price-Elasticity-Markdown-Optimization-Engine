@@ -11,7 +11,7 @@ Threadline is a fictional fashion retailer. This project estimates how demand ch
 | Dataset release `TL-V7.2-FINAL-01` | Done |
 | Preprocessing (Stage 11.1) and EDA (Stage 12) | Done |
 | Baseline demand models (Stage 13) | Done |
-| Poisson and log–log elasticity models (Stage 14) | Done; LightGBM comparison pending |
+| Poisson, log–log and LightGBM models (Stage 14) | Done |
 | Full-season forecast test | Done; simulated leftover stock is still too high |
 | Markdown plan comparison (ten fixed schedules) | Done; best plan depends on a clearance target not yet set |
 | Markdown optimizer, API, dashboard, what-if agent | Not started |
@@ -23,9 +23,10 @@ Official validation (6 May – 7 July 2019), one week ahead, trained without the
 | Model | WAPE | Bias |
 |---|---:|---:|
 | Baseline B (group average) | 82.67% | −28.1% |
-| **Rolling Poisson** | **75.05%** | **+2.0%** |
+| Rolling Poisson (used for elasticity and markdown plans) | 75.05% | +2.0% |
+| **Rolling LightGBM (weekly forecasts only)** | **71.67%** | **+1.0%** |
 
-The final test season has not been used. Scores with all seasons, and the reason for leaving out SS17, are in [`reports/elasticity_modeling/`](reports/elasticity_modeling/).
+LightGBM forecasts best but credits the week, not the price, for most of the markdown effect, so it is not used to choose discounts. The final test season has not been used. Scores with all seasons, and the reason for leaving out SS17, are in [`reports/elasticity_modeling/`](reports/elasticity_modeling/).
 
 ## Where things are
 
@@ -54,6 +55,7 @@ The current data files are not in this repo. Place these in the same relative pa
 pip install -r requirements.txt
 python -B stage13/baseline_models.py
 python -B stage14/elasticity_models.py
+python -B stage14/lightgbm_model.py
 python -B stage14/full_season_test.py
 python -B stage14/compare_markdown_plans.py
 ```

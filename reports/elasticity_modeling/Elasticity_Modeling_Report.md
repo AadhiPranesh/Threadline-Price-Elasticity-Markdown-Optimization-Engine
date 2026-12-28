@@ -1,13 +1,13 @@
 # Stage 14 — Price Elasticity and Demand Models (`TL-V7.2-FINAL-01`)
 
-Models: Poisson regression (log link) and log–log Ridge. LightGBM has not been built.
+Models: Poisson regression (log link) and log–log Ridge. LightGBM is compared separately in `LightGBM_Comparison.md`.
 The test split (426,216 rows) was not used for fitting, scoring or model choice.
 
 **Training versions.** Every forecast model and baseline is fitted twice: without SS17 (the working version) and on all seasons (for comparison). Both are scored on the same rows. SS17 is left out because its stock and clearance sales are not typical; see `Overforecast_Diagnosis.md`. The dataset itself is unchanged.
 
 ## 1. Main results
 
-1. **Rolling Poisson is the best forecaster.** Without SS17, its validation WAPE is **75.05%** with a bias of +2.0%. With all seasons it was 77.90% and +11.4%. It has the lowest WAPE on all four splits in both versions.
+1. **Rolling Poisson is the best of the regression models.** Without SS17, its validation WAPE is **75.05%** with a bias of +2.0%. With all seasons it was 77.90% and +11.4%. It beats the other models in this report on all four splits in both versions. LightGBM forecasts better still (71.67%), but its price effect is not usable for choosing discounts.
 2. **The fair score to beat is now 82.67%.** Baseline B also improves without SS17, from 86.15%. The gain over Baseline B is 7.6 points without SS17 and 8.2 points with all seasons.
 3. **Static Poisson is only slightly better than Baseline B on validation:** 81.65% against 82.67% without SS17. It cannot see stock.
 4. **Calendar controls decide the elasticity result.** Without them, four of five groups show sales rising with price. With them, all five groups are between −1.28 and −1.88.
@@ -127,11 +127,10 @@ Ridge strength was chosen on the last 9 weeks of each training window, never on 
 
 ## 6. Recommendation
 
-Use **rolling Poisson, trained without SS17,** as the working model. Before building the optimizer:
+Use **rolling Poisson, trained without SS17,** for elasticity and markdown plans. Use LightGBM only for one-week-ahead forecasts under the current rule. Before building the optimizer:
 
-1. Compare with a monotonic LightGBM model.
-2. Judge clearance only by comparing schedules, because simulated leftover stock is too high (see `Full_Season_Test.md`).
-3. Run the optimizer across a range of elasticities, not a single value. A first comparison of ten fixed schedules is in `Markdown_Plan_Comparison.md`.
+1. Judge clearance only by comparing schedules, because simulated leftover stock is too high (see `Full_Season_Test.md`).
+2. Run the optimizer across a range of elasticities, not a single value. A first comparison of ten fixed schedules is in `Markdown_Plan_Comparison.md`.
 
 ## 7. Files
 
