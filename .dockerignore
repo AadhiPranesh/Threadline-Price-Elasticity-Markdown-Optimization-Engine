@@ -1,0 +1,6 @@
+# Send only what the image needs.
+*
+!api
+!dashboard
+api/.venv
+**/__pycache__
