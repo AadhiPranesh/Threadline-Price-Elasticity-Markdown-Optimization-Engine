@@ -1,0 +1,4 @@
+forecaster,wape_pct,bias_pct
+knows expected demand and stock,63.73196090897341,0.5509251265456205
+also knows each store's hidden popularity,63.10849907891968,0.4514977819820132
+"same, guessing the median (smallest error)",58.57665989807744,-21.218140337113066

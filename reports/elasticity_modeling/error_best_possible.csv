@@ -1,0 +1,7 @@
+demand_bins,guess,wape_pct,bias_pct,rows_per_cell
+20,median guess (smallest error),58.05679820168703,-17.434510694175508,567.85
+20,average guess (no bias),63.96936642233506,-1.1102230246251565e-14,567.85
+50,median guess (smallest error),57.70403507600543,-16.757361287307205,227.14
+50,average guess (no bias),63.5436249763849,0.0,227.14
+100,median guess (smallest error),57.37909238610314,-16.013442834568558,113.57
+100,average guess (no bias),63.226625630305506,0.0,113.57

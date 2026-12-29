@@ -1,0 +1,17 @@
+period,training,inputs,level,wape_pct,bias_pct
+May-Jul 2019,all_seasons,current,"one product, one store",77.90136613805146,11.356612262571852
+May-Jul 2019,all_seasons,current,store total,15.83469173814646,11.356612262571852
+May-Jul 2019,all_seasons,with deliveries,"one product, one store",69.21193627610087,8.445290896158397
+May-Jul 2019,all_seasons,with deliveries,store total,13.508592253913733,8.445290896158376
+May-Jul 2019,without_ss17,current,"one product, one store",75.04650398641917,2.0129448924967708
+May-Jul 2019,without_ss17,current,store total,11.840904436991055,2.0129448924967486
+May-Jul 2019,without_ss17,with deliveries,"one product, one store",67.440836749471,1.9902145206573518
+May-Jul 2019,without_ss17,with deliveries,store total,10.853538876155985,1.990214520657374
+Oct 2018-Jul 2019,all_seasons,current,"one product, one store",79.34833788831733,3.0438276480931226
+Oct 2018-Jul 2019,all_seasons,current,store total,13.987537038005566,3.0438276480931448
+Oct 2018-Jul 2019,all_seasons,with deliveries,"one product, one store",73.40431091220395,1.3327953041091023
+Oct 2018-Jul 2019,all_seasons,with deliveries,store total,12.854059018113896,1.3327953041091467
+Oct 2018-Jul 2019,without_ss17,current,"one product, one store",77.67030887386551,-0.18071382076849662
+Oct 2018-Jul 2019,without_ss17,current,store total,12.568299451214392,-0.18071382076849662
+Oct 2018-Jul 2019,without_ss17,with deliveries,"one product, one store",72.14202057732878,-0.6155795131899011
+Oct 2018-Jul 2019,without_ss17,with deliveries,store total,11.853989542053778,-0.61557951318989

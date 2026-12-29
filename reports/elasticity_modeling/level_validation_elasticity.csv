@@ -1,0 +1,121 @@
+level,training,method,product_group,elasticity,simulator_setting
+product x store,with SS17,calendar controls,Topwear,-1.8783939153284723,-1.8
+product x store,with SS17,calendar controls,Bottomwear,-1.456952810858188,-1.4
+product x store,with SS17,calendar controls,Dresses,-1.6134699836710444,-1.6
+product x store,with SS17,calendar controls,Outerwear,-1.2753196227707404,-1.1
+product x store,with SS17,calendar controls,One-piece wear,-1.3524097457778563,-1.3
+product group x store,with SS17,calendar controls,Topwear,-1.8237122409323032,-1.8
+product group x store,with SS17,calendar controls,Bottomwear,-1.4360370165298926,-1.4
+product group x store,with SS17,calendar controls,Dresses,-1.6014061270886784,-1.6
+product group x store,with SS17,calendar controls,Outerwear,-1.27121105668152,-1.1
+product group x store,with SS17,calendar controls,One-piece wear,-1.3844461000470585,-1.3
+product x store,with SS17,plus competitor price,Topwear,-1.878270698899655,-1.8
+product x store,with SS17,plus competitor price,Bottomwear,-1.4569362071418621,-1.4
+product x store,with SS17,plus competitor price,Dresses,-1.6133151358501059,-1.6
+product x store,with SS17,plus competitor price,Outerwear,-1.275158591711612,-1.1
+product x store,with SS17,plus competitor price,One-piece wear,-1.3534453723447262,-1.3
+product group x store,with SS17,plus competitor price,Topwear,-1.8244063514182354,-1.8
+product group x store,with SS17,plus competitor price,Bottomwear,-1.4370825194683123,-1.4
+product group x store,with SS17,plus competitor price,Dresses,-1.6027758975809794,-1.6
+product group x store,with SS17,plus competitor price,Outerwear,-1.272422835169802,-1.1
+product group x store,with SS17,plus competitor price,One-piece wear,-1.3825652569116542,-1.3
+product x store,with SS17,plus competitor price and promotion flag,Topwear,-1.8791420131020247,-1.8
+product x store,with SS17,plus competitor price and promotion flag,Bottomwear,-1.4578197066251626,-1.4
+product x store,with SS17,plus competitor price and promotion flag,Dresses,-1.6142132078638818,-1.6
+product x store,with SS17,plus competitor price and promotion flag,Outerwear,-1.2761215953761127,-1.1
+product x store,with SS17,plus competitor price and promotion flag,One-piece wear,-1.3543306258443382,-1.3
+product group x store,with SS17,plus competitor price and promotion flag,Topwear,-1.8256467439420379,-1.8
+product group x store,with SS17,plus competitor price and promotion flag,Bottomwear,-1.4383444560976193,-1.4
+product group x store,with SS17,plus competitor price and promotion flag,Dresses,-1.6040562894759338,-1.6
+product group x store,with SS17,plus competitor price and promotion flag,Outerwear,-1.2738158604800027,-1.1
+product group x store,with SS17,plus competitor price and promotion flag,One-piece wear,-1.383910673463781,-1.3
+product x store,with SS17,"promotion weeks, week effects",Topwear,-1.9531584905806703,-1.8
+product x store,with SS17,"promotion weeks, week effects",Bottomwear,-1.4163746297531103,-1.4
+product x store,with SS17,"promotion weeks, week effects",Dresses,-1.3192113022314735,-1.6
+product x store,with SS17,"promotion weeks, week effects",Outerwear,-1.5956537052465294,-1.1
+product x store,with SS17,"promotion weeks, week effects",One-piece wear,-1.8907785200037814,-1.3
+product group x store,with SS17,"promotion weeks, week effects",Topwear,-2.210919344796654,-1.8
+product group x store,with SS17,"promotion weeks, week effects",Bottomwear,-1.999400981953035,-1.4
+product group x store,with SS17,"promotion weeks, week effects",Dresses,-1.240219551329322,-1.6
+product group x store,with SS17,"promotion weeks, week effects",Outerwear,-0.5678417264839317,-1.1
+product group x store,with SS17,"promotion weeks, week effects",One-piece wear,-1.3718890298186892,-1.3
+product x store,without SS17,calendar controls,Topwear,-1.862151922707194,-1.8
+product x store,without SS17,calendar controls,Bottomwear,-1.4747277054554286,-1.4
+product x store,without SS17,calendar controls,Dresses,-1.6388845685344078,-1.6
+product x store,without SS17,calendar controls,Outerwear,-1.2757237310950158,-1.1
+product x store,without SS17,calendar controls,One-piece wear,-1.3546921862413572,-1.3
+product group x store,without SS17,calendar controls,Topwear,-1.8742727658985059,-1.8
+product group x store,without SS17,calendar controls,Bottomwear,-1.5518946679790033,-1.4
+product group x store,without SS17,calendar controls,Dresses,-1.6889321889047018,-1.6
+product group x store,without SS17,calendar controls,Outerwear,-1.3701570797546623,-1.1
+product group x store,without SS17,calendar controls,One-piece wear,-1.5117927473997135,-1.3
+product x store,without SS17,plus competitor price,Topwear,-1.8618911812593653,-1.8
+product x store,without SS17,plus competitor price,Bottomwear,-1.4746398096792939,-1.4
+product x store,without SS17,plus competitor price,Dresses,-1.6384126388418199,-1.6
+product x store,without SS17,plus competitor price,Outerwear,-1.2755058860646389,-1.1
+product x store,without SS17,plus competitor price,One-piece wear,-1.355245684502389,-1.3
+product group x store,without SS17,plus competitor price,Topwear,-1.874688478243671,-1.8
+product group x store,without SS17,plus competitor price,Bottomwear,-1.5525933548629005,-1.4
+product group x store,without SS17,plus competitor price,Dresses,-1.6899324592819196,-1.6
+product group x store,without SS17,plus competitor price,Outerwear,-1.370462968550951,-1.1
+product group x store,without SS17,plus competitor price,One-piece wear,-1.51209033234821,-1.3
+product x store,without SS17,plus competitor price and promotion flag,Topwear,-1.861569397839951,-1.8
+product x store,without SS17,plus competitor price and promotion flag,Bottomwear,-1.4743144895043732,-1.4
+product x store,without SS17,plus competitor price and promotion flag,Dresses,-1.638084285279885,-1.6
+product x store,without SS17,plus competitor price and promotion flag,Outerwear,-1.2751571215680335,-1.1
+product x store,without SS17,plus competitor price and promotion flag,One-piece wear,-1.3549199771120946,-1.3
+product group x store,without SS17,plus competitor price and promotion flag,Topwear,-1.8761377756501743,-1.8
+product group x store,without SS17,plus competitor price and promotion flag,Bottomwear,-1.5540718754133787,-1.4
+product group x store,without SS17,plus competitor price and promotion flag,Dresses,-1.6914225760597899,-1.6
+product group x store,without SS17,plus competitor price and promotion flag,Outerwear,-1.3720565365086133,-1.1
+product group x store,without SS17,plus competitor price and promotion flag,One-piece wear,-1.5136696889724706,-1.3
+product x store,without SS17,"promotion weeks, week effects",Topwear,-2.044404250795306,-1.8
+product x store,without SS17,"promotion weeks, week effects",Bottomwear,-1.4339353912955821,-1.4
+product x store,without SS17,"promotion weeks, week effects",Dresses,-1.2696277320431966,-1.6
+product x store,without SS17,"promotion weeks, week effects",Outerwear,-1.6234075960812846,-1.1
+product x store,without SS17,"promotion weeks, week effects",One-piece wear,-2.0267549046358053,-1.3
+product group x store,without SS17,"promotion weeks, week effects",Topwear,-2.347827932552407,-1.8
+product group x store,without SS17,"promotion weeks, week effects",Bottomwear,-2.0744934739524385,-1.4
+product group x store,without SS17,"promotion weeks, week effects",Dresses,-1.1785491586587185,-1.6
+product group x store,without SS17,"promotion weeks, week effects",Outerwear,-0.8447359480992205,-1.1
+product group x store,without SS17,"promotion weeks, week effects",One-piece wear,-1.7436044488284772,-1.3
+product x store,SS17 kept and flagged,calendar controls,Topwear,-1.8022482909421376,-1.8
+product x store,SS17 kept and flagged,calendar controls,Bottomwear,-1.3902085725954711,-1.4
+product x store,SS17 kept and flagged,calendar controls,Dresses,-1.5565364131535404,-1.6
+product x store,SS17 kept and flagged,calendar controls,Outerwear,-1.221142149292419,-1.1
+product x store,SS17 kept and flagged,calendar controls,One-piece wear,-1.2798462746162023,-1.3
+product group x store,SS17 kept and flagged,calendar controls,Topwear,-1.752278669676068,-1.8
+product group x store,SS17 kept and flagged,calendar controls,Bottomwear,-1.3990073998764079,-1.4
+product group x store,SS17 kept and flagged,calendar controls,Dresses,-1.5527490882196282,-1.6
+product group x store,SS17 kept and flagged,calendar controls,Outerwear,-1.2515815117375344,-1.1
+product group x store,SS17 kept and flagged,calendar controls,One-piece wear,-1.3629673964580291,-1.3
+product x store,SS17 kept and flagged,plus competitor price,Topwear,-1.8020743731921263,-1.8
+product x store,SS17 kept and flagged,plus competitor price,Bottomwear,-1.3901532340644813,-1.4
+product x store,SS17 kept and flagged,plus competitor price,Dresses,-1.5563333226641574,-1.6
+product x store,SS17 kept and flagged,plus competitor price,Outerwear,-1.220932010356532,-1.1
+product x store,SS17 kept and flagged,plus competitor price,One-piece wear,-1.2810077318736894,-1.3
+product group x store,SS17 kept and flagged,plus competitor price,Topwear,-1.752778644048276,-1.8
+product group x store,SS17 kept and flagged,plus competitor price,Bottomwear,-1.3996492174765731,-1.4
+product group x store,SS17 kept and flagged,plus competitor price,Dresses,-1.553759228491545,-1.6
+product group x store,SS17 kept and flagged,plus competitor price,Outerwear,-1.252211376580939,-1.1
+product group x store,SS17 kept and flagged,plus competitor price,One-piece wear,-1.3615659829068478,-1.3
+product x store,SS17 kept and flagged,plus competitor price and promotion flag,Topwear,-1.800859277608393,-1.8
+product x store,SS17 kept and flagged,plus competitor price and promotion flag,Bottomwear,-1.3889251509731522,-1.4
+product x store,SS17 kept and flagged,plus competitor price and promotion flag,Dresses,-1.5550901468144565,-1.6
+product x store,SS17 kept and flagged,plus competitor price and promotion flag,Outerwear,-1.2195976423131365,-1.1
+product x store,SS17 kept and flagged,plus competitor price and promotion flag,One-piece wear,-1.279777432726442,-1.3
+product group x store,SS17 kept and flagged,plus competitor price and promotion flag,Topwear,-1.7533825153295393,-1.8
+product group x store,SS17 kept and flagged,plus competitor price and promotion flag,Bottomwear,-1.400258741336678,-1.4
+product group x store,SS17 kept and flagged,plus competitor price and promotion flag,Dresses,-1.5543779450003767,-1.6
+product group x store,SS17 kept and flagged,plus competitor price and promotion flag,Outerwear,-1.2528806004183375,-1.1
+product group x store,SS17 kept and flagged,plus competitor price and promotion flag,One-piece wear,-1.3622170683216526,-1.3
+product x store,SS17 kept and flagged,"promotion weeks, week effects",Topwear,-1.9531584905806703,-1.8
+product x store,SS17 kept and flagged,"promotion weeks, week effects",Bottomwear,-1.4163746297531103,-1.4
+product x store,SS17 kept and flagged,"promotion weeks, week effects",Dresses,-1.3192113022314735,-1.6
+product x store,SS17 kept and flagged,"promotion weeks, week effects",Outerwear,-1.5956537052465294,-1.1
+product x store,SS17 kept and flagged,"promotion weeks, week effects",One-piece wear,-1.8907785200037814,-1.3
+product group x store,SS17 kept and flagged,"promotion weeks, week effects",Topwear,-2.210919344796654,-1.8
+product group x store,SS17 kept and flagged,"promotion weeks, week effects",Bottomwear,-1.999400981953035,-1.4
+product group x store,SS17 kept and flagged,"promotion weeks, week effects",Dresses,-1.240219551329322,-1.6
+product group x store,SS17 kept and flagged,"promotion weeks, week effects",Outerwear,-0.5678417264839317,-1.1
+product group x store,SS17 kept and flagged,"promotion weeks, week effects",One-piece wear,-1.3718890298186892,-1.3

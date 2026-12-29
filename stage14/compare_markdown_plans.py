@@ -3,8 +3,12 @@
 Demand under a plan = demand under the current rule x (plan price / current price) ^ elasticity.
 All plans share the same shoppers, noise and delivery luck, so differences come from price only.
 Elasticities are the Stage 14 estimates, scaled up and down. TEST is never loaded.
-Run from the project root:  python -B stage14/compare_markdown_plans.py
+Run from the project root:  python -B stage14/compare_markdown_plans.py [flagged]
+flagged: the sales model also learns from SS17 (with its own flag), and each season uses
+elasticities learned only from earlier seasons (needs price_later_test.py to have run).
 """
+import sys
+
 import numpy as np
 import pandas as pd
 
@@ -97,13 +101,26 @@ def main():
     o = df["opening_stock_units"].to_numpy()
     season, wk, lp = df["season_id"].to_numpy(), df["week_of_season"].to_numpy(), df["log_relative_price"].to_numpy()
     X, blocks = em.build_blocks(df)
+    flagged = "flagged" in sys.argv[1:]
+    suffix = "_flagged" if flagged else ""
+    if flagged:
+        ss17, k = season == "SS17", X.shape[1]
+        X = np.hstack([X, np.column_stack([ss17, ss17 & (wk >= 18)]).astype(np.float32)])
+        blocks["names"] = np.r_[blocks["names"], ["ss17", "ss17_markdown"]]
     cols, comp_col = em.cols_of(blocks, em.ROLLING), list(blocks["names"]).index("log_lag1_comp_price")
+    if flagged:
+        cols = np.r_[cols, k, k + 1]
     est = pd.read_csv(em.OUT_DIR / "elasticity_estimates.csv")
     est = est[est["spec"] == "3_plus_opening_stock"].set_index("product_group")["elasticity"]
     out, by_group = [], []
     for target, used in fs.BACKTESTS.items():
         tr = np.flatnonzero(np.isin(season, used))
-        beta = em.fit_poisson(X, y, tr, cols)
+        sales_rows = np.flatnonzero(np.isin(season, used + ["SS17"] if flagged else used))
+        beta = em.fit_poisson(X, y, sales_rows, cols)
+        if flagged:
+            e_file = pd.read_csv(em.OUT_DIR / "price_later_elasticity.csv")
+            est = e_file[e_file["later_season"] == target].set_index("product_group")["elasticity_earlier"]
+            print(target, "elasticities from earlier seasons", est.round(2).to_dict(), flush=True)
         arrive = em.fit_poisson(X, (rec > 0).astype(float), tr, cols)
         mu = np.exp(em.predict_linear(X, tr, cols, beta))
         alpha = ((y[tr] - mu) ** 2 - mu).sum() / (mu ** 2).sum()
@@ -163,8 +180,8 @@ def main():
                                              "leftover_units": left[:, k].sum() / PATHS, "units": Y[:, k].sum() / PATHS,
                                              "profit_recover_0": gg - (left[:, k] * cost[k]).sum() / PATHS})
         print(target, "plans done", flush=True)
-    pd.DataFrame(out).to_csv(em.OUT_DIR / "markdown_plan_comparison.csv", index=False)
-    pd.DataFrame(by_group).to_csv(em.OUT_DIR / "markdown_plan_by_group.csv", index=False)
+    pd.DataFrame(out).to_csv(em.OUT_DIR / f"markdown_plan_comparison{suffix}.csv", index=False)
+    pd.DataFrame(by_group).to_csv(em.OUT_DIR / f"markdown_plan_by_group{suffix}.csv", index=False)
 
 
 if __name__ == "__main__":

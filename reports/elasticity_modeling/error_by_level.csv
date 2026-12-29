@@ -1,0 +1,91 @@
+split_name,level,model,training_version,numbers_scored,avg_units_each,wape_pct
+official_train_val,"product, store, week",average,all_seasons,181712,0.9890596108127147,86.14969132094254
+official_train_val,"product, store, week",poisson,all_seasons,181712,0.9890596108127147,77.90136613805147
+official_train_val,"product, store, week",average,without_ss17,181712,0.9890596108127147,82.67467165391331
+official_train_val,"product, store, week",poisson,without_ss17,181712,0.9890596108127147,75.04650398641917
+official_train_val,"product, store, week",lightgbm,without_ss17,181712,0.9890596108127147,71.66532424416367
+official_train_val,"product, store, all weeks",average,all_seasons,20530,8.754213346322455,40.19635491749595
+official_train_val,"product, store, all weeks",poisson,all_seasons,20530,8.754213346322455,30.02240885650244
+official_train_val,"product, store, all weeks",average,without_ss17,20530,8.754213346322455,39.9278249821082
+official_train_val,"product, store, all weeks",poisson,without_ss17,20530,8.754213346322455,27.43971331836928
+official_train_val,"product, store, all weeks",lightgbm,without_ss17,20530,8.754213346322455,28.577525366135745
+official_train_val,"product, week, all stores",average,all_seasons,7613,23.6075134638119,27.56460891491085
+official_train_val,"product, week, all stores",poisson,all_seasons,7613,23.6075134638119,21.097962048604312
+official_train_val,"product, week, all stores",average,without_ss17,7613,23.6075134638119,31.687239762253267
+official_train_val,"product, week, all stores",poisson,without_ss17,7613,23.6075134638119,17.545931987005538
+official_train_val,"product, week, all stores",lightgbm,without_ss17,7613,23.6075134638119,17.125400540516836
+official_train_val,"store, week, all products",average,all_seasons,873,205.86941580756013,22.879097616754418
+official_train_val,"store, week, all products",poisson,all_seasons,873,205.86941580756013,15.834691738146459
+official_train_val,"store, week, all products",average,without_ss17,873,205.86941580756013,28.810335502720356
+official_train_val,"store, week, all products",poisson,without_ss17,873,205.86941580756013,11.840904436991051
+official_train_val,"store, week, all products",lightgbm,without_ss17,873,205.86941580756013,11.801906326447364
+official_train_val,"category, week, all stores",average,all_seasons,225,798.7733333333333,21.905157361894588
+official_train_val,"category, week, all stores",poisson,all_seasons,225,798.7733333333333,12.51426855839367
+official_train_val,"category, week, all stores",average,without_ss17,225,798.7733333333333,28.21032236841101
+official_train_val,"category, week, all stores",poisson,without_ss17,225,798.7733333333333,5.663642136774712
+official_train_val,"category, week, all stores",lightgbm,without_ss17,225,798.7733333333333,5.495716006198585
+official_train_val,"product, all stores and weeks",average,all_seasons,846,212.43971631205673,20.543360293110453
+official_train_val,"product, all stores and weeks",poisson,all_seasons,846,212.43971631205673,13.389239636184522
+official_train_val,"product, all stores and weeks",average,without_ss17,846,212.43971631205673,28.164534285154264
+official_train_val,"product, all stores and weeks",poisson,without_ss17,846,212.43971631205673,7.917334242548022
+official_train_val,"product, all stores and weeks",lightgbm,without_ss17,846,212.43971631205673,8.123836760123831
+official_train_val,"store, all products and weeks",average,all_seasons,97,1852.8247422680413,20.35736491321853
+official_train_val,"store, all products and weeks",poisson,all_seasons,97,1852.8247422680413,14.371833097883881
+official_train_val,"store, all products and weeks",average,without_ss17,97,1852.8247422680413,28.1810221151389
+official_train_val,"store, all products and weeks",poisson,without_ss17,97,1852.8247422680413,10.375376492103102
+official_train_val,"store, all products and weeks",lightgbm,without_ss17,97,1852.8247422680413,10.300920471138506
+official_train_val,"product group, week",average,all_seasons,45,3993.866666666667,21.293315104442417
+official_train_val,"product group, week",poisson,all_seasons,45,3993.866666666667,11.378006936510856
+official_train_val,"product group, week",average,without_ss17,45,3993.866666666667,28.0963159723939
+official_train_val,"product group, week",poisson,without_ss17,45,3993.866666666667,2.9410228189830927
+official_train_val,"product group, week",lightgbm,without_ss17,45,3993.866666666667,2.3925867139096084
+official_train_val,"company, week",average,all_seasons,9,19969.333333333332,21.29331510444302
+official_train_val,"company, week",poisson,all_seasons,9,19969.333333333332,11.356612262571632
+official_train_val,"company, week",average,without_ss17,9,19969.333333333332,28.089159418878594
+official_train_val,"company, week",poisson,without_ss17,9,19969.333333333332,2.662665706070405
+official_train_val,"company, week",lightgbm,without_ss17,9,19969.333333333332,2.1127199393984806
+dev_65_35,"product, store, week",average,all_seasons,504193,1.0109144712441467,89.63706481068941
+dev_65_35,"product, store, week",poisson,all_seasons,504193,1.0109144712441467,79.01315281775423
+dev_65_35,"product, store, week",average,without_ss17,504193,1.0109144712441467,85.69290605647774
+dev_65_35,"product, store, week",poisson,without_ss17,504193,1.0109144712441467,77.34677318628883
+dev_65_35,"product, store, week",lightgbm,without_ss17,504193,1.0109144712441467,74.98085232490416
+dev_65_35,"product, store, all weeks",average,all_seasons,39333,12.958482699005923,38.6799864988338
+dev_65_35,"product, store, all weeks",poisson,all_seasons,39333,12.958482699005923,28.54137987852234
+dev_65_35,"product, store, all weeks",average,without_ss17,39333,12.958482699005923,36.24139156642147
+dev_65_35,"product, store, all weeks",poisson,without_ss17,39333,12.958482699005923,27.127202513117886
+dev_65_35,"product, store, all weeks",lightgbm,without_ss17,39333,12.958482699005923,27.081623080802622
+dev_65_35,"product, week, all stores",average,all_seasons,29313,17.388053082250195,31.592279979305047
+dev_65_35,"product, week, all stores",poisson,all_seasons,29313,17.388053082250195,22.207339548464226
+dev_65_35,"product, week, all stores",average,without_ss17,29313,17.388053082250195,33.288399876391104
+dev_65_35,"product, week, all stores",poisson,without_ss17,29313,17.388053082250195,20.717900787573736
+dev_65_35,"product, week, all stores",lightgbm,without_ss17,29313,17.388053082250195,20.456667844201085
+dev_65_35,"store, week, all products",average,all_seasons,3323,153.38429130303942,25.171660331333182
+dev_65_35,"store, week, all products",poisson,all_seasons,3323,153.38429130303942,14.039739467219524
+dev_65_35,"store, week, all products",average,without_ss17,3323,153.38429130303942,28.26290159942867
+dev_65_35,"store, week, all products",poisson,without_ss17,3323,153.38429130303942,12.573262103508263
+dev_65_35,"store, week, all products",lightgbm,without_ss17,3323,153.38429130303942,11.646447561754313
+dev_65_35,"category, week, all stores",average,all_seasons,883,577.2321630804076,24.018104761444462
+dev_65_35,"category, week, all stores",poisson,all_seasons,883,577.2321630804076,9.167372086656362
+dev_65_35,"category, week, all stores",average,without_ss17,883,577.2321630804076,26.914053106199674
+dev_65_35,"category, week, all stores",poisson,without_ss17,883,577.2321630804076,6.280334887851747
+dev_65_35,"category, week, all stores",lightgbm,without_ss17,883,577.2321630804076,6.154218034155788
+dev_65_35,"product, all stores and weeks",average,all_seasons,1790,284.7463687150838,14.587627551662388
+dev_65_35,"product, all stores and weeks",poisson,all_seasons,1790,284.7463687150838,9.83389056134692
+dev_65_35,"product, all stores and weeks",average,without_ss17,1790,284.7463687150838,15.944164074781828
+dev_65_35,"product, all stores and weeks",poisson,without_ss17,1790,284.7463687150838,7.87711340422673
+dev_65_35,"product, all stores and weeks",lightgbm,without_ss17,1790,284.7463687150838,7.921763788457792
+dev_65_35,"store, all products and weeks",average,all_seasons,100,5096.96,10.683785902230657
+dev_65_35,"store, all products and weeks",poisson,all_seasons,100,5096.96,10.758617899573744
+dev_65_35,"store, all products and weeks",average,without_ss17,100,5096.96,14.636314119094887
+dev_65_35,"store, all products and weeks",poisson,without_ss17,100,5096.96,10.098965313598969
+dev_65_35,"store, all products and weeks",lightgbm,without_ss17,100,5096.96,8.990264859900533
+dev_65_35,"product group, week",average,all_seasons,175,2912.5485714285714,23.147314851109936
+dev_65_35,"product group, week",poisson,all_seasons,175,2912.5485714285714,7.002864932125876
+dev_65_35,"product group, week",average,without_ss17,175,2912.5485714285714,26.62850186020886
+dev_65_35,"product group, week",poisson,without_ss17,175,2912.5485714285714,3.3200892844531444
+dev_65_35,"product group, week",lightgbm,without_ss17,175,2912.5485714285714,3.231201363685956
+dev_65_35,"company, week",average,all_seasons,35,14562.742857142857,23.130528115676956
+dev_65_35,"company, week",poisson,all_seasons,35,14562.742857142857,6.569150547074041
+dev_65_35,"company, week",average,without_ss17,35,14562.742857142857,26.618608508924485
+dev_65_35,"company, week",poisson,without_ss17,35,14562.742857142857,2.789820657967385
+dev_65_35,"company, week",lightgbm,without_ss17,35,14562.742857142857,2.2186591317022457

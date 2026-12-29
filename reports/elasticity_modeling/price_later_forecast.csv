@@ -1,0 +1,55 @@
+later_season,forecast,level,model,wape_pct,bias_pct
+SS18,"as learned, all weeks",product x store,model with price effect,82.91043768684936,0.37251156710127464
+SS18,"as learned, all weeks",product group total,model with price effect,11.555541893213562,0.37251156710127464
+SS18,"as learned, weeks 18-26",product x store,model with price effect,80.94112167432317,8.592110820162691
+SS18,"as learned, weeks 18-26",product group total,model with price effect,12.259649226459008,8.592110820162713
+SS18,"levelled on weeks 1-17, weeks 18-26",product x store,model with price effect,83.45312058585895,19.068779534439862
+SS18,"levelled on weeks 1-17, weeks 18-26",product group total,model with price effect,19.06877953443988,19.068779534439884
+SS18,"as learned, all weeks",product x store,"same model, no price effect",82.04680633195362,-26.633178691366886
+SS18,"as learned, all weeks",product group total,"same model, no price effect",27.33165881509083,-26.63317869136691
+SS18,"as learned, weeks 18-26",product x store,"same model, no price effect",79.99071131162628,-38.6943268010288
+SS18,"as learned, weeks 18-26",product group total,"same model, no price effect",39.07682499725305,-38.69432680102881
+SS18,"levelled on weeks 1-17, weeks 18-26",product x store,"same model, no price effect",78.90345307748116,-29.288706075339622
+SS18,"levelled on weeks 1-17, weeks 18-26",product group total,"same model, no price effect",31.012030962568797,-29.288706075339622
+SS18,"as learned, all weeks",product x store,baseline: similar-product average,96.2086004151303,12.245167990223882
+SS18,"as learned, all weeks",product group total,baseline: similar-product average,25.79470782059032,12.245167990223859
+SS18,"as learned, weeks 18-26",product x store,baseline: similar-product average,91.13526411201083,-8.971080601071579
+SS18,"as learned, weeks 18-26",product group total,baseline: similar-product average,16.618612704030536,-8.971080601071558
+SS18,"levelled on weeks 1-17, weeks 18-26",product x store,baseline: similar-product average,89.47980364865445,-33.01363847636129
+SS18,"levelled on weeks 1-17, weeks 18-26",product group total,baseline: similar-product average,33.47858254951674,-33.01363847636129
+AW18,"as learned, all weeks",product x store,model with price effect,79.80333601779294,-4.608074545689089
+AW18,"as learned, all weeks",product group total,model with price effect,6.329804137346339,-4.608074545689089
+AW18,"as learned, weeks 18-26",product x store,model with price effect,76.53444255397115,-4.752185116821628
+AW18,"as learned, weeks 18-26",product group total,model with price effect,6.737846246422255,-4.752185116821628
+AW18,"levelled on weeks 1-17, weeks 18-26",product x store,model with price effect,77.02670269359514,-0.07560777487695125
+AW18,"levelled on weeks 1-17, weeks 18-26",product group total,model with price effect,3.3850011236357327,-0.07560777487698456
+AW18,"as learned, all weeks",product x store,"same model, no price effect",80.85512240497465,-4.554832269512177
+AW18,"as learned, all weeks",product group total,"same model, no price effect",12.577563876131896,-4.554832269512177
+AW18,"as learned, weeks 18-26",product x store,"same model, no price effect",77.60969696186767,-6.873156505483546
+AW18,"as learned, weeks 18-26",product group total,"same model, no price effect",15.704381312084431,-6.873156505483546
+AW18,"levelled on weeks 1-17, weeks 18-26",product x store,"same model, no price effect",77.97246135708545,-4.871310509312165
+AW18,"levelled on weeks 1-17, weeks 18-26",product group total,"same model, no price effect",15.904552199672091,-4.871310509312177
+AW18,"as learned, all weeks",product x store,baseline: similar-product average,91.24453039309473,6.003699731031964
+AW18,"as learned, all weeks",product group total,baseline: similar-product average,24.095935014096707,6.003699731031942
+AW18,"as learned, weeks 18-26",product x store,baseline: similar-product average,86.60296947602724,-16.381352673278148
+AW18,"as learned, weeks 18-26",product group total,baseline: similar-product average,18.466457600174596,-16.381352673278148
+AW18,"levelled on weeks 1-17, weeks 18-26",product x store,baseline: similar-product average,86.43540589937837,-35.80002270236796
+AW18,"levelled on weeks 1-17, weeks 18-26",product group total,baseline: similar-product average,35.8106973333708,-35.800022702367954
+SS19,"as learned, all weeks",product x store,model with price effect,80.34133914970764,1.3138427484647774
+SS19,"as learned, all weeks",product group total,model with price effect,4.287521948750791,1.3138427484647774
+SS19,"as learned, weeks 18-26",product x store,model with price effect,77.11661326503165,3.2899258520767694
+SS19,"as learned, weeks 18-26",product group total,model with price effect,4.819542776370197,3.289925852076725
+SS19,"levelled on weeks 1-17, weeks 18-26",product x store,model with price effect,77.2552819359734,4.220524838784567
+SS19,"levelled on weeks 1-17, weeks 18-26",product group total,model with price effect,4.783675491135172,4.220524838784567
+SS19,"as learned, all weeks",product x store,"same model, no price effect",81.58911836299596,1.3403891229447407
+SS19,"as learned, all weeks",product group total,"same model, no price effect",12.158589172683637,1.3403891229447629
+SS19,"as learned, weeks 18-26",product x store,"same model, no price effect",77.61336350417604,-1.9861006307812956
+SS19,"as learned, weeks 18-26",product group total,"same model, no price effect",14.9641522323613,-1.986100630781329
+SS19,"levelled on weeks 1-17, weeks 18-26",product x store,"same model, no price effect",77.25766024616001,-6.593297337547632
+SS19,"levelled on weeks 1-17, weeks 18-26",product group total,"same model, no price effect",16.14152315186903,-6.593297337547643
+SS19,"as learned, all weeks",product x store,baseline: similar-product average,91.4397656279177,7.428135377464784
+SS19,"as learned, all weeks",product group total,baseline: similar-product average,25.19995190034801,7.428135377464806
+SS19,"as learned, weeks 18-26",product x store,baseline: similar-product average,86.31285228763345,-16.085928063360356
+SS19,"as learned, weeks 18-26",product group total,baseline: similar-product average,18.054763789854803,-16.085928063360377
+SS19,"levelled on weeks 1-17, weeks 18-26",product x store,baseline: similar-product average,86.35288212932802,-36.97183341722109
+SS19,"levelled on weeks 1-17, weeks 18-26",product group total,baseline: similar-product average,36.97183341722108,-36.97183341722107
