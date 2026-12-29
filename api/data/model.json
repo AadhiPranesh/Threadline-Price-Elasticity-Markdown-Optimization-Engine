@@ -116,6 +116,1484 @@
         "last_week": 26,
         "discount": 0.4
       }
+    ],
+    "20% wk25-26": [
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.2
+      }
+    ],
+    "30% wk25-26": [
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "40% wk25-26": [
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "50% wk25-26": [
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk23-26": [
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.2
+      }
+    ],
+    "20% wk23-24, 30% wk25-26": [
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "20% wk23-24, 40% wk25-26": [
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk23-26": [
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "30% wk23-24, 40% wk25-26": [
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "30% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "40% wk23-26": [
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "40% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "50% wk23-26": [
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk20-26": [
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.2
+      }
+    ],
+    "20% wk20-24, 30% wk25-26": [
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "20% wk20-24, 40% wk25-26": [
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk20-24, 50% wk25-26": [
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk20-22, 30% wk23-26": [
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "20% wk20-22, 30% wk23-24, 40% wk25-26": [
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk20-22, 30% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk20-22, 40% wk23-26": [
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk20-22, 40% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk20-22, 50% wk23-26": [
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk20-26": [
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "30% wk20-24, 40% wk25-26": [
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "30% wk20-22, 40% wk23-26": [
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "30% wk20-22, 40% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk20-22, 50% wk23-26": [
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "40% wk20-26": [
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "40% wk20-24, 50% wk25-26": [
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "40% wk20-22, 50% wk23-26": [
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.4
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "50% wk20-26": [
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk18-26": [
+      {
+        "first_week": 18,
+        "last_week": 26,
+        "discount": 0.2
+      }
+    ],
+    "20% wk18-24, 30% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "20% wk18-24, 40% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk18-24, 50% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk18-22, 30% wk23-26": [
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "20% wk18-22, 30% wk23-24, 40% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk18-22, 30% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk18-22, 40% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk18-22, 50% wk23-26": [
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk18-19, 30% wk20-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "20% wk18-19, 30% wk20-24, 40% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk18-19, 30% wk20-24, 50% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk18-19, 30% wk20-22, 40% wk23-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk18-19, 30% wk20-22, 50% wk23-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk18-19, 40% wk20-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk18-19, 40% wk20-24, 50% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk18-19, 40% wk20-22, 50% wk23-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.4
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk18-19, 50% wk20-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk18-24, 40% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "30% wk18-22, 40% wk23-26": [
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "30% wk18-22, 40% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk18-19, 40% wk20-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.3
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "30% wk18-19, 40% wk20-24, 50% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.3
+      },
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk18-19, 40% wk20-22, 50% wk23-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.3
+      },
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.4
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk18-19, 50% wk20-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.3
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "40% wk18-24, 50% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "40% wk18-22, 50% wk23-26": [
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.4
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "40% wk18-19, 50% wk20-26": [
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.4
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "50% wk18-26": [
+      {
+        "first_week": 18,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-26": [
+      {
+        "first_week": 16,
+        "last_week": 26,
+        "discount": 0.2
+      }
+    ],
+    "20% wk16-24, 30% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "20% wk16-24, 40% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk16-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 24,
+        "discount": 0.2
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-22, 30% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "20% wk16-22, 30% wk23-24, 40% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk16-22, 30% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-22, 40% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk16-22, 40% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-22, 50% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-19, 30% wk20-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "20% wk16-19, 30% wk20-24, 40% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk16-19, 30% wk20-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-19, 30% wk20-22, 40% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk16-19, 30% wk20-22, 50% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-19, 40% wk20-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk16-19, 40% wk20-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-19, 40% wk20-22, 50% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.4
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-19, 50% wk20-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-17, 30% wk18-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "20% wk16-17, 30% wk18-24, 40% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk16-17, 30% wk18-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-17, 30% wk18-22, 40% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk16-17, 30% wk18-22, 50% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-17, 30% wk18-19, 40% wk20-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.3
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk16-17, 30% wk18-19, 50% wk20-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.3
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-17, 40% wk18-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "20% wk16-17, 40% wk18-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-17, 40% wk18-22, 50% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.4
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-17, 40% wk18-19, 50% wk20-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.4
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "20% wk16-17, 50% wk18-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.2
+      },
+      {
+        "first_week": 18,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk16-26": [
+      {
+        "first_week": 16,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "30% wk16-24, 40% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "30% wk16-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk16-22, 40% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "30% wk16-22, 40% wk23-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk16-22, 50% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk16-19, 40% wk20-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.3
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "30% wk16-19, 40% wk20-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.3
+      },
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk16-19, 40% wk20-22, 50% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.3
+      },
+      {
+        "first_week": 20,
+        "last_week": 22,
+        "discount": 0.4
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk16-19, 50% wk20-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.3
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk16-17, 40% wk18-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.3
+      },
+      {
+        "first_week": 18,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "30% wk16-17, 40% wk18-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.3
+      },
+      {
+        "first_week": 18,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk16-17, 40% wk18-22, 50% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.3
+      },
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.4
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk16-17, 40% wk18-19, 50% wk20-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.3
+      },
+      {
+        "first_week": 18,
+        "last_week": 19,
+        "discount": 0.4
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% wk16-17, 50% wk18-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.3
+      },
+      {
+        "first_week": 18,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "40% wk16-26": [
+      {
+        "first_week": 16,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "40% wk16-24, 50% wk25-26": [
+      {
+        "first_week": 16,
+        "last_week": 24,
+        "discount": 0.4
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "40% wk16-22, 50% wk23-26": [
+      {
+        "first_week": 16,
+        "last_week": 22,
+        "discount": 0.4
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "40% wk16-19, 50% wk20-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.4
+      },
+      {
+        "first_week": 20,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "40% wk16-17, 50% wk18-26": [
+      {
+        "first_week": 16,
+        "last_week": 17,
+        "discount": 0.4
+      },
+      {
+        "first_week": 18,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "50% wk16-26": [
+      {
+        "first_week": 16,
+        "last_week": 26,
+        "discount": 0.5
+      }
     ]
   }
 }
