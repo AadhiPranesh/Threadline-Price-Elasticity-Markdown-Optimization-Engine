@@ -1,0 +1,121 @@
+{
+  "elasticity": {
+    "Topwear": -1.802,
+    "Bottomwear": -1.39,
+    "Dresses": -1.557,
+    "Outerwear": -1.221,
+    "One-piece wear": -1.28
+  },
+  "current_plan": "current: 30% wk18-22, 50% wk23-26",
+  "plans": {
+    "current: 30% wk18-22, 50% wk23-26": [
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.3
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "no markdown": [],
+    "2 weeks earlier: 30% wk16-20, 50% wk21-26": [
+      {
+        "first_week": 16,
+        "last_week": 20,
+        "discount": 0.3
+      },
+      {
+        "first_week": 21,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "2 weeks later: 30% wk20-24, 50% wk25-26": [
+      {
+        "first_week": 20,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "shorter 50%: 30% wk18-24, 50% wk25-26": [
+      {
+        "first_week": 18,
+        "last_week": 24,
+        "discount": 0.3
+      },
+      {
+        "first_week": 25,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "30% only: wk18-26": [
+      {
+        "first_week": 18,
+        "last_week": 26,
+        "discount": 0.3
+      }
+    ],
+    "gentler: 20% wk18-22, 40% wk23-26": [
+      {
+        "first_week": 18,
+        "last_week": 22,
+        "discount": 0.2
+      },
+      {
+        "first_week": 23,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "three steps: 20% wk18-20, 30% wk21-23, 50% wk24-26": [
+      {
+        "first_week": 18,
+        "last_week": 20,
+        "discount": 0.2
+      },
+      {
+        "first_week": 21,
+        "last_week": 23,
+        "discount": 0.3
+      },
+      {
+        "first_week": 24,
+        "last_week": 26,
+        "discount": 0.5
+      }
+    ],
+    "early and gentle: 20% wk16-19, 30% wk20-23, 40% wk24-26": [
+      {
+        "first_week": 16,
+        "last_week": 19,
+        "discount": 0.2
+      },
+      {
+        "first_week": 20,
+        "last_week": 23,
+        "discount": 0.3
+      },
+      {
+        "first_week": 24,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ],
+    "40% flat: wk18-26": [
+      {
+        "first_week": 18,
+        "last_week": 26,
+        "discount": 0.4
+      }
+    ]
+  }
+}
