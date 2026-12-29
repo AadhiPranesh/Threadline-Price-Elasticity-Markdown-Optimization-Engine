@@ -17,7 +17,8 @@ Threadline is a fictional fashion retailer. This project estimates how demand ch
 | Price sensitivity checked on later seasons | Done; see `reports/elasticity_modeling/Price_Later_Period_Test.md` |
 | Markdown plan per product group (back-test) and recommender API | Done; runs locally, not hosted |
 | Dashboard | Done; runs locally, not hosted |
-| What-if agent, Dockerfile, hosting | Not started |
+| What-if agent (rule based, no AI model) | Done; `GET /ask` and a box on the dashboard |
+| Dockerfile, hosting | Not started |
 
 ## Current result
 
@@ -82,6 +83,10 @@ python -m uvicorn api.main:app --port 8000
 ```
 
 Then open `http://localhost:8000/docs`.
+
+## What-if agent
+
+`GET /ask?q=What if Topwear gets 30% off in week 20?` answers from the tested plans and elasticities only. It recognises set question types (best plan, compare plans, a discount, price sensitivity) and says when it cannot answer.
 
 ## Running the dashboard
 
