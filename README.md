@@ -16,7 +16,8 @@ Threadline is a fictional fashion retailer. This project estimates how demand ch
 | Markdown plan comparison (ten fixed schedules) | Done; best plan depends on a clearance target not yet set |
 | Price sensitivity checked on later seasons | Done; see `reports/elasticity_modeling/Price_Later_Period_Test.md` |
 | Markdown plan per product group (back-test) and recommender API | Done; runs locally, not hosted |
-| Dashboard, what-if agent, Dockerfile, hosting | Not started |
+| Dashboard | Done; runs locally, not hosted |
+| What-if agent, Dockerfile, hosting | Not started |
 
 ## Current result
 
@@ -45,6 +46,7 @@ LightGBM forecasts best but credits the week, not the price, for most of the mar
 | [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Model card: uses, scores, limits and risks |
 | `docs/` | Methodology and ER diagram (current: `docs/er_diagram/Threadline_ER_Diagram_Fixed.png`) |
 | `api/` | Price and markdown recommender API |
+| `dashboard/` | Streamlit dashboard that reads the API |
 | `EDA/EDA_TL-V7.2-FINAL-01.ipynb`, `reports/eda/` | Current EDA |
 | `preprocessing/`, other files in `EDA/` | Work on the **earlier release**, kept for history; numbers differ from the current one |
 | Tag [`dataset-v1`](https://github.com/AadhiPranesh/Threadline-Price-Elasticity-Markdown-Optimization-Engine/tree/dataset-v1/dataset) | The earlier dataset itself, no longer on `main` |
@@ -80,6 +82,17 @@ python -m uvicorn api.main:app --port 8000
 ```
 
 Then open `http://localhost:8000/docs`.
+
+## Running the dashboard
+
+Start the API first, then in a second terminal:
+
+```
+pip install -r dashboard/requirements.txt
+streamlit run dashboard/app.py
+```
+
+Set `API_URL` if the API is not at `http://127.0.0.1:8000`.
 
 ## Source data
 
