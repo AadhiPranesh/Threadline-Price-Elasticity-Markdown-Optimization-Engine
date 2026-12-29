@@ -55,3 +55,12 @@ if best["schedule"]:
 else:
     st.write("No markdown: keep the regular price.")
 
+st.subheader("All tested plans")
+rows = get("/plans", group=group, recovery_pct=recovery)["plans"]
+table = pd.DataFrame([{"Plan": short(p["plan"]), "Profit %": p["profit_change_pct"], "Units %": p["units_change_pct"],
+                       "Leftover stock %": p["leftover_units_change_pct"],
+                       "Within stock limit": p["worst_season_extra_stock_pct"] <= stock_limit} for p in rows])
+st.bar_chart(table, x="Plan", y=["Profit %", "Leftover stock %"], horizontal=True, stack=False, height=420,
+             x_label="Plan", y_label="Change vs current rule (%)")
+st.dataframe(table, hide_index=True)
+
