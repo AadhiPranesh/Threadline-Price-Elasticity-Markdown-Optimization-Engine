@@ -73,3 +73,10 @@ with st.container(horizontal=True):
     st.metric("Margin", "n/a" if w["margin_change_pct"] is None else f"{w['margin_change_pct']:+.1f}%", border=True)
 st.caption(w["note"])
 
+with st.expander("Assumptions and limits"):
+    st.markdown(
+        "- Sales, prices, costs and stock are simulated, so this is not evidence about real customers.\n"
+        "- Percentages cover weeks 16 to 26, averaged over the AW18 and SS19 back-tests.\n"
+        "- Only ten fixed schedules were tested.\n"
+        "- Simulated leftover stock is too high; compare plans, not unit counts.\n"
+        "- Customers waiting for sales or switching products are not modelled.")
