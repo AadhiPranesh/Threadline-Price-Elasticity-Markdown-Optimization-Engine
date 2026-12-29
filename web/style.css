@@ -84,5 +84,10 @@ td.watch { color: #9a5b00; font-weight: 600; }
 #doc pre { background: var(--card); padding: 1rem; border-radius: 8px; overflow-x: auto; }
 #doc blockquote { margin: 1rem 0; border-left: 4px solid var(--tag); padding-left: 1rem; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+figure.three { margin: 1.25rem 0 2rem; background: radial-gradient(ellipse at 50% 20%, var(--card), var(--paper)); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+figure.three canvas { height: clamp(240px, 46vh, 440px); cursor: grab; }
+figure.three figcaption { padding: .6rem 1rem; font-size: .85rem; color: var(--soft); border-top: 1px solid var(--line); }
+.tip3d { position: fixed; z-index: 10; max-width: 280px; background: var(--ink); color: #fff; font-size: .85rem; padding: .35rem .6rem; border-radius: 6px; pointer-events: none; }
+@media (max-width: 700px) { figure.three canvas { height: 62vw; min-height: 210px; } }
 @media (max-width: 700px) { .stage { height: 62vw; } .try { grid-template-columns: 1fr; } .timeline { font-size: .65rem; } .timeline th:first-child { width: 4.2rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

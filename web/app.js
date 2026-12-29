@@ -1,5 +1,18 @@
 // Page behaviour. Plans and estimates come from the API; report figures from data/site.json.
 import { bars, line, scatter, table } from './charts.js';
+
+// The 3D library comes from a CDN. Without it the pages keep their charts and tables.
+const scenes = import('./scenes.js').catch((e) => {
+  console.warn(e);
+  document.querySelectorAll('figure.three').forEach((f) => { f.hidden = true; });
+  return null;
+});
+const latestScene = {};
+function paint(name, data) {
+  latestScene[name] = data;
+  const shown = document.querySelector(`canvas[data-scene="${name}"]`)?.closest('[data-view]');
+  if (shown && !shown.hidden) scenes.then((m) => m?.draw(name, latestScene[name]));
+}
 const $ = (id) => document.getElementById(id);
 const WEEKS = Array.from({ length: 11 }, (_, i) => 16 + i);
 const EXAMPLES = ['Best plan for Dresses', 'What if Topwear gets 10% off?', 'How price sensitive is Outerwear?', 'Compare plans for Bottomwear'];
@@ -52,6 +65,7 @@ function showGroup(name) {
   $('stock').textContent = signed(plan.leftover_units_change_pct);
   fillRow($('oursRow'), plan.schedule);
   fillRow($('currentRow'), state.current);
+  paint('season', { ours: plan.schedule, current: state.current });
   showWeek();
   tryDiscount();
   showPlans(name);
@@ -60,7 +74,9 @@ function showGroup(name) {
 async function showPlans(group) {
   try {
     const { plans } = await get('/plans', { group });
-    if (group === state.group) scatter($('chartPlans'), plans, state.ours[group].plan, 20);
+    if (group !== state.group) return;
+    scatter($('chartPlans'), plans, state.ours[group].plan, 20);
+    paint('cloud', { plans, chosen: state.ours[group].plan, limit: 20 });
   } catch (e) { fail(e); }
 }
 
@@ -71,6 +87,10 @@ function route() {
   document.querySelectorAll('nav a').forEach((a) => (a.hash === `#${view}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   if (view !== 'home') stop();
   scrollTo(0, 0);
+  document.querySelectorAll(`[data-view="${view}"] canvas[data-scene]`).forEach((c) => {
+    const name = c.dataset.scene;
+    if (name in latestScene) paint(name, latestScene[name]);
+  });
 }
 
 // Enough Markdown for the project documents. Text is always set as text, never as HTML.
@@ -109,8 +129,10 @@ function markdown(source) {
   return out;
 }
 
+let siteDocs = null;
 async function openDoc(doc) {
   document.querySelectorAll('#docList button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === doc.title));
+  if (siteDocs) paint('folders', { docs: siteDocs, open: openDoc, current: doc.title });
   try {
     const response = await fetch(`docs/${doc.file}`);
     if (!response.ok) throw new Error(`${doc.file} answered ${response.status}`);
@@ -135,6 +157,12 @@ async function reports() {
   bars($('chartLater'), site.later, two('With price', 'Without price'), '%');
   $('tableElasticity').append(table(['Product group', 'Our estimate', 'True value', 'Promotion weeks only'], site.elasticity.map((r) => [r.label, r.model, r.true, r.promo])));
   $('tableStress').append(table(['Product group', 'x0.5', 'As estimated', 'x1.5', 'x2'], site.stress.map((r) => [r.label, ...['x0.5', 'x1', 'x1.5', 'x2'].map((k) => `${r[k] > 0 ? '+' : ''}${r[k]}%`)])));
+  siteDocs = site.docs;
+  paint('weeks', { week: site.eda.week });
+  paint('response', { elasticity: site.elasticity });
+  paint('duel', { later: site.later });
+  paint('pipeline', {});
+  paint('swingTag', { value: 'Ask me' });
   site.docs.forEach((d) => $('docList').append(chip(d.title, () => openDoc(d))));
   openDoc(site.docs[0]);
 }
@@ -157,7 +185,11 @@ async function tryDiscount() {
 async function ask(question) {
   $('question').value = question;
   $('answer').textContent = 'Looking it up…';
-  try { $('answer').textContent = (await get('/ask', { q: question })).answer; }
+  try {
+    const { answer } = await get('/ask', { q: question });
+    $('answer').textContent = answer;
+    paint('swingTag', { value: answer.match(/[+\-−]?\d+(\.\d+)?%/)?.[0] ?? '?' });
+  }
   catch (e) { $('answer').textContent = 'No answer came back. Try again.'; fail(e); }
 }
 
