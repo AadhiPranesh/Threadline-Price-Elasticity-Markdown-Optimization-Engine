@@ -73,6 +73,13 @@ with st.container(horizontal=True):
     st.metric("Margin", "n/a" if w["margin_change_pct"] is None else f"{w['margin_change_pct']:+.1f}%", border=True)
 st.caption(w["note"])
 
+st.subheader("Ask a what-if question")
+question = st.text_input("Question", placeholder="What if Topwear gets 30% off in week 20?", max_chars=300)
+if len(question.strip()) >= 2:
+    with st.container(border=True):
+        st.text(get("/ask", q=question.strip())["answer"])
+st.caption("Answers come from the tested plans and price elasticities only. No AI model is used.")
+
 with st.expander("Assumptions and limits"):
     st.markdown(
         "- Sales, prices, costs and stock are simulated, so this is not evidence about real customers.\n"
