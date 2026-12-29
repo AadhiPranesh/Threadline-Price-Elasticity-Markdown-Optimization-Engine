@@ -16,6 +16,7 @@ Threadline is a fictional fashion retailer. This project estimates how demand ch
 | Markdown plan comparison (ten fixed schedules) | Done; best plan depends on a clearance target not yet set |
 | Price sensitivity checked on later seasons | Done; see `reports/elasticity_modeling/Price_Later_Period_Test.md` |
 | Markdown plan per product group (back-test) and recommender API | Done; runs locally, not hosted |
+| Wider markdown search (124 schedules), used by the API and dashboard | Done; see `reports/elasticity_modeling/Markdown_Plan_Search.md` |
 | Dashboard | Done; runs locally, not hosted |
 | What-if agent (rule based, no AI model) | Done; `GET /ask` and a box on the dashboard |
 | Dockerfile | Done: API and dashboard run in Docker |
@@ -70,6 +71,7 @@ python -B stage14/lightgbm_model.py
 python -B stage14/full_season_test.py
 python -B stage14/price_later_test.py
 python -B stage14/compare_markdown_plans.py flagged
+python -B stage14/search_markdown_plans.py
 ```
 
 The scripts check the demand file against the hash in its manifest. Some older dataset-generation scripts still contain local Windows paths and need editing before they run elsewhere.
