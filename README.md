@@ -18,7 +18,8 @@ Threadline is a fictional fashion retailer. This project estimates how demand ch
 | Markdown plan per product group (back-test) and recommender API | Done; runs locally, not hosted |
 | Dashboard | Done; runs locally, not hosted |
 | What-if agent (rule based, no AI model) | Done; `GET /ask` and a box on the dashboard |
-| Dockerfile, hosting | Not started |
+| Dockerfile | Done: API and dashboard run in Docker |
+| Hosting | Not started |
 
 ## Current result
 
@@ -98,6 +99,14 @@ streamlit run dashboard/app.py
 ```
 
 Set `API_URL` if the API is not at `http://127.0.0.1:8000`.
+
+## Running with Docker
+
+```
+docker compose up --build
+```
+
+API docs: http://localhost:8000/docs. Dashboard: http://localhost:8501. Stop with `docker compose down`.
 
 ## Source data
 
