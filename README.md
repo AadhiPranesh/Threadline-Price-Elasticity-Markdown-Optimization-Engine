@@ -14,9 +14,13 @@ Threadline is a fictional fashion retailer. This project estimates how demand ch
 | Poisson, log–log and LightGBM models (Stage 14) | Done |
 | Full-season forecast test | Done; simulated leftover stock is still too high |
 | Markdown plan comparison (ten fixed schedules) | Done; best plan depends on a clearance target not yet set |
-| Markdown optimizer, API, dashboard, what-if agent | Not started |
+| Price sensitivity checked on later seasons | Done; see `reports/elasticity_modeling/Price_Later_Period_Test.md` |
+| Markdown plan per product group (back-test) and recommender API | Done; runs locally, not hosted |
+| Dashboard, what-if agent, Dockerfile, hosting | Not started |
 
 ## Current result
+
+The latest plan comparison keeps SS17 with a flag; see `reports/elasticity_modeling/Markdown_Plan_Comparison.md`. The table below is the earlier model comparison.
 
 Official validation (6 May – 7 July 2019), one week ahead, trained without the atypical first season SS17:
 
@@ -39,7 +43,8 @@ LightGBM forecasts best but credits the week, not the price, for most of the mar
 | `reports/` | Current results for each stage |
 | `data/final_dataset/` | Data dictionary, provenance and file hashes (no data) |
 | [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Model card: uses, scores, limits and risks |
-| `docs/` | Methodology and ER diagram |
+| `docs/` | Methodology and ER diagram (current: `docs/er_diagram/Threadline_ER_Diagram_Fixed.png`) |
+| `api/` | Price and markdown recommender API |
 | `EDA/EDA_TL-V7.2-FINAL-01.ipynb`, `reports/eda/` | Current EDA |
 | `preprocessing/`, other files in `EDA/` | Work on the **earlier release**, kept for history; numbers differ from the current one |
 | Tag [`dataset-v1`](https://github.com/AadhiPranesh/Threadline-Price-Elasticity-Markdown-Optimization-Engine/tree/dataset-v1/dataset) | The earlier dataset itself, no longer on `main` |
@@ -59,10 +64,22 @@ python -B stage13/baseline_models.py
 python -B stage14/elasticity_models.py
 python -B stage14/lightgbm_model.py
 python -B stage14/full_season_test.py
-python -B stage14/compare_markdown_plans.py
+python -B stage14/price_later_test.py
+python -B stage14/compare_markdown_plans.py flagged
 ```
 
 The scripts check the demand file against the hash in its manifest. Some older dataset-generation scripts still contain local Windows paths and need editing before they run elsewhere.
+
+## Running the API
+
+No data files are needed; the API reads the two small files in `api/data/`.
+
+```
+pip install -r api/requirements.txt
+python -m uvicorn api.main:app --port 8000
+```
+
+Then open `http://localhost:8000/docs`.
 
 ## Source data
 
