@@ -4,11 +4,14 @@ Serves results of the season simulation (AW18 and SS19, weeks 16-26) and a quick
 Run from the project root:  python -m uvicorn api.main:app --port 8000   then open /docs
 """
 import json
+import sys
 from enum import Enum
 from pathlib import Path
 
 import pandas as pd
 from fastapi import FastAPI, Query
+
+from api.agent import answer
 
 DATA = Path(__file__).resolve().parent / "data"
 MODEL = json.loads((DATA / "model.json").read_text(encoding="utf-8"))
@@ -87,3 +90,9 @@ def what_if_price(group: Group, discount_pct: float = Query(..., ge=0, le=50, de
     return {"product_group": group.value, "price": round(price, 2), "units_change_pct": round(100 * (units - 1), 1),
             "margin_change_pct": round(100 * ((price - unit_cost) * units / base_margin - 1), 1) if base_margin > 0 else None,
             "note": "Estimate from price elasticity only. Stock limits are not included."}
+
+
+@app.get("/ask")
+def ask(q: str = Query(..., min_length=2, max_length=300, description="A what-if question in plain words")):
+    """What-if agent. Answers only from the results and elasticities above."""
+    return answer(q, sys.modules[__name__])
