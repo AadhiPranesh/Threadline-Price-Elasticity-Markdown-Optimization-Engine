@@ -55,12 +55,14 @@ if best["schedule"]:
 else:
     st.write("No markdown: keep the regular price.")
 
-st.subheader("All tested plans")
+st.subheader("Tested plans")
 rows = get("/plans", group=group, recovery_pct=recovery)["plans"]
 table = pd.DataFrame([{"Plan": short(p["plan"]), "Profit %": p["profit_change_pct"], "Units %": p["units_change_pct"],
                        "Leftover stock %": p["leftover_units_change_pct"],
                        "Within stock limit": p["worst_season_extra_stock_pct"] <= stock_limit} for p in rows])
-st.bar_chart(table, x="Plan", y=["Profit %", "Leftover stock %"], horizontal=True, stack=False, height=420,
+top = pd.concat([table[table["Within stock limit"]].head(10), table[table["Plan"] == "current"]]).drop_duplicates("Plan")
+st.caption(f"Chart: the 10 most profitable plans within the stock limit, and the current rule. Table: all {len(table)} plans.")
+st.bar_chart(top, x="Plan", y=["Profit %", "Leftover stock %"], horizontal=True, stack=False, height=520,
              x_label="Plan", y_label="Change vs current rule (%)")
 st.dataframe(table, hide_index=True)
 
@@ -84,6 +86,7 @@ with st.expander("Assumptions and limits"):
     st.markdown(
         "- Sales, prices, costs and stock are simulated, so this is not evidence about real customers.\n"
         "- Percentages cover weeks 16 to 26, averaged over the AW18 and SS19 back-tests.\n"
-        "- Only ten fixed schedules were tested.\n"
+        f"- {len(table)} schedules were tested; the top ones are close, so small gaps between them mean little.\n"
+        "- Plans are chosen near the stock limit and gain much less if the price effect is wrong.\n"
         "- Simulated leftover stock is too high; compare plans, not unit counts.\n"
         "- Customers waiting for sales or switching products are not modelled.")
