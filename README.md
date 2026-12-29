@@ -18,6 +18,7 @@ Threadline is a fictional fashion retailer. This project estimates how demand ch
 | Markdown plan per product group (back-test) and recommender API | Done; runs locally, not hosted |
 | Wider markdown search (124 schedules), used by the API and dashboard | Done; see `reports/elasticity_modeling/Markdown_Plan_Search.md` |
 | Dashboard | Done; runs locally, not hosted |
+| Website (Three.js): plan, data, model, optimisation, ER diagram, documents | Done; `web/`, served by the API at `/` |
 | What-if agent (rule based, no AI model) | Done; `GET /ask` and a box on the dashboard |
 | Dockerfile | Done: API and dashboard run in Docker |
 | Hosting | Not started |
@@ -86,6 +87,10 @@ python -m uvicorn api.main:app --port 8000
 ```
 
 Then open `http://localhost:8000/docs`.
+
+## Website
+
+Start the API, then open `http://localhost:8000/`. It loads Three.js and fonts from the internet. After the reports change, rebuild its numbers with `python -B web/build_site_data.py` (needs the data files above).
 
 ## What-if agent
 
