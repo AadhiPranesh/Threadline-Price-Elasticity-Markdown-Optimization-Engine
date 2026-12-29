@@ -10,6 +10,7 @@ RUN pip install --no-cache-dir -r requirements-api.txt -r requirements-dashboard
 
 COPY api api
 COPY dashboard dashboard
+COPY web web
 
 RUN useradd --create-home app
 USER app

@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 from fastapi import FastAPI, Query
+from fastapi.staticfiles import StaticFiles
 
 from api.agent import answer
 
@@ -96,3 +97,7 @@ def what_if_price(group: Group, discount_pct: float = Query(..., ge=0, le=50, de
 def ask(q: str = Query(..., min_length=2, max_length=300, description="A what-if question in plain words")):
     """What-if agent. Answers only from the results and elasticities above."""
     return answer(q, sys.modules[__name__])
+
+
+# The website. Mounted last so that the routes above are matched first.
+app.mount("/", StaticFiles(directory=DATA.parents[1] / "web", html=True), name="web")

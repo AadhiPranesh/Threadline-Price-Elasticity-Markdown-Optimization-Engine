@@ -2,5 +2,6 @@
 *
 !api
 !dashboard
+!web
 api/.venv
 **/__pycache__
