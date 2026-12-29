@@ -64,3 +64,12 @@ st.bar_chart(table, x="Plan", y=["Profit %", "Leftover stock %"], horizontal=Tru
              x_label="Plan", y_label="Change vs current rule (%)")
 st.dataframe(table, hide_index=True)
 
+st.subheader("What if I give a discount?")
+discount = st.slider("Discount from regular price (%)", 0, 50, 10, 5)
+w = get("/what-if/price", group=group, discount_pct=discount, regular_price=price, unit_cost=cost)
+with st.container(horizontal=True):
+    st.metric("New price", f"₹{w['price']:,.0f}", border=True)
+    st.metric("Units sold", f"{w['units_change_pct']:+.1f}%", border=True)
+    st.metric("Margin", "n/a" if w["margin_change_pct"] is None else f"{w['margin_change_pct']:+.1f}%", border=True)
+st.caption(w["note"])
+
