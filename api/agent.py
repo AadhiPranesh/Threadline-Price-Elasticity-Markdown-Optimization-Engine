@@ -90,10 +90,14 @@ def answer(question: str, api) -> dict:
                          f"{w['units_change_pct']:+.1f}%{margin} for one week. Stock limits are not included.")
             if "week" in f:
                 week = int(f["week"])
-                match = [n.split(":")[0] for n, steps in api.MODEL["plans"].items()
-                         if any(s["first_week"] == week and abs(s["discount"] - d / 100) < 1e-9 for s in steps)]
-                lines.append(f"Tested season plans that start {d:.0f}% off in week {week}: {', '.join(match)}. Ask me to compare plans."
-                             if match else f"No tested season plan starts {d:.0f}% off in week {week}, so I have no season result for it.")
+                match = [p for p in api.plans(group, 100.0, None)["plans"]
+                         if any(s["first_week"] == week and abs(s["discount"] - d / 100) < 1e-9 for s in p["schedule"])]
+                if match:
+                    top = match[0]  # plans come most profitable first
+                    lines.append(f"{len(match)} tested season plans start {d:.0f}% off in week {week}. The most profitable for {g} is "
+                                 f"'{top['plan'].split(':')[0]}': {_numbers(top)}.")
+                else:
+                    lines.append(f"No tested season plan starts {d:.0f}% off in week {week}, so I have no season result for it.")
     if intent in ("recommend", "compare"):
         lines.append("These are simulated results for weeks 16-26.")
     return {"answer": "\n\n".join(lines), "understood": f}
