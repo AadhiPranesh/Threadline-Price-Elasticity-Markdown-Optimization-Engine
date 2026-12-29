@@ -1,0 +1,307 @@
+{
+ "eda": {
+  "facts": {
+   "Weekly rows": "1,422,060",
+   "Styles": "4,301",
+   "Stores": "102",
+   "Weeks with no sale": "48%"
+  },
+  "week": [
+   {
+    "label": 1,
+    "value": 1.813
+   },
+   {
+    "label": 2,
+    "value": 1.642
+   },
+   {
+    "label": 3,
+    "value": 1.566
+   },
+   {
+    "label": 4,
+    "value": 1.532
+   },
+   {
+    "label": 5,
+    "value": 1.432
+   },
+   {
+    "label": 6,
+    "value": 1.454
+   },
+   {
+    "label": 7,
+    "value": 1.402
+   },
+   {
+    "label": 8,
+    "value": 1.261
+   },
+   {
+    "label": 9,
+    "value": 1.2
+   },
+   {
+    "label": 10,
+    "value": 1.154
+   },
+   {
+    "label": 11,
+    "value": 1.092
+   },
+   {
+    "label": 12,
+    "value": 1.024
+   },
+   {
+    "label": 13,
+    "value": 0.975
+   },
+   {
+    "label": 14,
+    "value": 0.911
+   },
+   {
+    "label": 15,
+    "value": 0.88
+   },
+   {
+    "label": 16,
+    "value": 0.829
+   },
+   {
+    "label": 17,
+    "value": 0.805
+   },
+   {
+    "label": 18,
+    "value": 1.369
+   },
+   {
+    "label": 19,
+    "value": 1.283
+   },
+   {
+    "label": 20,
+    "value": 1.214
+   },
+   {
+    "label": 21,
+    "value": 1.042
+   },
+   {
+    "label": 22,
+    "value": 0.916
+   },
+   {
+    "label": 23,
+    "value": 1.331
+   },
+   {
+    "label": 24,
+    "value": 1.056
+   },
+   {
+    "label": 25,
+    "value": 0.809
+   },
+   {
+    "label": 26,
+    "value": 0.57
+   }
+  ],
+  "discount": [
+   {
+    "label": "Full price",
+    "value": 1.106
+   },
+   {
+    "label": "1-25% off",
+    "value": 1.619
+   },
+   {
+    "label": "30% off",
+    "value": 1.326
+   },
+   {
+    "label": "50% off",
+    "value": 1.323
+   }
+  ],
+  "group": [
+   {
+    "label": "Topwear",
+    "value": 715105
+   },
+   {
+    "label": "Dresses",
+    "value": 358808
+   },
+   {
+    "label": "Bottomwear",
+    "value": 328012
+   },
+   {
+    "label": "Outerwear",
+    "value": 90061
+   },
+   {
+    "label": "One-piece wear",
+    "value": 22855
+   }
+  ],
+  "units": [
+   {
+    "label": "0",
+    "value": 47.7
+   },
+   {
+    "label": "1",
+    "value": 25.3
+   },
+   {
+    "label": "2",
+    "value": 13.1
+   },
+   {
+    "label": "3",
+    "value": 7.0
+   },
+   {
+    "label": "4",
+    "value": 3.5
+   },
+   {
+    "label": "5 or more",
+    "value": 3.4
+   }
+  ]
+ },
+ "forecast": [
+  {
+   "label": "Product x store",
+   "model": 76.0,
+   "baseline": 86.1
+  },
+  {
+   "label": "Group x store",
+   "model": 14.3,
+   "baseline": 25.5
+  },
+  {
+   "label": "Store (benchmark only)",
+   "model": 9.2,
+   "baseline": 22.9
+  }
+ ],
+ "elasticity": [
+  {
+   "label": "Topwear",
+   "model": -1.8,
+   "true": -1.8,
+   "promo": -1.95
+  },
+  {
+   "label": "Bottomwear",
+   "model": -1.39,
+   "true": -1.4,
+   "promo": -1.42
+  },
+  {
+   "label": "Dresses",
+   "model": -1.56,
+   "true": -1.6,
+   "promo": -1.32
+  },
+  {
+   "label": "Outerwear",
+   "model": -1.22,
+   "true": -1.1,
+   "promo": -1.6
+  },
+  {
+   "label": "One-piece wear",
+   "model": -1.28,
+   "true": -1.3,
+   "promo": -1.89
+  }
+ ],
+ "later": [
+  {
+   "label": "SS18",
+   "model": 12.3,
+   "baseline": 39.1
+  },
+  {
+   "label": "AW18",
+   "model": 6.7,
+   "baseline": 15.7
+  },
+  {
+   "label": "SS19",
+   "model": 4.8,
+   "baseline": 15.0
+  }
+ ],
+ "stress": [
+  {
+   "label": "Bottomwear",
+   "x0.5": 25.6,
+   "x1": 19.6,
+   "x1.5": 14.0,
+   "x2": 8.7
+  },
+  {
+   "label": "Dresses",
+   "x0.5": 27.4,
+   "x1": 15.3,
+   "x1.5": 5.3,
+   "x2": -3.0
+  },
+  {
+   "label": "One-piece wear",
+   "x0.5": 42.5,
+   "x1": 26.2,
+   "x1.5": 12.8,
+   "x2": 0.7
+  },
+  {
+   "label": "Outerwear",
+   "x0.5": 60.8,
+   "x1": 41.3,
+   "x1.5": 25.1,
+   "x2": 10.2
+  },
+  {
+   "label": "Topwear",
+   "x0.5": 14.2,
+   "x1": 10.8,
+   "x1.5": 8.5,
+   "x2": 7.5
+  }
+ ],
+ "docs": [
+  {
+   "file": "model_card.md",
+   "title": "Model card"
+  },
+  {
+   "file": "data_sourcing.md",
+   "title": "Data-sourcing note"
+  },
+  {
+   "file": "group_store.md",
+   "title": "Forecast report (group x store)"
+  },
+  {
+   "file": "later_test.md",
+   "title": "Price test on later seasons"
+  },
+  {
+   "file": "plan_search.md",
+   "title": "Markdown plan search"
+  }
+ ]
+}
