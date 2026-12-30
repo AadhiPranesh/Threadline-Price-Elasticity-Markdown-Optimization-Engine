@@ -80,7 +80,7 @@ question = st.text_input("Question", placeholder="What if Topwear gets 30% off i
 if len(question.strip()) >= 2:
     with st.container(border=True):
         st.text(get("/ask", q=question.strip())["answer"])
-st.caption("Answers come from the tested plans and price elasticities only. No AI model is used.")
+st.caption("Numbers come from the tested plans and price elasticities only. If an AI model is switched on, your question is sent to Groq to be read.")
 
 with st.expander("Assumptions and limits"):
     st.markdown(
