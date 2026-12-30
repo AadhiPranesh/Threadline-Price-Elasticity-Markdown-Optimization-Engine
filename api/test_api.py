@@ -32,7 +32,7 @@ w = c.get("/what-if/price", params={"group": "Topwear", "discount_pct": 10, "reg
 assert w["price"] == 900 and abs(w["units_change_pct"] - 20.9) < 0.2, w
 assert c.get("/what-if/price", params={"group": "Topwear", "discount_pct": 80, "regular_price": 1000, "unit_cost": 450}).status_code == 422
 assert c.get("/recommend", params={"group": "Shoes"}).status_code == 422
-assert "+20.9%" in c.get("/ask", params={"q": "What if Topwear gets 10% off?"}).json()["answer"]
+assert "up 20.9%" in c.get("/ask", params={"q": "What if Topwear gets 10% off?"}).json()["answer"]
 assert c.get("/ask").status_code == 422
 print("what-if 10% off Topwear:", w["units_change_pct"], "units,", w["margin_change_pct"], "margin")
 print("ALL CHECKS PASSED")

@@ -11,6 +11,7 @@ from pathlib import Path
 import pandas as pd
 from fastapi import FastAPI, Query
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
 from api.agent import answer
 
@@ -94,9 +95,29 @@ def what_if_price(group: Group, discount_pct: float = Query(..., ge=0, le=50, de
 
 
 @app.get("/ask")
-def ask(q: str = Query(..., min_length=2, max_length=300, description="A what-if question in plain words")):
+def ask(q: str = Query(..., min_length=2, max_length=300, description="A what-if question in plain words"),
+        context: str | None = Query(None, max_length=400, description="The 'understood' value of the last answer, for follow-ups")):
     """What-if agent. Answers only from the results and elasticities above."""
-    return answer(q, sys.modules[__name__])
+    return answer(q, sys.modules[__name__], context)
+
+
+class Turn(BaseModel):
+    q: str = Field(max_length=300)
+    a: str = Field(max_length=1500)
+
+
+class Message(BaseModel):
+    q: str = Field(min_length=2, max_length=300)
+    context: str | None = Field(None, max_length=400)
+    memory: dict[str, str] = {}
+    history: list[Turn] = Field(default=[], max_length=8)
+
+
+@app.post("/ask")
+def chat(message: Message):
+    """The website's chat. Same agent as GET /ask, with the user's name, need and earlier messages in the body, not the address."""
+    return answer(message.q, sys.modules[__name__], message.context, message.memory,
+                  [turn.model_dump() for turn in message.history])
 
 
 # The website. Mounted last so that the routes above are matched first.
