@@ -186,8 +186,9 @@ async function ask(question) {
   $('question').value = question;
   $('answer').textContent = 'Looking it up…';
   try {
-    const { answer } = await get('/ask', { q: question });
+    const { answer, read_by: readBy } = await get('/ask', { q: question });
     $('answer').textContent = answer;
+    $('readBy').textContent = `This question was read by ${readBy === 'ai' ? 'the AI model' : 'fixed rules'}.`;
     paint('swingTag', { value: answer.match(/[+\-−]?\d+(\.\d+)?%/)?.[0] ?? '?' });
   }
   catch (e) { $('answer').textContent = 'No answer came back. Try again.'; fail(e); }
