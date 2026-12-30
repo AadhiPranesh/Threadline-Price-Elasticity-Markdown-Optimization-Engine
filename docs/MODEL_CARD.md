@@ -1,6 +1,6 @@
 # Model card: Threadline demand, price elasticity and markdown plan
 
-Author: Aadhi Pranesh S S, Tailwyndz Propel. Data release `TL-V7.2-FINAL-01` (simulated). Status: development, not deployed. Final test season (AW19) not yet used.
+Author: Aadhi Pranesh S S, Tailwyndz Propel. Data release `TL-V7.2-FINAL-01` (simulated). Status: development; demo hosted on Render. Final test season (AW19) not yet used.
 
 > All sales, prices, costs, stock and promotions are simulated. These models describe the simulator, not real shoppers.
 
