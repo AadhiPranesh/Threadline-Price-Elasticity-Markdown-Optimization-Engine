@@ -1,10 +1,13 @@
 """Run from the project root:  python -X utf8 -B api/test_agent.py"""
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from api import main  # noqa: E402
+from api import llm, main  # noqa: E402
 from api.agent import EXAMPLES, answer, parse  # noqa: E402
+
+os.environ.pop("GROQ_API_KEY", None)  # the checks below are for the fixed rules
 
 ask = lambda q: answer(q, main)["answer"]  # noqa: E731
 
@@ -26,4 +29,14 @@ assert ask("Which markdown plan is best?").count("best tested plan") == 5
 assert all(ask(q) for q in EXAMPLES)
 for q in ["What if Topwear gets 30% off in week 20?", "Best plan for Outerwear"]:
     print(q, "->", ask(q), "\n")
+# With a key, the model's reading is used; its reply is stubbed, so nothing is sent anywhere.
+os.environ["GROQ_API_KEY"] = "test-only"
+llm._send = lambda body, key: '{"intent": "discount", "groups": ["Topwear", "Shoes"], "discount": 10}'
+r = answer("tops ten percent cheaper, then?", main)
+assert r["read_by"] == "ai" and "+20.9%" in r["answer"] and r["understood"]["groups"] == ["Topwear"]
+assert answer("raise topwear price by 10%", main)["read_by"] == "rules"
+for bad in ["not json", '{"intent": "delete"}', "[]"]:
+    llm._send = lambda body, key, bad=bad: bad
+    assert answer("best plan for tops", main)["read_by"] == "rules", bad
+assert llm.clean('{"intent": "recommend", "week": 99, "discount": true}', ["Topwear"]) == {"intent": "recommend", "groups": []}
 print("ALL CHECKS PASSED")

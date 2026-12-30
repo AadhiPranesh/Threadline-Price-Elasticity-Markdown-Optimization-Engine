@@ -1,8 +1,11 @@
 """What-if agent: reads a plain question, picks a tool, and answers from the API's own results.
 
-Rule based: no AI model and no API key. It never invents a number; if it cannot answer, it says so.
+Fixed rules read the question. If GROQ_API_KEY is set, an AI model reads it instead (see llm.py), with the rules as backup.
+Either way every number comes from the API. If it cannot answer, it says so.
 """
 import re
+
+from api import llm
 
 GROUP_WORDS = {"Topwear": r"top\s*-?wear|\btops?\b", "Bottomwear": r"bottom\s*-?wear|\bbottoms?\b", "Dresses": r"\bdress(es)?\b",
                "Outerwear": r"outer\s*-?wear|jackets?|coats?", "One-piece wear": r"one[\s-]*piece"}
@@ -51,6 +54,11 @@ def _numbers(p: dict) -> str:
 def answer(question: str, api) -> dict:
     """`api` is the module holding the tool functions (api.main)."""
     f = parse(question)
+    ai = llm.understand(question, list(api.MODEL["elasticity"]))
+    if ai and f["intent"] != "increase":  # a price increase is refused even if the model misses it
+        f = ai
+    else:
+        ai = None
     groups, intent = f["groups"], f["intent"]
     lines = []
     if intent == "help":
@@ -100,4 +108,4 @@ def answer(question: str, api) -> dict:
                     lines.append(f"No tested season plan starts {d:.0f}% off in week {week}, so I have no season result for it.")
     if intent in ("recommend", "compare"):
         lines.append("These are simulated results for weeks 16-26.")
-    return {"answer": "\n\n".join(lines), "understood": f}
+    return {"answer": "\n\n".join(lines), "understood": f, "read_by": "ai" if ai else "rules"}
