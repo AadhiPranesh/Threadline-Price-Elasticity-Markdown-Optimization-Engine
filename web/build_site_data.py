@@ -25,6 +25,21 @@ DOCS = [  # file name on the site, title, source
 ]
 
 
+SEASONS = ["SS17", "AW17", "SS18", "AW18", "SS19"]  # oldest first
+
+
+def season_demand(df):
+    """Units sold in each week of each season, for all products and for each group."""
+    assert set(df["season_id"].astype(str)) == set(SEASONS)
+    keys = [df["season_id"].astype(str), df["week_of_season"].astype(int)]
+    groups = {"All products": slice(None), **{g: df["product_group_name"].astype(str) == g for g in em.GROUPS}}
+    out = {}
+    for name, rows in groups.items():
+        units = df.loc[rows, "units_sold"].groupby([k[rows] for k in keys]).sum()
+        out[name] = {s: [int(units[s, w]) for w in range(1, 27)] for s in SEASONS}
+    return out
+
+
 def eda():
     df, _ = em.load()
     assert set(df["split"]) == {"TRAIN", "VALIDATION"}
@@ -37,6 +52,7 @@ def eda():
     group = df.groupby("product_group_name", observed=True)["units_sold"].sum().sort_values(ascending=False)
     count = units.clip(upper=5).value_counts(normalize=True).sort_index()
     return {
+        "seasons": season_demand(df),
         "facts": {"Weekly rows": f"{len(df):,}", "Styles": f"{df['style_id'].nunique():,}", "Stores": f"{df['store_id'].nunique():,}",
                   "Weeks with no sale": f"{(units == 0).mean():.0%}"},
         "week": [{"label": int(w), "value": round(float(v), 3)} for w, v in week.items()],
@@ -74,10 +90,27 @@ def results():
     return {"forecast": forecast, "elasticity": elasticity, "later": later, "stress": stress}
 
 
+def targets():
+    """Actual sales against two targets: last year's same season, and the forecast made before the season."""
+    df, _ = em.load()
+    units = df.groupby([df["product_group_name"].astype(str), df["season_id"].astype(str)])["units_sold"].sum()
+    totals = pd.read_csv(REPORTS / "full_season_totals.csv")
+    totals = totals[(totals["start"] == "whole season") & (totals["model"] == "full_simulation")].set_index("season")
+    out = {}
+    for season, before in (("SS19", "SS18"), ("AW18", "AW17")):
+        row = totals.loc[season]
+        out[season] = {
+            "last_year_season": before,
+            "forecast": {"actual": int(row["units_actual"]), "target": int(round(row["units_actual"] * (1 + row["units_error_pct"] / 100)))},
+            "last_year": {g: {"actual": int(units[g, season]), "target": int(units[g, before])} for g in em.GROUPS},
+        }
+    return out
+
+
 def main():
     (WEB / "data").mkdir(exist_ok=True)
     (WEB / "docs").mkdir(exist_ok=True)
-    (WEB / "data/site.json").write_text(json.dumps({"eda": eda(), **results(),
+    (WEB / "data/site.json").write_text(json.dumps({"eda": eda(), **results(), "targets": targets(),
                                                     "docs": [{"file": f, "title": t} for f, t, _ in DOCS]}, indent=1), encoding="utf-8")
     for name, _, source in DOCS:
         shutil.copyfile(source, WEB / "docs" / name)
