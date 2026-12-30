@@ -60,7 +60,13 @@
     <section data-view="plan">
       <h2>The plan for <span data-group-name>Topwear</span></h2>
       <div class="chips" id="groups"></div>
-      <figure class="three"><canvas data-scene="season" role="img" aria-label="Price in each week, our plan and the current rule, as 3D columns"></canvas><figcaption>Height is the price. A shorter column means a bigger discount. Drag to turn.</figcaption></figure>
+      <p class="legend" id="rowsLegend" hidden><span class="ours">Our plan (front row)</span><span class="current">Current rule (back row)</span></p>
+      <div class="switch" role="group" aria-label="How to show the plan">
+        <button type="button" data-show="chart" aria-pressed="true">Chart view</button>
+        <button type="button" data-show="3d" aria-pressed="false">3D view</button>
+      </div>
+      <div class="chart" id="chartPrice"></div>
+      <figure class="three" hidden><canvas data-scene="season" role="img" aria-label="Price in each week, our plan and the current rule, as 3D columns"></canvas><figcaption>Red is our plan, blue is the current rule. Height is the price; each label marks where a new price starts. Drag to turn.</figcaption></figure>
       <div class="figures">
         <div><b id="profit">–</b><span>gross profit against the current rule</span></div>
         <div><b id="units">–</b><span>units sold</span></div>
@@ -74,15 +80,23 @@
     </section>
 
     <section data-view="plan">
+      <h2>Sales against target</h2>
+      <div class="chips" id="seasons"></div>
+      <div class="gauges"><div id="gaugeForecast"></div><div id="gaugeLastYear"></div></div>
+      <p class="note">Past seasons, simulated data. The black mark on each dial is 100% of the target. The forecast used only earlier seasons and the planned prices.</p>
+    </section>
+
+    <section data-view="plan">
       <h2>Try a discount on <span data-group-name>Topwear</span></h2>
       <div class="try">
         <div>
           <label for="discount">Discount <strong id="discountNo">10%</strong></label>
           <input id="discount" type="range" min="0" max="50" step="5" value="10">
           <label for="price">Regular price (₹, example)</label>
-          <input id="price" type="number" min="1" value="1000">
+          <input id="price" type="number" min="1" max="100000" value="1000" aria-describedby="inputWarn">
           <label for="cost">Unit cost (₹, example)</label>
-          <input id="cost" type="number" min="1" value="450">
+          <input id="cost" type="number" min="1" max="100000" value="450" aria-describedby="inputWarn">
+          <p id="inputWarn" class="warn" role="alert" hidden></p>
         </div>
         <div class="figures">
           <div><b id="newPrice">–</b><span>new price</span></div>
@@ -93,23 +107,31 @@
       <p class="note">One-week estimate from price elasticity only. Stock limits are not included.</p>
     </section>
 
-    <section data-view="ask">
-      <h2>Ask a what-if question</h2>
-      <figure class="three"><canvas data-scene="swingTag" role="img" aria-label="A price tag that shows the first figure of the answer"></canvas><figcaption>The tag shows the first figure in each answer.</figcaption></figure>
-      <form id="askForm">
-        <label for="question" class="hidden">Your question</label>
-        <input id="question" maxlength="300" placeholder="What if Topwear gets 30% off in week 20?">
-        <button type="submit">Ask</button>
-      </form>
-      <div class="chips" id="examples"></div>
-      <p id="answer" aria-live="polite"></p>
-      <p class="note">Every number comes from the saved results. An AI model may read your question (it is then sent to Groq); otherwise fixed rules do. <span id="readBy"></span></p>
+    <section data-view="ask" class="ask">
+      <h1 class="hidden">Ask a what-if question</h1>
+      <div class="chatbox">
+        <div class="chathead"><span class="avatar" aria-hidden="true">T</span><div><strong>Threadline assistant</strong><span>Discount plans and project results</span></div><button id="newChat" type="button">+ New chat</button></div>
+        <div id="chat" aria-live="polite"></div>
+        <div class="chips" id="suggest" aria-label="Suggested questions"></div>
+        <form id="askForm">
+          <label for="question" class="hidden">Your message</label>
+          <input id="question" maxlength="300" autocomplete="off" placeholder="Ask about plans, discounts or results">
+          <button id="send" type="submit" aria-label="Send" disabled>&#8593;</button>
+        </form>
+      </div>
+      <p class="note">Simulated data. With the AI model on, messages may be sent to Groq. Reloading the page clears the chat.</p>
     </section>
 
     <section data-view="data">
       <h1>What does the sales data show?</h1>
       <p>Training and validation weeks only. The final test season is not opened. All sales are simulated.</p>
       <div class="figures" id="dataFacts"></div>
+      <h2>Compare demand between seasons</h2>
+      <p>Choose the seasons and a product group. SS is spring and summer, AW is autumn and winter.</p>
+      <div class="chips" id="compareSeasons" role="group" aria-label="Seasons to compare"></div>
+      <div class="chips" id="compareGroups" role="group" aria-label="Product group"></div>
+      <div class="chart" id="chartSeasons"></div>
+      <p class="note">Total units sold in each week. Discounts and the number of styles differ between seasons, so a gap is not demand alone.</p>
       <figure class="three"><canvas data-scene="weeks" role="img" aria-label="Average units sold in each week, as 3D columns"></canvas><figcaption>Average units in each week. Red weeks are discounted, dark red weeks are 50% off. Drag to turn.</figcaption></figure>
       <h2>Sales change through the season</h2>
       <p>Average units per product and store in each week of the season.</p>
@@ -192,10 +214,10 @@
         <li><b>Features</b><span>Only facts known before the week</span></li>
         <li><b>Models</b><span>Poisson sales and price elasticity</span></li>
         <li><b>Simulator</b><span>124 markdown plans</span></li>
-        <li><b>API</b><span>FastAPI and the rule-based agent</span></li>
+        <li><b>API</b><span>FastAPI and the chat agent: fixed rules, with an optional AI model</span></li>
         <li><b>Screens</b><span>This website (Three.js) and a Streamlit dashboard</span></li>
       </ol>
-      <p>Docker packs the API, website and dashboard. The models are not trained while you use the site. Hosting is not done yet.</p>
+      <p>Docker packs the API, website and dashboard. The models are not trained while you use the site. The website and API are hosted on Render.</p>
       <h2>ER diagram</h2>
       <p>Five dimension tables and five fact tables. <a href="docs/er_diagram.png" target="_blank" rel="noopener">Open full size</a></p>
       <img class="er" src="docs/er_diagram.png" alt="Entity relationship diagram with the season, season week, product, store and promotion dimensions joined to the sales, price, inventory, promotion and competitor price facts">

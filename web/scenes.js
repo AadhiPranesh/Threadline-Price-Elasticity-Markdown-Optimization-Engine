@@ -146,11 +146,11 @@ function stage(canvas, { halfWidth, halfHeight, center, tilt = .22, turn = 0, sp
 
 // The plan page: the price in each week, our plan in front of the current rule.
 function season(canvas) {
-  const { root } = stage(canvas, { halfWidth: 6.2, halfHeight: 2.4, center: 1.1, tilt: .42, turn: -.18 });
+  const { root } = stage(canvas, { halfWidth: 6.9, halfHeight: 2.4, center: 1.1, tilt: .42, turn: -.18 });
   const weeks = Array.from({ length: 11 }, (_, i) => 16 + i);
   const at = (schedule, w) => schedule.find((s) => w >= s.first_week && w <= s.last_week)?.discount ?? 0;
-  const rows = [[.55, RED, 'Our plan'], [-.55, PALE, 'Current rule']].map(([z, color, name]) => {
-    const tag = label(name, { height: .36 });
+  const rows = [[.6, RED, 'Our plan'], [-.6, BLUE, 'Current rule']].map(([z, color, name]) => {
+    const tag = label(name, { height: .36, color: '#ffffff', background: color });
     tag.position.set(-5.9, .25, z);
     root.add(tag);
     return weeks.map((w, i) => {
@@ -165,41 +165,25 @@ function season(canvas) {
     tag.position.set(-4.3 + i * .92, .05, 1.45);
     root.add(tag);
   });
+  const prices = new THREE.Group(); // one label where each new price starts
+  root.add(prices);
+  const priceLabels = (schedules) => {
+    release(prices);
+    prices.clear();
+    schedules.forEach((schedule, r) => weeks.forEach((w, i) => {
+      const d = at(schedule, w);
+      if (i && d === at(schedule, weeks[i - 1])) return;
+      const tag = label(d ? `${Math.round(d * 100)}% off` : 'Full price', { height: .34, color: '#ffffff', background: r ? BLUE : RED });
+      tag.position.set(-4.3 + i * .92, 2.6 * (1 - d) + (r ? .65 : .25), r ? -.6 : .6);
+      prices.add(tag);
+    }));
+  };
   return ({ ours, current }) => [ours, current].forEach((schedule, r) => rows[r].forEach((bar, i) => {
+    if (!r && !i) priceLabels([ours, current]);
     const d = at(schedule, weeks[i]);
     bar.userData.to = 2.6 * (1 - d);
     bar.userData.tip = `Week ${weeks[i]}, ${r ? 'current rule' : 'our plan'}: ${d ? `${Math.round(d * 100)}% off` : 'full price'}`;
   }));
-}
-
-// The ask page: a price tag that turns over and shows the first figure of each answer.
-function swingTag(canvas) {
-  const { root, ticks } = stage(canvas, { halfWidth: 2.6, halfHeight: 1.7, center: 0, tilt: 0, floor: null });
-  const shape = new THREE.Shape();
-  shape.moveTo(-2, -1); shape.lineTo(1.2, -1); shape.lineTo(2.1, 0); shape.lineTo(1.2, 1); shape.lineTo(-2, 1); shape.closePath();
-  const hole = new THREE.Path();
-  hole.absarc(1.35, 0, .17, 0, Math.PI * 2);
-  shape.holes.push(hole);
-  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: .18, bevelSize: .06, bevelThickness: .06 }), material(RED));
-  body.position.z = -.09;
-  const card = new THREE.Group();
-  card.add(body);
-  let text = null, flip = 0;
-  const write = (value) => {
-    if (text) { card.remove(text); release(text); }
-    text = label(value, { height: .95, color: '#ffffff', weight: 700 });
-    text.position.set(-.45, 0, .25);
-    card.add(text);
-  };
-  write('Ask me');
-  root.add(card, rod(new THREE.Vector3(1.35, 0, 0), new THREE.Vector3(2.2, 1.7, 0), .02, material(STEEL)));
-  ticks.push((time, dt) => {
-    flip = flip < .02 ? 0 : flip * Math.exp(-dt * 6);
-    card.rotation.y = flip + (still ? 0 : Math.sin(time * 1.1) * .25);
-    card.rotation.z = still ? 0 : Math.sin(time * 1.7) * .04;
-    if (text) text.visible = Math.cos(card.rotation.y) > .3;
-  });
-  return ({ value }) => { write(value); flip = still ? 0 : Math.PI * 2; };
 }
 
 // The data page: average units in each week of the season.
@@ -363,7 +347,7 @@ function folders(canvas) {
   };
 }
 
-const SCENES = { season, swingTag, weeks, response, cloud, duel, pipeline, folders };
+const SCENES = { season, weeks, response, cloud, duel, pipeline, folders };
 const live = {};
 
 // Build the scene the first time its page is shown, then only hand it new data.

@@ -1,5 +1,5 @@
 // Page behaviour. Plans and estimates come from the API; report figures from data/site.json.
-import { bars, line, scatter, table } from './charts.js';
+import { bars, gauge, line, scatter, priceSteps, seasonLines, table } from './charts.js';
 
 // The 3D library comes from a CDN. Without it the pages keep their charts and tables.
 const scenes = import('./scenes.js').catch((e) => {
@@ -15,7 +15,12 @@ function paint(name, data) {
 }
 const $ = (id) => document.getElementById(id);
 const WEEKS = Array.from({ length: 11 }, (_, i) => 16 + i);
-const EXAMPLES = ['Best plan for Dresses', 'What if Topwear gets 10% off?', 'How price sensitive is Outerwear?', 'Compare plans for Bottomwear'];
+const STARTERS = [
+  ['Best discount plan', 'Best plan for Dresses'],
+  ['Try a discount', 'What if Topwear gets 30% off?'],
+  ['Price sensitivity', 'Which group is most price sensitive?'],
+  ['About the project', 'What is the business goal?'],
+];
 const state = { group: null, week: 16, rule: 'ours', ours: {}, current: null, rail: null, timer: null };
 
 async function get(path, params) {
@@ -29,7 +34,8 @@ function fail(error) {
   $('error').hidden = false;
 }
 
-const signed = (x) => `${x > 0 ? '+' : ''}${x.toFixed(1)}%`;
+// Words, not signs: a minus on "units sold" reads like a loss.
+const signed = (x) => (Math.abs(x) < 0.05 ? 'same' : `${x > 0 ? 'up' : 'down'} ${Math.abs(x).toFixed(1)}%`);
 const discountAt = (schedule, week) => schedule.find((s) => week >= s.first_week && week <= s.last_week)?.discount ?? 0;
 
 function showWeek() {
@@ -47,7 +53,7 @@ function fillRow(row, schedule) {
   for (const week of WEEKS) {
     const d = discountAt(schedule, week);
     const cell = document.createElement('td');
-    cell.textContent = d ? `${Math.round(d * 100)}%` : '–';
+    cell.textContent = d ? `${Math.round(d * 100)}% off` : 'Full';
     if (d) cell.className = d >= .4 ? 'cut deep' : 'cut';
     cell.style.setProperty('--d', d);
     row.append(cell);
@@ -66,6 +72,9 @@ function showGroup(name) {
   fillRow($('oursRow'), plan.schedule);
   fillRow($('currentRow'), state.current);
   paint('season', { ours: plan.schedule, current: state.current });
+  priceSteps($('chartPrice'), WEEKS, [{ name: 'Our plan', discounts: WEEKS.map((w) => discountAt(plan.schedule, w)) },
+    { name: 'Current rule', discounts: WEEKS.map((w) => discountAt(state.current, w)) }]);
+  showTargets();
   showWeek();
   tryDiscount();
   showPlans(name);
@@ -81,8 +90,15 @@ async function showPlans(group) {
 }
 
 const VIEWS = ['home', 'plan', 'ask', 'data', 'model', 'optimise', 'trust', 'build', 'docs'];
+// The chat fills the screen below the header, however many lines the menu takes.
+function fitChat() {
+  document.documentElement.style.setProperty('--top', `${document.querySelector('header').offsetHeight}px`);
+}
+addEventListener('resize', fitChat);
+
 function route() {
   const view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  fitChat();
   document.querySelectorAll('[data-view]').forEach((s) => { s.hidden = s.dataset.view !== view; });
   document.querySelectorAll('nav a').forEach((a) => (a.hash === `#${view}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   if (view !== 'home') stop();
@@ -129,6 +145,35 @@ function markdown(source) {
   return out;
 }
 
+let targets = null;
+let season = 'SS19';
+function showTargets() {
+  if (!targets || !state.group) return;
+  const t = targets[season];
+  document.querySelectorAll('#seasons button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === season));
+  gauge($('gaugeForecast'), t.forecast, `All products, ${season}`, 'forecast');
+  gauge($('gaugeLastYear'), t.last_year[state.group], `${state.group}, ${season}`, `last year, ${t.last_year_season}`);
+}
+
+function compareSeasons(demand) {
+  const chosen = new Set(['SS18', 'SS19']);
+  let group = 'All products';
+  const draw = () => {
+    document.querySelectorAll('#compareSeasons button').forEach((b) => b.setAttribute('aria-pressed', chosen.has(b.textContent)));
+    document.querySelectorAll('#compareGroups button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === group));
+    seasonLines($('chartSeasons'), demand[group], chosen);
+  };
+  for (const name of Object.keys(demand[group])) {
+    $('compareSeasons').append(chip(name, () => {
+      if (!chosen.delete(name)) chosen.add(name);
+      else if (!chosen.size) chosen.add(name); // one season always stays chosen
+      draw();
+    }));
+  }
+  Object.keys(demand).forEach((name) => $('compareGroups').append(chip(name, () => { group = name; draw(); })));
+  draw();
+}
+
 let siteDocs = null;
 async function openDoc(doc) {
   document.querySelectorAll('#docList button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === doc.title));
@@ -148,6 +193,7 @@ async function reports() {
     $('dataFacts').append(card);
   }
   const one = [{ key: 'value', name: 'Value' }];
+  compareSeasons(site.eda.seasons);
   line($('chartWeek'), site.eda.week, 'Week', 'units');
   bars($('chartDiscount'), site.eda.discount, [{ key: 'value', name: 'Average units' }]);
   bars($('chartGroup'), site.eda.group, [{ key: 'value', name: 'Units' }]);
@@ -158,21 +204,43 @@ async function reports() {
   $('tableElasticity').append(table(['Product group', 'Our estimate', 'True value', 'Promotion weeks only'], site.elasticity.map((r) => [r.label, r.model, r.true, r.promo])));
   $('tableStress').append(table(['Product group', 'x0.5', 'As estimated', 'x1.5', 'x2'], site.stress.map((r) => [r.label, ...['x0.5', 'x1', 'x1.5', 'x2'].map((k) => `${r[k] > 0 ? '+' : ''}${r[k]}%`)])));
   siteDocs = site.docs;
+  targets = site.targets;
+  Object.keys(targets).forEach((name) => $('seasons').append(chip(name, () => { season = name; showTargets(); })));
+  showTargets();
   paint('weeks', { week: site.eda.week });
   paint('response', { elasticity: site.elasticity });
   paint('duel', { later: site.later });
   paint('pipeline', {});
-  paint('swingTag', { value: 'Ask me' });
   site.docs.forEach((d) => $('docList').append(chip(d.title, () => openDoc(d))));
   openDoc(site.docs[0]);
+}
+
+const PRICE_LIMIT = 100000; // rupees, far above any clothing price
+
+// Marks the wrong boxes and says why. False means there is nothing sensible to calculate.
+function checkInputs(price, cost) {
+  const messages = [];
+  for (const [id, name, value] of [['price', 'Regular price', price], ['cost', 'Unit cost', cost]]) {
+    const bad = !(value >= 1 && value <= PRICE_LIMIT);
+    $(id).setAttribute('aria-invalid', bad);
+    if (bad) messages.push(`${name} must be from ₹1 to ₹${PRICE_LIMIT.toLocaleString('en-IN')}.`);
+  }
+  const usable = !messages.length;
+  if (usable && cost >= price) messages.push('Unit cost is not below the regular price, so every sale makes no profit.');
+  $('inputWarn').textContent = messages.join(' ');
+  $('inputWarn').hidden = !messages.length;
+  return usable;
 }
 
 let latest = 0;
 async function tryDiscount() {
   const discount = Number($('discount').value), price = Number($('price').value), cost = Number($('cost').value);
   $('discountNo').textContent = `${discount}%`;
-  if (!(price > 0) || !(cost > 0)) return;
-  const mine = ++latest;
+  const mine = ++latest; // also drops answers still on the way for older inputs
+  if (!checkInputs(price, cost)) {
+    for (const id of ['newPrice', 'moreUnits', 'margin']) $(id).textContent = '–';
+    return;
+  }
   try {
     const w = await get('/what-if/price', { group: state.group, discount_pct: discount, regular_price: price, unit_cost: cost });
     if (mine !== latest) return; // an older answer arrived late
@@ -182,16 +250,101 @@ async function tryDiscount() {
   } catch (e) { fail(e); }
 }
 
-async function ask(question) {
-  $('question').value = question;
-  $('answer').textContent = 'Looking it up…';
-  try {
-    const { answer, read_by: readBy } = await get('/ask', { q: question });
-    $('answer').textContent = answer;
-    $('readBy').textContent = `This question was read by ${readBy === 'ai' ? 'the AI model' : 'fixed rules'}.`;
-    paint('swingTag', { value: answer.match(/[+\-−]?\d+(\.\d+)?%/)?.[0] ?? '?' });
+let context = null; // what the last question was about, sent with the next one
+let memory = {}; // name and need, as told in this chat
+let history = [];
+let waiting = false;
+
+// Buttons above the text box: what a person would most likely ask next.
+function suggest(questions) {
+  $('suggest').replaceChildren(...questions.map((q) => chip(q, () => ask(q))));
+}
+
+function nextQuestions({ intent, groups = [] }) {
+  const group = groups.length === 1 ? groups[0] : null;
+  const gets = group === 'Dresses' ? 'get' : 'gets';
+  if (!group) return STARTERS.map(([, q]) => q);
+  if (intent === 'discount') return ['and 40%?', `Best plan for ${group}`, `How price sensitive is ${group}?`];
+  if (intent === 'recommend') return ['Why is this plan better?', `Compare plans for ${group}`, `What if ${group} ${gets} 30% off?`];
+  return [`Best plan for ${group}`, `What if ${group} ${gets} 30% off?`, 'What are the limits?'];
+}
+
+// The empty chat: what the assistant does, and four questions to start with.
+function greet() {
+  const box = Object.assign(document.createElement('div'), { className: 'welcome' });
+  box.append(Object.assign(document.createElement('h2'), { textContent: 'How can I help?' }),
+    Object.assign(document.createElement('p'), { textContent: 'Ask about discount plans, price sensitivity or the project results.' }));
+  const cards = Object.assign(document.createElement('div'), { className: 'cards' });
+  for (const [title, question] of STARTERS) {
+    const card = chip('', () => ask(question));
+    card.append(Object.assign(document.createElement('strong'), { textContent: title }), Object.assign(document.createElement('span'), { textContent: question }));
+    cards.append(card);
   }
-  catch (e) { $('answer').textContent = 'No answer came back. Try again.'; fail(e); }
+  box.append(cards);
+  $('chat').replaceChildren(box);
+  suggest([]);
+}
+
+function bubble(who, text) {
+  const node = Object.assign(document.createElement('div'), { className: who });
+  write(node, text);
+  $('chat').append(node);
+  return node;
+}
+
+// Answers arrive as plain lines: "• " is a bullet, "1. " a numbered plan with its figures indented under it.
+function write(node, text) {
+  node.replaceChildren();
+  let list = null;
+  for (const line of text.split('\n')) {
+    const item = line.match(/^(• |\d+\. )(.*)/);
+    if (item) {
+      const tag = item[1] === '• ' ? 'UL' : 'OL';
+      if (list?.tagName !== tag) node.append((list = document.createElement(tag)));
+      list.append(Object.assign(document.createElement('li'), { textContent: item[2] }));
+    } else if (list && /^\s+\S/.test(line)) {
+      list.lastChild.append(Object.assign(document.createElement('small'), { textContent: line.trim() }));
+    } else {
+      list = null;
+      if (line.trim()) node.append(Object.assign(document.createElement('p'), { textContent: line }));
+    }
+  }
+}
+
+async function ask(question) {
+  if (waiting) return;
+  waiting = true;
+  $('question').value = '';
+  $('send').disabled = true;
+  $('chat').querySelector('.welcome')?.remove();
+  suggest([]);
+  const asked = bubble('me', question);
+  const reply = bubble('bot typing', 'Typing…');
+  try {
+    const response = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ q: question, context, memory, history }) });
+    if (!response.ok) throw new Error(`/ask answered ${response.status}`);
+    const { answer, read_by: readBy, understood, memory: known } = await response.json();
+    memory = known;
+    history = [...history, { q: question, a: answer.slice(0, 1500) }].slice(-8);
+    write(reply, answer);
+    if (readBy === 'ai') reply.append(Object.assign(document.createElement('small'), { textContent: 'Answered with AI help' }));
+    if (!['help', 'increase'].includes(understood.intent)) context = JSON.stringify(understood);
+  }
+  catch (e) { write(reply, 'Sorry, no answer came back. Please send it again.'); fail(e); }
+  reply.classList.remove('typing');
+  suggest(nextQuestions(context ? JSON.parse(context) : { intent: 'help' }).filter((q) => q !== question));
+  waiting = false;
+  $('chat').scrollTop = asked.offsetTop; // newest question at the top, its answer below
+}
+
+function newChat() {
+  if (waiting) return;
+  context = null;
+  memory = {};
+  history = [];
+  greet();
+  $('question').focus();
 }
 
 function stop() {
@@ -201,6 +354,13 @@ function stop() {
 }
 
 function listen() {
+  document.querySelectorAll('[data-show]').forEach((button) => button.addEventListener('click', () => {
+    const flat = button.dataset.show === 'chart';
+    document.querySelectorAll('[data-show]').forEach((b) => b.setAttribute('aria-pressed', b === button));
+    $('chartPrice').hidden = !flat;
+    $('rowsLegend').hidden = flat;
+    document.querySelector('canvas[data-scene="season"]').closest('figure').hidden = flat;
+  }));
   $('week').addEventListener('input', (e) => { stop(); state.week = Number(e.target.value); showWeek(); });
   $('play').addEventListener('click', () => {
     if (state.timer) return stop();
@@ -215,6 +375,8 @@ function listen() {
     showWeek();
   }));
   for (const id of ['discount', 'price', 'cost']) $(id).addEventListener('input', tryDiscount);
+  $('newChat').addEventListener('click', newChat);
+  $('question').addEventListener('input', () => { $('send').disabled = !$('question').value.trim(); });
   $('askForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const q = $('question').value.trim();
@@ -237,7 +399,7 @@ async function start() {
     th.textContent = week;
     $('weekHead').append(th);
   }
-  EXAMPLES.forEach((q) => $('examples').append(chip(q, () => ask(q))));
+  greet();
   const names = (await get('/groups')).map((g) => g.product_group);
   const results = await Promise.all(names.map((group) => get('/recommend', { group })));
   results.forEach((r) => { state.ours[r.product_group] = r.recommended; });
