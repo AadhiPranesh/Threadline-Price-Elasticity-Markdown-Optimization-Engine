@@ -4,6 +4,8 @@ Threadline is a fictional fashion retailer. This project estimates how demand ch
 
 > **Important:** sales, prices in rupees, costs, stock and promotions are simulated. Elasticities here describe the simulator, not real customers.
 
+**Live:** [website](https://threadline-km71.onrender.com) · [API docs](https://threadline-km71.onrender.com/docs). Free hosting: the first visit after a quiet spell takes about a minute.
+
 ## Status
 
 | Stage | Status |
@@ -15,11 +17,11 @@ Threadline is a fictional fashion retailer. This project estimates how demand ch
 | Full-season forecast test | Done; simulated leftover stock is still too high |
 | Markdown plan comparison (ten fixed schedules) | Done; best plan depends on a clearance target not yet set |
 | Price sensitivity checked on later seasons | Done; see `reports/elasticity_modeling/Price_Later_Period_Test.md` |
-| Markdown plan per product group (back-test) and recommender API | Done; runs locally, not hosted |
+| Markdown plan per product group (back-test) and recommender API | Done; API and website hosted on Render |
 | Wider markdown search (124 schedules), used by the API and dashboard | Done; see `reports/elasticity_modeling/Markdown_Plan_Search.md` |
-| Dashboard | Done; runs locally, not hosted |
+| Streamlit dashboard | Done; runs locally (the hosted website shows the same results) |
 | Website (Three.js): plan, data, model, optimisation, ER diagram, documents | Done; `web/`, served by the API at `/` |
-| What-if agent (rule based, no AI model) | Done; `GET /ask` and a box on the dashboard |
+| What-if agent (fixed rules, with an optional AI model to read the question) | Done; `GET /ask` and a box on the dashboard |
 | Dockerfile | Done: API and dashboard run in Docker |
 | Hosting | Not started |
 
@@ -94,7 +96,7 @@ Start the API, then open `http://localhost:8000/`. It loads Three.js and fonts f
 
 ## What-if agent
 
-`GET /ask?q=What if Topwear gets 30% off in week 20?` answers from the tested plans and elasticities only. It recognises set question types (best plan, compare plans, a discount, price sensitivity) and says when it cannot answer.
+`GET /ask?q=What if Topwear gets 30% off in week 20?` answers from the tested plans and elasticities only. It recognises set question types (best plan, compare plans, a discount, price sensitivity) and says when it cannot answer. If `GROQ_API_KEY` is set, an AI model (Groq) reads the question first and fixed rules are the backup; every number still comes from the saved results.
 
 ## Running the dashboard
 
