@@ -216,7 +216,7 @@ function response(canvas) {
     const bar = column(1.05, 1.05, GARMENTS[i % GARMENTS.length]);
     bar.position.set(x, 0, 0);
     bar.userData.to = rise / 32;
-    bar.userData.tip = `${d.label}: 30% off sells about ${Math.round(rise)}% more units (elasticity ${d.model})`;
+    bar.userData.tip = `${d.label}: 30% off sells about ${Math.round(rise)}% more units (price sensitivity ${d.model})`;
     const value = label(`+${Math.round(rise)}%`, { height: .42, weight: 700 });
     value.position.set(x, rise / 32 + .35, 0);
     const name = label(d.label, { height: .3 });
@@ -277,7 +277,7 @@ function duel(canvas) {
         value.position.set(x, h + .3, 0);
         root.add(bar, value);
       });
-      const tag = label(d.label, { height: .36 });
+      const tag = label(d.label, { height: .26 });
       tag.position.set((i - 1) * 3, .05, 1);
       root.add(tag);
     });
@@ -287,8 +287,8 @@ function duel(canvas) {
 // The architecture page: the parts in order, with data moving along them.
 function pipeline(canvas) {
   const { root, ticks } = stage(canvas, { halfWidth: 7, halfHeight: 2, center: .5, tilt: .34, turn: -.12, spin: true, floor: -.6 });
-  const parts = [['Source data', 'Visuelle 2.0 fashion sales'], ['Scenario', 'Simulated prices, stock, costs'], ['Features', 'Facts known before the week'],
-    ['Models', 'Poisson sales and elasticity'], ['Simulator', '124 markdown plans'], ['API', 'FastAPI and the agent'], ['Screens', 'Website and dashboard']];
+  const parts = [['Source data', 'Visuelle 2.0 fashion sales'], ['Added data', 'Simulated prices, stock, costs'], ['Inputs', 'Facts known before the week'],
+    ['Forecast', 'Sales forecast and price sensitivity'], ['Season replay', 'Tests 124 discount plans'], ['API', 'FastAPI and the agent'], ['Screens', 'Website and dashboard']];
   const points = parts.map((_, i) => new THREE.Vector3((i - 3) * 2.05, i % 2 ? 1.05 : .25, 0));
   parts.forEach(([name, note], i) => {
     const box = new THREE.Mesh(new THREE.BoxGeometry(1.05, .75, .75), material(i === 3 || i === 4 ? RED : '#24477a'));

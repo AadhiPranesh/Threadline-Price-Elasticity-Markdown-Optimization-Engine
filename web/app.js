@@ -1,5 +1,5 @@
 // Page behaviour. Plans and estimates come from the API; report figures from data/site.json.
-import { bars, gauge, line, scatter, priceSteps, seasonLines, table } from './charts.js';
+import { bars, gauge, line, scatter, priceSteps, seasonLines, seasonName, table } from './charts.js';
 
 // The 3D library comes from a CDN. Without it the pages keep their charts and tables.
 const scenes = import('./scenes.js').catch((e) => {
@@ -150,29 +150,41 @@ let season = 'SS19';
 function showTargets() {
   if (!targets || !state.group) return;
   const t = targets[season];
-  document.querySelectorAll('#seasons button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === season));
-  gauge($('gaugeForecast'), t.forecast, `All products, ${season}`, 'forecast');
-  gauge($('gaugeLastYear'), t.last_year[state.group], `${state.group}, ${season}`, `last year, ${t.last_year_season}`);
+  document.querySelectorAll('#seasons button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === seasonName(season)));
+  gauge($('gaugeForecast'), t.forecast, `All products, ${seasonName(season)}`, 'forecast');
+  gauge($('gaugeLastYear'), t.last_year[state.group], `${state.group}, ${seasonName(season)}`, `last year, ${seasonName(t.last_year_season)}`);
 }
 
 function compareSeasons(demand) {
   const chosen = new Set(['SS18', 'SS19']);
   let group = 'All products';
   const draw = () => {
-    document.querySelectorAll('#compareSeasons button').forEach((b) => b.setAttribute('aria-pressed', chosen.has(b.textContent)));
+    document.querySelectorAll('#compareSeasons button').forEach((b) => b.setAttribute('aria-pressed', chosen.has(b.dataset.season)));
     document.querySelectorAll('#compareGroups button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === group));
     seasonLines($('chartSeasons'), demand[group], chosen);
   };
   for (const name of Object.keys(demand[group])) {
-    $('compareSeasons').append(chip(name, () => {
+    const button = chip(seasonName(name), () => {
       if (!chosen.delete(name)) chosen.add(name);
       else if (!chosen.size) chosen.add(name); // one season always stays chosen
       draw();
-    }));
+    });
+    button.dataset.season = name;
+    $('compareSeasons').append(button);
   }
   Object.keys(demand).forEach((name) => $('compareGroups').append(chip(name, () => { group = name; draw(); })));
   draw();
 }
+
+// Simple words for labels that come from the report files.
+const PLAIN = {
+  'Product x store': 'One product in a store',
+  'Group x store': 'Product group in a store',
+  'Store (benchmark only)': 'One store, all products',
+  'Forecast report (group x store)': 'Forecast report (product group and store)',
+  'Markdown plan search': 'How the discount plan was chosen',
+};
+const plain = (text) => PLAIN[text] ?? seasonName(text);
 
 let siteDocs = null;
 async function openDoc(doc) {
@@ -187,6 +199,8 @@ async function openDoc(doc) {
 
 async function reports() {
   const site = await get('data/site.json');
+  for (const row of [...site.forecast, ...site.later]) row.label = plain(row.label);
+  for (const doc of site.docs) doc.title = plain(doc.title);
   for (const [name, value] of Object.entries(site.eda.facts)) {
     const card = document.createElement('div');
     card.append(Object.assign(document.createElement('b'), { textContent: value }), Object.assign(document.createElement('span'), { textContent: name }));
@@ -199,13 +213,13 @@ async function reports() {
   bars($('chartGroup'), site.eda.group, [{ key: 'value', name: 'Units' }]);
   bars($('chartUnits'), site.eda.units, one, '%');
   const two = (a, b) => [{ key: 'model', name: a }, { key: 'baseline', name: b }];
-  bars($('chartForecast'), site.forecast, two('Our model', 'Baseline'), '%');
+  bars($('chartForecast'), site.forecast, two('Our forecast', 'Simple average method'), '%');
   bars($('chartLater'), site.later, two('With price', 'Without price'), '%');
   $('tableElasticity').append(table(['Product group', 'Our estimate', 'True value', 'Promotion weeks only'], site.elasticity.map((r) => [r.label, r.model, r.true, r.promo])));
-  $('tableStress').append(table(['Product group', 'x0.5', 'As estimated', 'x1.5', 'x2'], site.stress.map((r) => [r.label, ...['x0.5', 'x1', 'x1.5', 'x2'].map((k) => `${r[k] > 0 ? '+' : ''}${r[k]}%`)])));
+  $('tableStress').append(table(['Product group', 'Half as strong', 'As estimated', '1.5 times', '2 times'], site.stress.map((r) => [r.label, ...['x0.5', 'x1', 'x1.5', 'x2'].map((k) => `${r[k] > 0 ? '+' : ''}${r[k]}%`)])));
   siteDocs = site.docs;
   targets = site.targets;
-  Object.keys(targets).forEach((name) => $('seasons').append(chip(name, () => { season = name; showTargets(); })));
+  Object.keys(targets).forEach((name) => $('seasons').append(chip(seasonName(name), () => { season = name; showTargets(); })));
   showTargets();
   paint('weeks', { week: site.eda.week });
   paint('response', { elasticity: site.elasticity });

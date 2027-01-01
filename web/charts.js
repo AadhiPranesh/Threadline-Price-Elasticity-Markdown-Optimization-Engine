@@ -102,19 +102,22 @@ export function line(box, data, xName, yName) {
   numbers(box, [xName, yName], data.map((d) => [d.label, d.value.toFixed(2)]));
 }
 
+// SS19 in the data, "Spring-Summer 2019" on the page.
+export const seasonName = (code) => code.replace(/^(SS|AW)(\d\d)$/, (_, half, year) => `${half === 'SS' ? 'Spring-Summer' : 'Autumn-Winter'} 20${year}`);
+
 // Units in each week, one line per chosen season. A season keeps its colour whatever else is chosen.
 export function seasonLines(box, bySeason, chosen) {
   box.replaceChildren();
   const all = Object.keys(bySeason);
   const names = all.filter((s) => chosen.has(s));
-  const width = 640, height = 300, left = 56, bottom = 40, top = 14, right = 52;
+  const width = 640, height = 300, left = 56, bottom = 40, top = 14, right = 152;
   const peak = Math.max(...names.flatMap((s) => bySeason[s]));
   const unit = 10 ** Math.floor(Math.log10(peak / 4 || 1));
   const max = 4 * unit * [1, 2, 2.5, 4, 5, 7.5, 10].find((m) => 4 * unit * m >= peak); // round axis numbers
   const x = (i) => left + (i * (width - left - right)) / 25;
   const y = (v) => top + (1 - v / max) * (height - top - bottom);
   const n = (v) => Math.round(v).toLocaleString('en-IN');
-  const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': `Units sold in each week for ${names.join(', ')}` });
+  const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': `Units sold in each week for ${names.map(seasonName).join(', ')}` });
   for (let k = 0; k <= 4; k++) {
     const v = (max * k) / 4;
     svg.append(el('line', { x1: left, x2: width - right, y1: y(v), y2: y(v), class: 'grid' }), el('text', { x: left - 6, y: y(v) + 4, 'text-anchor': 'end' }, n(v)));
@@ -130,16 +133,16 @@ export function seasonLines(box, bySeason, chosen) {
     svg.append(el('path', { d: bySeason[s].map((v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v)}`).join(''), class: `season ${colour}` }));
     bySeason[s].forEach((v, i) => {
       const dot = el('circle', { cx: x(i), cy: y(v), r: 4, class: `${colour} ring` });
-      hover(dot, `${s}, week ${i + 1}: ${n(v)} units`);
+      hover(dot, `${seasonName(s)}, week ${i + 1}: ${n(v)} units`);
       svg.append(dot);
     });
   }
-  for (const { s, at } of ends) svg.append(el('text', { x: width - right + 8, y: at + 4 }, s));
+  for (const { s, at } of ends) svg.append(el('text', { x: width - right + 8, y: at + 4 }, seasonName(s)));
   const totals = names.map((s) => bySeason[s].reduce((a, b) => a + b, 0));
   const note = document.createElement('p');
-  note.textContent = `Whole season: ${names.map((s, i) => `${s} ${n(totals[i])}`).join(', ')} units.`;
+  note.textContent = `Whole season: ${names.map((s, i) => `${seasonName(s)} ${n(totals[i])}`).join(', ')} units.`;
   box.append(svg, note);
-  numbers(box, ['Week', ...names], Array.from({ length: 26 }, (_, i) => [i + 1, ...names.map((s) => n(bySeason[s][i]))]));
+  numbers(box, ['Week', ...names.map(seasonName)], Array.from({ length: 26 }, (_, i) => [i + 1, ...names.map((s) => n(bySeason[s][i]))]));
 }
 
 // The discount in each week for two price rules, as steps: the line drops when the price drops.

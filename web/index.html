@@ -19,9 +19,9 @@
       <a href="#ask">Ask</a>
       <a href="#data">The data</a>
       <a href="#model">The model</a>
-      <a href="#optimise">Optimisation</a>
+      <a href="#optimise">Choosing the plan</a>
       <a href="#trust">Can we trust it?</a>
-      <a href="#build">Architecture</a>
+      <a href="#build">How it is built</a>
       <a href="#docs">Documents</a>
     </nav>
   </header>
@@ -50,7 +50,7 @@
       <p class="hint">Drag the week. Click a garment to choose its group. Data is simulated.</p>
       <div class="figures" id="headline">
         <div><b>+10.8 to +41.3%</b><span>gross profit against the current rule, in simulation</span></div>
-        <div><b>14.3%</b><span>forecast error at group and store level (baseline 25.5%)</span></div>
+        <div><b>14.3%</b><span>sales forecast error for a product group in a store (simple average method: 25.5%)</span></div>
         <div><b>+16 to +19%</b><span>more stock left over, the price of that profit</span></div>
       </div>
     </section>
@@ -101,10 +101,10 @@
         <div class="figures">
           <div><b id="newPrice">–</b><span>new price</span></div>
           <div><b id="moreUnits">–</b><span>units in one week</span></div>
-          <div><b id="margin">–</b><span>margin in one week</span></div>
+          <div><b id="margin">–</b><span>profit in one week</span></div>
         </div>
       </div>
-      <p class="note">One-week estimate from price elasticity only. Stock limits are not included.</p>
+      <p class="note">One-week estimate from price sensitivity only. Stock limits are not included.</p>
     </section>
 
     <section data-view="ask" class="ask">
@@ -124,10 +124,10 @@
 
     <section data-view="data">
       <h1>What does the sales data show?</h1>
-      <p>Training and validation weeks only. The final test season is not opened. All sales are simulated.</p>
+      <p>These are the weeks used to build and check the forecast. Autumn-Winter 2019 is kept closed for the final test. All sales are simulated.</p>
       <div class="figures" id="dataFacts"></div>
       <h2>Compare demand between seasons</h2>
-      <p>Choose the seasons and a product group. SS is spring and summer, AW is autumn and winter.</p>
+      <p>Choose the seasons and a product group.</p>
       <div class="chips" id="compareSeasons" role="group" aria-label="Seasons to compare"></div>
       <div class="chips" id="compareGroups" role="group" aria-label="Product group"></div>
       <div class="chart" id="chartSeasons"></div>
@@ -137,34 +137,34 @@
       <p>Average units per product and store in each week of the season.</p>
       <div class="chart" id="chartWeek"></div>
       <h2>A deeper discount does not mean more sales on average</h2>
-      <p>Average units in weeks that had stock. The 50% weeks come last in the season, when fewer shoppers are left, so this is not the price effect alone. The model separates the two.</p>
+      <p>Average units in weeks that had stock. The 50% weeks come last in the season, when fewer shoppers are left, so this is not only because of price. The forecast separates price from season.</p>
       <div class="chart" id="chartDiscount"></div>
       <h2>Units sold by product group</h2>
       <div class="chart" id="chartGroup"></div>
       <h2>Most weekly sales are very small</h2>
-      <p>Share of product-store weeks by units sold. This is why one product in one store is hard to forecast.</p>
+      <p>How often one product in one store sells 0, 1, 2 or more units in a week. This is why one product in one store is hard to forecast.</p>
       <div class="chart" id="chartUnits"></div>
     </section>
 
     <section data-view="model">
       <h1>How are sales and price effects estimated?</h1>
-      <p>A Poisson regression predicts the units sold in a week. It suits counts such as 0, 1, 2 and 3. It uses price, product group, store, week of season, stock and last week's facts.</p>
-      <figure class="three"><canvas data-scene="response" role="img" aria-label="Extra units each product group sells at 30 percent off, as 3D columns"></canvas><figcaption>How many more units each group sells at 30% off, from its price elasticity. Drag to turn.</figcaption></figure>
-      <h2>Forecast error against a simple baseline</h2>
-      <p>May to July 2019. Lower is better. The baseline is the average of similar products. These are different reporting levels, not one forecast getting better.</p>
+      <p>A sales forecast model predicts the units sold in a week. It is made for small counts such as 0, 1, 2 and 3. Its technical name is Poisson regression. It uses price, product group, store, week of season, stock and last week's facts.</p>
+      <figure class="three"><canvas data-scene="response" role="img" aria-label="Extra units each product group sells at 30 percent off, as 3D columns"></canvas><figcaption>How many more units each group sells at 30% off, from its price sensitivity. Drag to turn.</figcaption></figure>
+      <h2>Forecast error against a simple average method</h2>
+      <p>May to July 2019. Lower is better. The simple method uses the average of similar products. Each row counts sales in a different way, so the rows are not one forecast getting better.</p>
       <div class="chart" id="chartForecast"></div>
       <h2>How strongly does price change sales?</h2>
-      <p>Elasticity of −1.8 means a 1% lower price goes with about 1.8% more units. The true value is the one used to simulate the data.</p>
+      <p>Price sensitivity of −1.8 means a 1% lower price goes with about 1.8% more units. Its technical name is price elasticity. The true value is the one used to simulate the data.</p>
       <div id="tableElasticity"></div>
-      <p class="note">Season, week and stock are controlled. The last column uses promotion weeks only, which has far fewer rows.</p>
+      <p class="note">The effects of season, week and stock are separated from price. The last column uses only weeks with a promotion, so it has far less data.</p>
     </section>
 
     <section data-view="optimise">
-      <h1>How was the markdown plan chosen?</h1>
+      <h1>How was the discount plan chosen?</h1>
       <ol class="steps">
-        <li><b>Replay</b> weeks 16 to 26 of AW18 and SS19, starting from the stock in week 16.</li>
+        <li><b>Replay</b> weeks 16 to 26 of Autumn-Winter 2018 and Spring-Summer 2019, starting from the stock in week 16.</li>
         <li><b>Check</b> the replay with the current rule. Total units were within 1.2% of the sales in the data.</li>
-        <li><b>Try</b> 124 schedules. A price never goes back up.</li>
+        <li><b>Try</b> 124 discount plans. A price never goes back up.</li>
         <li><b>Pick</b> the most gross profit with no more than 20% extra stock.</li>
       </ol>
       <h2>Every tested plan for <span data-group-name>Topwear</span></h2>
@@ -184,24 +184,24 @@
       <table>
         <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Compared with</th><th scope="col">Verdict</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Forecast error, group and store</th><td>14.3%</td><td>Baseline 25.5%, target 15%</td><td class="ok">✓ Met</td></tr>
-          <tr><th scope="row">Forecast error, product and store</th><td>76.0%</td><td>Baseline 86.1%, target 15%</td><td class="watch">! Beats baseline, misses target</td></tr>
-          <tr><th scope="row">Forecast bias, product and store</th><td>+2.8%</td><td>Baseline −19.9%</td><td class="ok">✓ Better</td></tr>
-          <tr><th scope="row">Simulator against the data, current rule</th><td>−1.2% and +0.6%</td><td>Total units</td><td class="ok">✓ Close</td></tr>
-          <tr><th scope="row">Plan on the other season</th><td>Same plans picked</td><td>AW18 against SS19</td><td class="ok">✓ Stable</td></tr>
+          <tr><th scope="row">Forecast error, product group in a store</th><td>14.3%</td><td>Simple average 25.5%, target 15%</td><td class="ok">✓ Met</td></tr>
+          <tr><th scope="row">Forecast error, one product in a store</th><td>76.0%</td><td>Simple average 86.1%, target 15%</td><td class="watch">! Better than simple average, misses target</td></tr>
+          <tr><th scope="row">Forecast too high (+) or too low (−), one product in a store</th><td>+2.8%</td><td>Simple average −19.9%</td><td class="ok">✓ Better</td></tr>
+          <tr><th scope="row">Our replay against the data, current rule</th><td>−1.2% and +0.6%</td><td>Total units</td><td class="ok">✓ Close</td></tr>
+          <tr><th scope="row">Plan on the other season</th><td>Same plans picked</td><td>Autumn-Winter 2018 and Spring-Summer 2019</td><td class="ok">✓ Stable</td></tr>
           <tr><th scope="row">Price effect twice as strong</th><td>Dresses −3%</td><td>Current rule</td><td class="watch">! Watch</td></tr>
-          <tr><th scope="row">Final test on AW19</th><td>Not run</td><td>Run once, at the end</td><td class="watch">! Pending</td></tr>
+          <tr><th scope="row">Final test on Autumn-Winter 2019</th><td>Not run</td><td>Run once, at the end</td><td class="watch">! Pending</td></tr>
         </tbody>
       </table>
       <h2>Does the price effect hold in later seasons?</h2>
-      <p>Error of product group totals across all stores, weeks 18 to 26, learning only from earlier weeks.</p>
+      <p>Error for each product group, all stores together, weeks 18 to 26. The forecast learned only from earlier weeks.</p>
       <div class="chart" id="chartLater"></div>
       <h2>What this cannot tell you</h2>
       <ul>
         <li>Sales, prices, costs and stock are simulated. No plan has been tried in a real store.</li>
         <li>For one product in one store the error is high.</li>
         <li>The 20% extra stock limit is our own assumption.</li>
-        <li>Automatic retraining and drift monitoring are not built.</li>
+        <li>The forecast does not update itself with new data, and nothing warns us if it gets worse.</li>
       </ul>
     </section>
 
@@ -210,16 +210,16 @@
       <figure class="three"><canvas data-scene="pipeline" role="img" aria-label="The seven parts of the project joined in order"></canvas><figcaption>Point at a box to read what it does. Drag to turn.</figcaption></figure>
       <ol class="flow">
         <li><b>Source data</b><span>Visuelle 2.0 fashion sales</span></li>
-        <li><b>Scenario data</b><span>Simulated prices, stock, costs and promotions</span></li>
-        <li><b>Features</b><span>Only facts known before the week</span></li>
-        <li><b>Models</b><span>Poisson sales and price elasticity</span></li>
-        <li><b>Simulator</b><span>124 markdown plans</span></li>
+        <li><b>Added data</b><span>Simulated prices, stock, costs and promotions</span></li>
+        <li><b>Inputs</b><span>Only facts known before the week</span></li>
+        <li><b>Forecast</b><span>Sales forecast and price sensitivity</span></li>
+        <li><b>Season replay</b><span>Tests 124 discount plans</span></li>
         <li><b>API</b><span>FastAPI and the chat agent: fixed rules, with an optional AI model</span></li>
         <li><b>Screens</b><span>This website (Three.js) and a Streamlit dashboard</span></li>
       </ol>
       <p>Docker packs the API, website and dashboard. The models are not trained while you use the site. The website and API are hosted on Render.</p>
-      <h2>ER diagram</h2>
-      <p>Five dimension tables and five fact tables. <a href="docs/er_diagram.png" target="_blank" rel="noopener">Open full size</a></p>
+      <h2>How the data tables connect (ER diagram)</h2>
+      <p>Five tables describe things, such as products and stores. Five tables hold the numbers, such as sales and stock. <a href="docs/er_diagram.png" target="_blank" rel="noopener">Open full size</a></p>
       <img class="er" src="docs/er_diagram.png" alt="Entity relationship diagram with the season, season week, product, store and promotion dimensions joined to the sales, price, inventory, promotion and competitor price facts">
     </section>
 
