@@ -43,21 +43,6 @@ function showWeek() {
   $('week').value = state.week;
   state.rail?.setDiscounts(Object.fromEntries(Object.entries(state.ours).map(
     ([g, plan]) => [g, discountAt(state.rule === 'ours' ? plan.schedule : state.current, state.week)])));
-  for (const row of ['weekHead', 'oursRow', 'currentRow']) {
-    [...$(row).children].slice(1).forEach((cell, i) => cell.classList.toggle('now', WEEKS[i] === state.week));
-  }
-}
-
-function fillRow(row, schedule) {
-  [...row.children].slice(1).forEach((c) => c.remove());
-  for (const week of WEEKS) {
-    const d = discountAt(schedule, week);
-    const cell = document.createElement('td');
-    cell.textContent = d ? `${Math.round(d * 100)}% off` : 'Full';
-    if (d) cell.className = d >= .4 ? 'cut deep' : 'cut';
-    cell.style.setProperty('--d', d);
-    row.append(cell);
-  }
 }
 
 function showGroup(name) {
@@ -69,8 +54,6 @@ function showGroup(name) {
   $('profit').textContent = signed(plan.profit_change_pct);
   $('units').textContent = signed(plan.units_change_pct);
   $('stock').textContent = signed(plan.leftover_units_change_pct);
-  fillRow($('oursRow'), plan.schedule);
-  fillRow($('currentRow'), state.current);
   paint('season', { ours: plan.schedule, current: state.current });
   priceSteps($('chartPrice'), WEEKS, [{ name: 'Our plan', discounts: WEEKS.map((w) => discountAt(plan.schedule, w)) },
     { name: 'Current rule', discounts: WEEKS.map((w) => discountAt(state.current, w)) }]);
@@ -85,7 +68,6 @@ async function showPlans(group) {
     const { plans } = await get('/plans', { group });
     if (group !== state.group) return;
     scatter($('chartPlans'), plans, state.ours[group].plan, 20);
-    paint('cloud', { plans, chosen: state.ours[group].plan, limit: 20 });
   } catch (e) { fail(e); }
 }
 
@@ -186,10 +168,8 @@ const PLAIN = {
 };
 const plain = (text) => PLAIN[text] ?? seasonName(text);
 
-let siteDocs = null;
 async function openDoc(doc) {
   document.querySelectorAll('#docList button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === doc.title));
-  if (siteDocs) paint('folders', { docs: siteDocs, open: openDoc, current: doc.title });
   try {
     const response = await fetch(`docs/${doc.file}`);
     if (!response.ok) throw new Error(`${doc.file} answered ${response.status}`);
@@ -206,24 +186,18 @@ async function reports() {
     card.append(Object.assign(document.createElement('b'), { textContent: value }), Object.assign(document.createElement('span'), { textContent: name }));
     $('dataFacts').append(card);
   }
-  const one = [{ key: 'value', name: 'Value' }];
   compareSeasons(site.eda.seasons);
   line($('chartWeek'), site.eda.week, 'Week', 'units');
   bars($('chartDiscount'), site.eda.discount, [{ key: 'value', name: 'Average units' }]);
   bars($('chartGroup'), site.eda.group, [{ key: 'value', name: 'Units' }]);
-  bars($('chartUnits'), site.eda.units, one, '%');
   const two = (a, b) => [{ key: 'model', name: a }, { key: 'baseline', name: b }];
   bars($('chartForecast'), site.forecast, two('Our forecast', 'Simple average method'), '%');
   bars($('chartLater'), site.later, two('With price', 'Without price'), '%');
   $('tableElasticity').append(table(['Product group', 'Our estimate', 'True value', 'Promotion weeks only'], site.elasticity.map((r) => [r.label, r.model, r.true, r.promo])));
-  $('tableStress').append(table(['Product group', 'Half as strong', 'As estimated', '1.5 times', '2 times'], site.stress.map((r) => [r.label, ...['x0.5', 'x1', 'x1.5', 'x2'].map((k) => `${r[k] > 0 ? '+' : ''}${r[k]}%`)])));
-  siteDocs = site.docs;
   targets = site.targets;
   Object.keys(targets).forEach((name) => $('seasons').append(chip(seasonName(name), () => { season = name; showTargets(); })));
   showTargets();
-  paint('weeks', { week: site.eda.week });
   paint('response', { elasticity: site.elasticity });
-  paint('duel', { later: site.later });
   paint('pipeline', {});
   site.docs.forEach((d) => $('docList').append(chip(d.title, () => openDoc(d))));
   openDoc(site.docs[0]);
@@ -407,12 +381,6 @@ function chip(text, onClick) {
 }
 
 async function start() {
-  for (const week of WEEKS) {
-    const th = document.createElement('th');
-    th.scope = 'col';
-    th.textContent = week;
-    $('weekHead').append(th);
-  }
   greet();
   const names = (await get('/groups')).map((g) => g.product_group);
   const results = await Promise.all(names.map((group) => get('/recommend', { group })));

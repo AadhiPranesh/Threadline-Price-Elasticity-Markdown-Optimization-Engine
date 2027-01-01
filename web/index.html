@@ -72,11 +72,6 @@
         <div><b id="units">–</b><span>units sold</span></div>
         <div><b id="stock">–</b><span>stock left over</span></div>
       </div>
-      <table class="timeline">
-        <caption>Discount in each week</caption>
-        <thead><tr id="weekHead"><th scope="col">Week</th></tr></thead>
-        <tbody><tr id="oursRow"><th scope="row">Our plan</th></tr><tr id="currentRow"><th scope="row">Current rule</th></tr></tbody>
-      </table>
     </section>
 
     <section data-view="plan">
@@ -132,7 +127,6 @@
       <div class="chips" id="compareGroups" role="group" aria-label="Product group"></div>
       <div class="chart" id="chartSeasons"></div>
       <p class="note">Total units sold in each week. Discounts and the number of styles differ between seasons, so a gap is not demand alone.</p>
-      <figure class="three"><canvas data-scene="weeks" role="img" aria-label="Average units sold in each week, as 3D columns"></canvas><figcaption>Average units in each week. Red weeks are discounted, dark red weeks are 50% off. Drag to turn.</figcaption></figure>
       <h2>Sales change through the season</h2>
       <p>Average units per product and store in each week of the season.</p>
       <div class="chart" id="chartWeek"></div>
@@ -141,9 +135,6 @@
       <div class="chart" id="chartDiscount"></div>
       <h2>Units sold by product group</h2>
       <div class="chart" id="chartGroup"></div>
-      <h2>Most weekly sales are very small</h2>
-      <p>How often one product in one store sells 0, 1, 2 or more units in a week. This is why one product in one store is hard to forecast.</p>
-      <div class="chart" id="chartUnits"></div>
     </section>
 
     <section data-view="model">
@@ -170,16 +161,11 @@
       <h2>Every tested plan for <span data-group-name>Topwear</span></h2>
       <div class="chips group-chips"></div>
       <p>Each dot is one plan. Higher earns more. Further right leaves more stock.</p>
-      <figure class="three"><canvas data-scene="cloud" role="img" aria-label="All tested plans as points by extra stock, profit and units sold"></canvas><figcaption>Red is the chosen plan, blue are within the stock limit, grey are over it. Drag to turn, point at a dot to read it.</figcaption></figure>
       <div class="chart" id="chartPlans"></div>
-      <h2>What if the price effect is wrong?</h2>
-      <p>Profit change of the chosen plans if shoppers react 0.5, 1.5 or 2 times as strongly as estimated.</p>
-      <div id="tableStress"></div>
     </section>
 
     <section data-view="trust">
       <h1>Can we trust it?</h1>
-      <figure class="three"><canvas data-scene="duel" role="img" aria-label="Error with and without the price effect in three later seasons"></canvas><figcaption>Error on later seasons: red with price, blue without price. Shorter is better.</figcaption></figure>
       <h2>Checks</h2>
       <table>
         <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Compared with</th><th scope="col">Verdict</th></tr></thead>
@@ -225,7 +211,6 @@
 
     <section data-view="docs">
       <h1>Documents</h1>
-      <figure class="three"><canvas data-scene="folders" role="img" aria-label="Project documents as sheets; select one to open it"></canvas><figcaption>Click a sheet to open that document.</figcaption></figure>
       <div class="chips" id="docList"></div>
       <article id="doc"></article>
     </section>
